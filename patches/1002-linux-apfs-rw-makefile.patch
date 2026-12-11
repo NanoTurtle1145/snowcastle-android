@@ -1,0 +1,34 @@
+diff --git a/Makefile b/Makefile
+index 2bafc31..9b7a544 100644
+--- a/Makefile
++++ b/Makefile
+@@ -4,7 +4,7 @@
+ #
+ 
+ KERNELRELEASE ?= $(shell uname -r)
+-KERNEL_DIR    ?= /lib/modules/$(KERNELRELEASE)/build
++KERNEL_SRC    ?= /lib/modules/$(KERNELRELEASE)/build
+ PWD           := $(shell pwd)
+ 
+ obj-m = apfs.o
+@@ -14,15 +14,15 @@ apfs-y := btree.o compress.o dir.o extents.o file.o inode.o key.o libzbitmap.o \
+ 	  spaceman.o super.o symlink.o transaction.o unicode.o xattr.o xfield.o
+ 
+ # If you want mounts to be writable by default, run the build as:
+-#   make APFS_CONFIG=-DCONFIG_APFS_RW_ALWAYS
++#   $(MAKE) APFS_CONFIG=-DCONFIG_APFS_RW_ALWAYS
+ # This is risky and not generally recommended.
+ ccflags-y += $(APFS_CONFIG)
+ 
+ default:
+ 	./genver.sh
+-	make -C $(KERNEL_DIR) M=$(PWD)
+-install:
+-	make -C $(KERNEL_DIR) M=$(PWD) modules_install
++	$(MAKE) -C $(KERNEL_SRC) M=$(PWD)
++modules_install:
++	$(MAKE) -C $(KERNEL_SRC) M=$(PWD) modules_install
+ clean:
+ 	rm -f version.h
+-	make -C $(KERNEL_DIR) M=$(PWD) clean
++	$(MAKE) -C $(KERNEL_SRC) M=$(PWD) clean

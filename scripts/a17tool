@@ -1,0 +1,96 @@
+#!/bin/bash
+# a17tool — iPhone 6s Plus / Android 17 (snowcastle) 统一入口
+# 用法: a17tool <命令> [参数]
+# 命令:
+#   status            概览（构建状态/资源/设备）
+#   build [参数]      构建（默认 systemimage，verbose；参数透传 build.sh）
+#   stop              停止正在运行的构建
+#   monitor           详细监控
+#   sync              同步源码
+#   fix               修复空 working tree
+#   patches           repo sync 后重打本地补丁
+#   push [参数]       推送编译产物到 iPhone（参数透传 push-built.sh）
+#   boot [blob]       启动设备（checkm8 链路）
+#   audio             音频 bring-up（固件/模块/时钟/SIO 绑定/声卡）
+#   adb [参数...]     adb 直通（默认选 USB 设备）
+#   logs [行数]       最近构建日志
+#   tui               启动 TUI 控制台
+#   gui               启动 GTK 图形界面（toolbox-gtk）
+#   dev-status        devctl 两设备状态（iPhone / R11s）
+#   dev [参数...]     devctl 直通（iPhone 6s Plus + OPPO R11s 设备管理）
+#   iphone [参数...]  devctl iphone 直通（boot/mode/nbd-boot/...）
+#   r11s [参数...]    devctl r11s 直通（mode/system/adb/...）
+#   host              本机监控面板（devctl host mon）
+#   web               启动构建网页面板（http://127.0.0.1:8090/）
+#   env               source 开发环境（source ~/android/dev/env.sh）
+set -u
+DEV="$(cd "$(dirname "$0")" && pwd)"
+ANDROID_HOME="${HOME}/android"
+SRC="$ANDROID_HOME/lineage-24"
+PKG="$HOME/Work/a17/6sPlus_Android17"
+LATEST="$ANDROID_HOME/build-latest.log"
+PIDF="$ANDROID_HOME/.build.pid"
+ADB_SERIAL=$(adb devices 2>/dev/null | awk '$2=="device" && $1 !~ /_adb-tls/ {print $1; exit}')
+
+build_running() { [ -f "$PIDF" ] && kill -0 "$(cat "$PIDF" 2>/dev/null)" 2>/dev/null; }
+
+case "${1:-status}" in
+  status) exec "$DEV/monitor.sh" ;;
+  build) shift; exec "$DEV/build.sh" "$@" ;;
+  monitor) exec "$DEV/monitor.sh" ;;
+  sync) exec "$DEV/sync.sh" ;;
+  fix) exec "$DEV/fix-worktrees.sh" ;;
+  patches) exec "$DEV/apply-local-patches.sh" ;;
+  push) shift; exec "$DEV/push-built.sh" "$@" ;;
+  boot) shift; exec "$DEV/boot.sh" "$@" ;;
+  stop)
+    if build_running; then
+      P=$(cat "$PIDF"); echo "停止构建 pid=$P"
+      kill -TERM "$P" 2>/dev/null
+      for q in $(ps -eo pid,cmd | awk '/soong_ui|soong_build --top|prebuilts\/siso/ && !/awk/ {print $1}'); do kill -TERM "$q" 2>/dev/null; done
+      sleep 3
+      for q in $(ps -eo pid,cmd | awk '/soong_ui|soong_build --top|prebuilts\/siso/ && !/awk/ {print $1}'); do kill -KILL "$q" 2>/dev/null; done
+      echo "已停止"
+    else echo "没有正在运行的构建"; fi
+    ;;
+  audio)
+    S="$ADB_SERIAL"; [ -n "$S" ] || { echo "没有 adb 设备"; exit 1; }
+    echo "== 音频 bring-up: $S"
+    bash "$PKG/tools/boot/a17-audio-test.sh" "$S" >/tmp/a17-audio.log 2>&1 || true
+    adb -s "$S" shell '
+      modprobe -d /vendor/lib/modules clk-apple-nco 2>/dev/null
+      modprobe -d /vendor/lib/modules clk-apple-aop-audio 2>/dev/null
+      echo 20ae00000.dma-controller > /sys/bus/platform/drivers/apple-sio/bind 2>/dev/null
+      echo "--- deferred ---"; cat /sys/kernel/debug/devices_deferred 2>/dev/null
+      echo "--- cards ---"; cat /proc/asound/cards
+      echo "--- HAL 重启 ---"
+      setprop ctl.restart vendor.audio-hal-aidl-mainline; sleep 4
+      setprop ctl.restart audioserver; sleep 5
+      logcat -d -s MainlineAudio_Stream:I 2>/dev/null | grep -E "role=Speaker|role=Mic" | tail -2
+    '
+    ;;
+  adb)
+    shift
+    [ -n "$ADB_SERIAL" ] || { echo "没有 adb 设备"; exit 1; }
+    exec adb -s "$ADB_SERIAL" "$@"
+    ;;
+  logs) shift; N="${1:-40}"; [ -f "$LATEST" ] && tail -"$N" "$LATEST" || echo "没有日志"; ;;
+  tui) exec python3 "$DEV/tui.py" ;;
+  gui) exec python3 "$HOME/项目/toolbox-gtk/run.py" ;;
+  dev-status) exec devctl status ;;
+  dev) shift; exec devctl "$@" ;;
+  iphone) shift; exec devctl iphone "$@" ;;
+  r11s) shift; exec devctl r11s "$@" ;;
+  host) exec devctl host mon ;;
+  web)
+    if ! ss -ltn 2>/dev/null | grep -q ":8090 "; then
+      nohup python3 "$DEV/webui.py" --port 8090 > "$ANDROID_HOME/webui.log" 2>&1 &
+      sleep 1
+    fi
+    echo "构建面板: http://127.0.0.1:8090/"
+    ;;
+
+  env) echo "source $DEV/env.sh" ;;
+  -h|--help|help) sed -n '2,22p' "$0" ;;
+  *) echo "未知命令: $1"; sed -n '2,22p' "$0"; exit 2 ;;
+esac

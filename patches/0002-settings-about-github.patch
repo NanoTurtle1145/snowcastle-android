@@ -1,0 +1,120 @@
+diff --git a/res/values/strings.xml b/res/values/strings.xml
+index a84186b..4c56f8a 100644
+--- a/res/values/strings.xml
++++ b/res/values/strings.xml
+@@ -15590,4 +15590,12 @@
+     <!-- Search keywords for Human interface device access setting -->
+     <string name="keywords_access_hid">hid, human, access, device</string>
+     <!-- Access HID end -->
++
++    <!-- Snowcastle custom port -->
++    <string name="device_porter_title">移植者</string>
++    <string name="device_porter_summary">NanoTurtle1145</string>
++    <string name="github_url_title">GitHub</string>
++    <string name="github_url_summary">https://github.com/NanoTurtle1145</string>
++    <string name="device_build_flavor_title">系统定制</string>
++    <string name="device_build_flavor_summary">Snowcastle · LineageOS 24 (Android 17) · 自编译</string>
+ </resources>
+diff --git a/res/xml/my_device_info.xml b/res/xml/my_device_info.xml
+index 9148a9d..fa8fcfd 100644
+--- a/res/xml/my_device_info.xml
++++ b/res/xml/my_device_info.xml
+@@ -153,6 +153,29 @@
+             android:summary="@string/summary_placeholder"
+             settings:enableCopying="true"
+             settings:controller="com.android.settings.deviceinfo.firmwareversion.LineageVersionDetailPreferenceController"/>
++
++        <!-- Custom port info -->
++        <Preference
++            android:key="device_porter"
++            android:order="44"
++            android:title="@string/device_porter_title"
++            android:summary="@string/device_porter_summary"/>
++
++        <!-- GitHub link -->
++        <Preference
++            android:key="github_url"
++            android:order="45"
++            android:title="@string/github_url_title"
++            android:summary="@string/summary_placeholder"
++            settings:enableCopying="false"
++            settings:controller="com.android.settings.deviceinfo.firmwareversion.GitHubUrlPreferenceController"/>
++
++        <!-- Build flavor -->
++        <Preference
++            android:key="device_build_flavor"
++            android:order="46"
++            android:title="@string/device_build_flavor_title"
++            android:summary="@string/device_build_flavor_summary"/>
+     </PreferenceCategory>
+ 
+     <PreferenceCategory
+diff --git a/src/com/android/settings/deviceinfo/firmwareversion/GitHubUrlPreferenceController.java b/src/com/android/settings/deviceinfo/firmwareversion/GitHubUrlPreferenceController.java
+new file mode 100644
+index 0000000..4375e02
+--- /dev/null
++++ b/src/com/android/settings/deviceinfo/firmwareversion/GitHubUrlPreferenceController.java
+@@ -0,0 +1,63 @@
++/*
++ * Copyright (C) 2026 The LineageOS Project
++ *
++ * Licensed under the Apache License, Version 2.0 (the "License");
++ * you may not use this file except in compliance with the License.
++ * You may obtain a copy of the License at
++ *
++ *      http://www.apache.org/licenses/LICENSE-2.0
++ *
++ * Unless required by applicable law or agreed to in writing, software
++ * distributed under the License is distributed on an "AS IS" BASIS,
++ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
++ * See the License for the specific language governing permissions and
++ * limitations under the License.
++ */
++
++package com.android.settings.deviceinfo.firmwareversion;
++
++import android.content.Context;
++import android.content.Intent;
++import android.net.Uri;
++import android.text.TextUtils;
++import android.util.Log;
++
++import androidx.preference.Preference;
++
++import com.android.settings.R;
++import com.android.settings.core.BasePreferenceController;
++
++public class GitHubUrlPreferenceController extends BasePreferenceController {
++
++    private static final String TAG = "GitHubUrlCtrl";
++
++    public GitHubUrlPreferenceController(Context context, String key) {
++        super(context, key);
++    }
++
++    @Override
++    public int getAvailabilityStatus() {
++        return AVAILABLE;
++    }
++
++    @Override
++    public CharSequence getSummary() {
++        return mContext.getString(R.string.github_url_summary);
++    }
++
++    @Override
++    public boolean handlePreferenceTreeClick(Preference preference) {
++        if (!TextUtils.equals(preference.getKey(), getPreferenceKey())) {
++            return false;
++        }
++        final String url = mContext.getString(R.string.github_url_summary);
++        final Intent intent = new Intent(Intent.ACTION_VIEW, Uri.parse(url));
++        intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
++        try {
++            mContext.startActivity(intent);
++        } catch (Exception e) {
++            Log.e(TAG, "Unable to open GitHub URL " + url, e);
++        }
++        return true;
++    }
++}
