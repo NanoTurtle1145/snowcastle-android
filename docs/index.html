@@ -297,6 +297,10 @@
   .tech .ic img { width: 20px; height: 20px; }
   .flow-step::after { color: #5F7291 !important; font-size: 16px !important; font-weight: 700; }
   .flow { overflow: visible; }
+
+  .shots { grid-template-columns: repeat(3, 1fr); }
+  @media (max-width: 900px) { .shots { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 600px) { .shots { grid-template-columns: 1fr; } }
 </style>
 </head>
 <body>
@@ -567,6 +571,7 @@
 
   <h2 class="section-title">界面截图</h2>
   <div class="shots">
+    <div><img class="shot" src="img/welcome.png" alt="首次启动"><div class="shot-cap">首次启动 · LineageOS 欢迎页</div></div>
     <div><img class="shot" src="img/hero.png" alt="关于本机"><div class="shot-cap">关于本机（MD3E 动态取色）</div></div>
     <div><img class="shot" src="img/detail.png" alt="详情"><div class="shot-cap">快捷操作（ButtonGroup）</div></div>
   </div>
