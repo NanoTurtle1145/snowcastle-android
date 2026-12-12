@@ -69,3 +69,7 @@ cd about-md3e
 | `boot.sh` | DFU、palera1n、pongoOS、bootm 启动链 |
 | `push-built.sh` | 通过 iOS SSH 推送镜像到 /private/preboot/android |
 | `env.sh` | 构建环境（工具链、代理、分区方案） |
+| `setup-android.sh` | 部署 GPU / 触摸 / 应用（Linux） |
+| `setup-android.ps1` | 部署 GPU / 触摸 / 应用（Windows） |
+| `enable-wifi-bt.sh` | 启用 Wi-Fi / 蓝牙 / 触摸模块（Linux） |
+| `enable-wifi-bt.ps1` | 启用 Wi-Fi / 蓝牙 / 触摸模块（Windows） |

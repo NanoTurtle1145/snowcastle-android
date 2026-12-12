@@ -47,9 +47,20 @@ cp -a vendor_dlkm.img.prev vendor_dlkm.img   # 若之前备份过
 
 脚本会重新部署 Mesa zink + PowerVR 驱动。
 
-## 3. Wi-Fi 不可用
+## 3. Wi-Fi 与蓝牙需要手动启用
 
-设备树没有 vendor Wi-Fi HAL（`android.hardware.wifi.IWifi`），`wlan0` 不会出现。需要补 AOSP reference HAL 并启用 `brcmfmac`。
+内核模块可以加载（用原包模块），但需要手动运行：
+
+```bash
+./scripts/enable-wifi-bt.sh
+# Windows: powershell -ExecutionPolicy Bypass -File scripts\enable-wifi-bt.ps1
+```
+
+脚本会加载 Wi-Fi（`wlan0`）与蓝牙（`hci0`）驱动、挂载固件。重启后需要重新执行。
+
+## 3.1 Wi-Fi 仍缺上层 HAL
+
+`wlan0` 出现后，Android framework 仍缺少 `android.hardware.wifi.IWifi` HAL，设置里的 Wi-Fi 开关不可用。需要补 AOSP reference HAL 并重新编译 vendor 镜像。
 
 ## 4. 数据不持久化
 
