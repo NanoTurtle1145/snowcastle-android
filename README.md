@@ -1,6 +1,8 @@
 # snowcastle-android
 
-在 **iPhone 6s Plus**（Apple A9，TSMC S8003，代号 `snowcastle`）上运行 **LineageOS 24（Android 17）** 的移植改动与配套工具。
+在 **iPhone 6s Plus**（Apple A9，TSMC S8003，型号 iPhone8,2 / N66m）上运行 **LineageOS 24（Android 17）** 的移植改动与配套工具。
+
+> `snowcastle` 是 LineageOS 设备树里给这台设备的移植代号（`device/apple/snowcastle`），不是 Apple 的官方型号。
 
 本仓库收录三类内容：
 
