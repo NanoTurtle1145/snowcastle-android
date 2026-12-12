@@ -126,6 +126,111 @@
   .btn:hover { transform: translateY(-2px); }
   footer { text-align: center; color: var(--text-dim); font-size: 13px; margin-top: 50px; }
   a.plain { color: var(--primary); text-decoration: none; }
+
+  /* ================= 硬朗线条 · 全局覆盖 ================= */
+  *, *::before, *::after { border-radius: 0 !important; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: #07090D;
+    background-image:
+      linear-gradient(rgba(125,212,232,.028) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(125,212,232,.028) 1px, transparent 1px);
+    background-size: 48px 48px;
+  }
+  .wrap { max-width: 1120px; padding-top: 48px; }
+  /* hero */
+  .hero {
+    background: #0B0E14;
+    border: 1px solid #2A3040;
+    border-top: 2px solid var(--accent);
+    padding: 44px 40px;
+    position: relative;
+  }
+  .hero::after { display: none; }
+  .hero::before {
+    content: ""; position: absolute; inset: 0; pointer-events: none;
+    background-image:
+      linear-gradient(rgba(125,212,232,.045) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(125,212,232,.045) 1px, transparent 1px);
+    background-size: 40px 40px;
+    mask-image: linear-gradient(180deg, rgba(0,0,0,.9), transparent 85%);
+  }
+  .hero > * { position: relative; z-index: 1; }
+  .logos { gap: 12px; }
+  .logo-box {
+    width: 56px; height: 56px; border: 1px solid #333B4C; background: #F2F5F9;
+    display: flex; align-items: center; justify-content: center; padding: 10px;
+  }
+  .logo-box svg { width: 100%; height: 100%; fill: #0B0E14; }
+  .logo-box.lineage { border-radius: 0 !important; }
+  h1 {
+    font-family: "SF Mono","JetBrains Mono",ui-monospace,monospace;
+    font-size: 46px; letter-spacing: .01em; text-transform: uppercase;
+    line-height: 1.04; font-weight: 800;
+  }
+  .sub { font-family: "SF Mono","JetBrains Mono",ui-monospace,monospace; font-size: 15px; letter-spacing: .06em; text-transform: uppercase; color: var(--accent); }
+  .lede { color: var(--text-dim); font-size: 15px; max-width: 780px; border-left: 1px solid #2A3040; padding-left: 16px; }
+  .status {
+    border: 1px solid rgba(74,222,128,.35); background: rgba(74,222,128,.05);
+    font-family: "SF Mono","JetBrains Mono",ui-monospace,monospace; letter-spacing: .1em; text-transform: uppercase; font-size: 12px;
+  }
+  /* section */
+  .section-title {
+    font-family: "SF Mono","JetBrains Mono",ui-monospace,monospace;
+    font-size: 17px; letter-spacing: .22em; text-transform: uppercase; font-weight: 700;
+    color: var(--text); margin: 46px 0 16px; gap: 12px;
+    border-bottom: 1px solid #2A3040; padding-bottom: 10px;
+  }
+  .section-title::before {
+    width: 8px; height: 8px; background: var(--accent); border-radius: 0;
+  }
+  /* cards */
+  .card { background: #0B0E14; border: 1px solid #242A37; padding: 24px; }
+  .card h3 {
+    font-family: "SF Mono","JetBrains Mono",ui-monospace,monospace;
+    font-size: 13px; letter-spacing: .18em; text-transform: uppercase; color: var(--accent);
+    border-bottom: 1px solid #242A37; padding-bottom: 10px; margin-bottom: 12px;
+  }
+  .row { font-family: "SF Mono","JetBrains Mono",ui-monospace,monospace; font-size: 13px; border-bottom: 1px dashed #1E2430; }
+  .row:last-child { border-bottom: 0; }
+  .row .v { font-size: 13px; }
+  /* timeline */
+  .timeline { padding-left: 30px; }
+  .timeline::before { background: #2A3040; width: 1px; }
+  .step::before {
+    left: -27px; top: 8px; width: 9px; height: 9px; background: var(--accent); border: 0; border-radius: 0;
+    box-shadow: 0 0 0 4px #07090D;
+  }
+  .step .num { font-family: "SF Mono","JetBrains Mono",ui-monospace,monospace; letter-spacing: .22em; }
+  .step h4 { font-size: 17px; font-weight: 700; letter-spacing: .01em; }
+  .step code, .tag code { font-size: .88em; border-radius: 0; background: rgba(125,212,232,.08); padding: 1px 5px; }
+  .tag { font-family: "SF Mono","JetBrains Mono",ui-monospace,monospace; font-size: 11px; letter-spacing: .08em; border: 1px solid #2A3040; text-transform: lowercase; }
+  .tags { gap: 5px; }
+  /* tech list */
+  .tech { border-bottom: 1px solid #1E2430; padding: 12px 8px; margin: 0 -8px; }
+  .tech:hover { background: rgba(125,212,232,.05); }
+  .tech .ic { border: 1px solid #2A3040; background: #F2F5F9; }
+  .tech .t { font-family: "SF Mono","JetBrains Mono",ui-monospace,monospace; font-size: 13px; letter-spacing: .04em; }
+  .tech .d { font-size: 13px; }
+  /* images */
+  .shot { border: 1px solid #2A3040; }
+  /* code */
+  pre { border: 1px solid #242A37; background: #06080C; }
+  /* button */
+  .btn {
+    border: 1px solid var(--accent); background: var(--accent); color: #06121A;
+    font-family: "SF Mono","JetBrains Mono",ui-monospace,monospace;
+    letter-spacing: .12em; text-transform: uppercase; font-size: 13px; font-weight: 700;
+    padding: 14px 30px; box-shadow: 4px 4px 0 #12202A;
+  }
+  .btn:hover { transform: translate(-1px,-1px); box-shadow: 6px 6px 0 #12202A; }
+  /* footer */
+  footer { border-top: 1px solid #242A37; padding-top: 26px; margin-top: 56px; font-family: "SF Mono","JetBrains Mono",ui-monospace,monospace; font-size: 12px; letter-spacing: .05em; }
+  /* carousel minor adjustment to fit new language */
+  .carousel { border-color: #242A37; }
+  .carousel-nav { border-color: #242A37; }
+  .banner { border-left-color: #1E2430; }
+  .banner-logo { background: #F2F5F9; }
 </style>
 </head>
 <body>
