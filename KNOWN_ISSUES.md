@@ -11,7 +11,7 @@
 
 **原因**：
 
-`vendor_dlkm.img` 里的内核模块是用本项目内核源码编译的，与设备上运行的原始内核（原包 `Image.73gpu`）的 `struct module` 布局不一致。内核拒绝加载：
+`vendor_dlkm.img` 里的内核模块是用本项目内核源码编译的，与设备上运行的内核的 `struct module` 布局不一致。内核拒绝加载：
 
 ```
 module apfs: .gnu.linkonce.this_module section size must match the
@@ -21,14 +21,7 @@ insmod: failed to load ...: Exec format error
 
 **临时解决**：
 
-换回原包自带的 `vendor_dlkm.img`（512 MiB ext4），触摸和音频模块即可加载：
-
-```sh
-# iOS 侧（root）
-cd /private/preboot/android
-cp -a vendor_dlkm.img vendor_dlkm.img.new-build
-cp -a vendor_dlkm.img.prev vendor_dlkm.img   # 若之前备份过
-```
+使用随附的预编译模块包（`scripts/modules/`，已用本设备内核验证），通过 `enable-wifi-bt.sh` 或 `enable-wifi-bt.ps1` 加载。
 
 **根治**：
 
@@ -49,7 +42,7 @@ cp -a vendor_dlkm.img.prev vendor_dlkm.img   # 若之前备份过
 
 ## 3. Wi-Fi 与蓝牙需要手动启用
 
-内核模块可以加载（用原包模块），但需要手动运行：
+内核模块可以加载（使用随附模块包），但需要手动运行：
 
 ```bash
 ./scripts/enable-wifi-bt.sh

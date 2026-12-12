@@ -1,5 +1,5 @@
 #!/bin/bash
-# enable-wifi-bt.sh — 加载原包内核模块，启用 Wi-Fi、蓝牙、触摸（音频部分见 KNOWN_ISSUES）
+# enable-wifi-bt.sh — 加载随附内核模块，启用 Wi-Fi、蓝牙、触摸（音频部分见 KNOWN_ISSUES）
 # 用法: ./enable-wifi-bt.sh [serial]
 # 依赖: modules/ 与 firmware/ 目录（release 包内自带）
 set -u
@@ -14,7 +14,7 @@ echo "== 设备: $S"
 $ADB -s "$S" root >/dev/null 2>&1 || true
 sleep 2
 
-echo "== 1/5 推送原包模块与固件"
+echo "== 1/5 推送内核模块与固件"
 $ADB -s "$S" shell 'mkdir -p /data/local/tmp/origall /data/local/tmp/firmware' >/dev/null 2>&1
 $ADB -s "$S" push "$DIR/modules/." /data/local/tmp/origall/ 2>&1 | tail -1
 $ADB -s "$S" push "$DIR/firmware/." /data/local/tmp/firmware/ 2>&1 | tail -1
