@@ -301,6 +301,10 @@
   .shots { grid-template-columns: repeat(3, 1fr); }
   @media (max-width: 900px) { .shots { grid-template-columns: repeat(2, 1fr); } }
   @media (max-width: 600px) { .shots { grid-template-columns: 1fr; } }
+
+  .shot-i18n { position: relative; cursor: pointer; }
+  .shot-i18n .shot-zh { position: absolute; left: 0; top: 0; width: 100%; opacity: 0; transition: opacity .18s ease; }
+  .shot-i18n:hover .shot-zh, .shot-i18n.zh .shot-zh { opacity: 1; }
 </style>
 </head>
 <body>
@@ -571,7 +575,11 @@
 
   <h2 class="section-title">界面截图</h2>
   <div class="shots">
-    <div><img class="shot" src="img/welcome.png" alt="首次启动"><div class="shot-cap">首次启动 · LineageOS 欢迎页</div></div>
+    <div class="shot-i18n" onclick="this.classList.toggle('zh')">
+      <img class="shot" src="img/welcome.png" alt="首次启动（英文）">
+      <img class="shot shot-zh" src="img/welcome-zh.png" alt="首次启动（中文）">
+      <div class="shot-cap">首次启动 · 悬停或点击切换中文</div>
+    </div>
     <div><img class="shot" src="img/hero.png" alt="关于本机"><div class="shot-cap">关于本机（MD3E 动态取色）</div></div>
     <div><img class="shot" src="img/detail.png" alt="详情"><div class="shot-cap">快捷操作（ButtonGroup）</div></div>
   </div>
