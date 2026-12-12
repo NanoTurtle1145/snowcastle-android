@@ -260,9 +260,9 @@ fun AboutScreen() {
                 Column(Modifier.padding(20.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
                     Text("系统信息", style = MaterialTheme.typography.titleSmall,
                         color = MaterialTheme.colorScheme.primary)
-                    InfoRow("Android", "${Build.VERSION.RELEASE} · API ${Build.VERSION.SDK_INT}")
+                    InfoRow("Android", "${Build.VERSION.RELEASE} (API ${Build.VERSION.SDK_INT})")
                     InfoRow("LineageOS", prop("ro.lineage.version").ifEmpty { "24.0" })
-                    InfoRow("内核", System.getProperty("os.version") + " · " + Build.SUPPORTED_ABIS[0])
+                    InfoRow("内核", "${System.getProperty("os.version")} (${Build.SUPPORTED_ABIS[0]})")
                     InfoRow("芯片", "Apple A9 (TSMC S8003)")
                     InfoRow("Apple 型号", "iPhone8,2 (N66m)")
                     InfoRow("LineageOS 代号", "snowcastle")
