@@ -56,6 +56,11 @@
   .tech .ic svg { width: 20px; height: 20px; stroke: var(--primary); fill: none; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
   .tech .t { font-weight: 600; font-size: 15px; }
   .tech .d { color: var(--text-dim); font-size: 13.5px; }
+  .tech { text-decoration: none; color: inherit; display: flex; gap: 14px; padding: 13px 10px; margin: 0 -10px; border-radius: 14px; border-bottom: 1px solid rgba(38,43,56,.5); align-items: center; transition: background .18s ease; }
+  .tech:last-child { border-bottom: 0; }
+  .tech:hover { background: rgba(125,212,232,.07); }
+  .tech img { width: 22px; height: 22px; filter: invert(85%) sepia(30%) saturate(400%) hue-rotate(150deg) brightness(105%); }
+
   .shots { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
   @media (max-width: 760px) { .shots { grid-template-columns: 1fr; } h1 { font-size: 34px; } .hero { padding: 36px 28px; border-radius: 30px; } }
   .shot { width: 100%; border-radius: 22px; border: 1px solid var(--border); display: block; }
@@ -158,16 +163,62 @@
   <h2 class="section-title">使用到的项目与组件</h2>
   <div class="grid">
     <div class="card">
-      <div class="tech"><div class="ic"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h10"/></svg></div><div><div class="t">checkm8 / palera1n / pongoOS</div><div class="d">A9 设备引导链，DFU 注入与 Linux 引导</div></div></div>
-      <div class="tech"><div class="ic"><svg viewBox="0 0 24 24"><path d="M12 3v18M5 8l7-5 7 5M5 16l7 5 7-5"/></svg></div><div><div class="t">m1n1（Orchard）</div><div class="d">Apple Silicon 引导加载器 / 设备树传递</div></div></div>
-      <div class="tech"><div class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9 15l3-6 3 6"/></svg></div><div><div class="t">HoolockLinux 内核</div><div class="d">7.3.0-rc1+，A9 与 Android 补丁</div></div></div>
-      <div class="tech"><div class="ic"><svg viewBox="0 0 24 24"><path d="M4 4h16v16H4z"/><path d="M8 9h8M8 13h8M8 17h5"/></svg></div><div><div class="t">linux-apfs-rw</div><div class="d">APFS 读写模块（部署镜像到 iOS 分区）</div></div></div>
+      <h3>引导与内核</h3>
+    <a class="tech" href="https://github.com/axi0mX/ipwndfu" target="_blank" rel="noopener">
+      <div class="ic"><img src="img/github.svg" alt=""></div>
+      <div><div class="t">checkm8 (ipwndfu)</div><div class="d">A5–A11 BootROM 漏洞，DFU 入口</div></div>
+    </a>
+    <a class="tech" href="https://checkra.in/" target="_blank" rel="noopener">
+      <div class="ic"><img src="img/github.svg" alt=""></div>
+      <div><div class="t">checkra1n</div><div class="d">基于 checkm8 的越狱 / 引导工具</div></div>
+    </a>
+    <a class="tech" href="https://palera.in/" target="_blank" rel="noopener">
+      <div class="ic"><img src="img/github.svg" alt=""></div>
+      <div><div class="t">palera1n</div><div class="d">iOS 15–18 的 checkm8 引导工具</div></div>
+    </a>
+    <a class="tech" href="https://github.com/checkra1n/pongoOS" target="_blank" rel="noopener">
+      <div class="ic"><img src="img/github.svg" alt=""></div>
+      <div><div class="t">pongoOS</div><div class="d">checkra1n 团队的二级引导环境（pongoterm）</div></div>
+    </a>
+    <a class="tech" href="https://github.com/AsahiLinux/m1n1" target="_blank" rel="noopener">
+      <div class="ic"><img src="img/asahilinux.svg" alt=""></div>
+      <div><div class="t">m1n1</div><div class="d">Apple Silicon 引导加载器（Orchard 分支）</div></div>
+    </a>
+    <a class="tech" href="https://github.com/HoolockLinux" target="_blank" rel="noopener">
+      <div class="ic"><img src="img/linux.svg" alt=""></div>
+      <div><div class="t">HoolockLinux</div><div class="d">A9 移植的 Linux 内核 7.3.0-rc1+</div></div>
+    </a>
+    <a class="tech" href="https://github.com/linux-apfs/linux-apfs-rw" target="_blank" rel="noopener">
+      <div class="ic"><img src="img/github.svg" alt=""></div>
+      <div><div class="t">linux-apfs-rw</div><div class="d">APFS 读写内核模块</div></div>
+    </a>
     </div>
     <div class="card">
-      <div class="tech"><div class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M4 12h16"/></svg></div><div><div class="t">LineageOS 24</div><div class="d">Android 17 源码与 mainline 设备树</div></div></div>
-      <div class="tech"><div class="ic"><svg viewBox="0 0 24 24"><path d="M4 18l4-12 4 9 4-9 4 12"/></svg></div><div><div class="t">AOSP Soong / Ninja</div><div class="d">系统镜像构建（system / vendor / vendor_dlkm）</div></div></div>
-      <div class="tech"><div class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="12" rx="2"/><path d="M8 21h8"/></svg></div><div><div class="t">Mesa zink + PowerVR</div><div class="d">GPU 渲染（Vulkan over GLES）</div></div></div>
-      <div class="tech"><div class="ic"><svg viewBox="0 0 24 24"><path d="M12 3v18M5 8h14M5 16h14"/></svg></div><div><div class="t">Material 3 Expressive</div><div class="d">Jetpack Compose 界面（material3 1.5.0-alpha25）</div></div></div>
+      <h3>系统与界面</h3>
+    <a class="tech" href="https://lineageos.org/" target="_blank" rel="noopener">
+      <div class="ic"><img src="img/lineageos.svg" alt=""></div>
+      <div><div class="t">LineageOS 24</div><div class="d">Android 17 源码与 mainline 设备树</div></div>
+    </a>
+    <a class="tech" href="https://source.android.com/" target="_blank" rel="noopener">
+      <div class="ic"><img src="img/android.svg" alt=""></div>
+      <div><div class="t">AOSP · Soong</div><div class="d">system / vendor / vendor_dlkm 镜像构建</div></div>
+    </a>
+    <a class="tech" href="https://www.mesa3d.org/" target="_blank" rel="noopener">
+      <div class="ic"><img src="img/mesa.svg" alt=""></div>
+      <div><div class="t">Mesa (zink)</div><div class="d">GPU 渲染：Vulkan over GLES</div></div>
+    </a>
+    <a class="tech" href="https://developer.android.com/jetpack/compose" target="_blank" rel="noopener">
+      <div class="ic"><img src="img/android.svg" alt=""></div>
+      <div><div class="t">Jetpack Compose</div><div class="d">声明式 UI 框架</div></div>
+    </a>
+    <a class="tech" href="https://m3.material.io/" target="_blank" rel="noopener">
+      <div class="ic"><img src="img/android.svg" alt=""></div>
+      <div><div class="t">Material 3 Expressive</div><div class="d">material3 1.5.0-alpha25 组件与动效</div></div>
+    </a>
+    <a class="tech" href="https://github.com/NanoTurtle1145/snowcastle-android" target="_blank" rel="noopener">
+      <div class="ic"><img src="img/github.svg" alt=""></div>
+      <div><div class="t">snowcastle-android</div><div class="d">本项目：补丁、脚本、MD3E App</div></div>
+    </a>
     </div>
   </div>
 
