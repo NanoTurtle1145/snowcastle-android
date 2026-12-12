@@ -264,7 +264,8 @@ fun AboutScreen() {
                     InfoRow("LineageOS", prop("ro.lineage.version").ifEmpty { "24.0" })
                     InfoRow("内核", System.getProperty("os.version") + " · " + Build.SUPPORTED_ABIS[0])
                     InfoRow("芯片", "Apple A9 (TSMC S8003)")
-                    InfoRow("设备代号", "snowcastle (iPhone8,2)")
+                    InfoRow("Apple 型号", "iPhone8,2 (N66m)")
+                    InfoRow("LineageOS 代号", "snowcastle")
                 }
             }
 
