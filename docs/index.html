@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>snowcastle — iPhone 6s Plus · LineageOS 24</title>
+<meta name="description" content="在 iPhone 6s Plus (Apple A9) 上运行 LineageOS 24 (Android 17) 的移植项目">
+<style>
+  :root {
+    --bg: #0B0D12;
+    --surface: #14171F;
+    --surface-high: #1B1F2A;
+    --border: #262B38;
+    --text: #E8EAF0;
+    --text-dim: #9AA3B5;
+    --primary: #7FD4E8;
+    --primary-container: #14343F;
+    --accent: #4DC3FF;
+    --ok: #4ADE80;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    background: radial-gradient(1200px 600px at 20% -10%, #123039 0%, var(--bg) 55%);
+    color: var(--text);
+    font-family: -apple-system, "SF Pro Text", "PingFang SC", "Noto Sans SC", system-ui, sans-serif;
+    line-height: 1.6;
+    min-height: 100vh;
+  }
+  .wrap { max-width: 1040px; margin: 0 auto; padding: 64px 24px 80px; }
+  .hero {
+    background: linear-gradient(135deg, #14343F 0%, #1B2A44 55%, #23314F 100%);
+    border-radius: 40px;
+    padding: 48px 40px;
+    margin-bottom: 20px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::after {
+    content: "";
+    position: absolute; right: -80px; top: -80px;
+    width: 320px; height: 320px; border-radius: 50%;
+    background: radial-gradient(circle, rgba(125,212,232,.22), transparent 70%);
+  }
+  .device-icon {
+    width: 64px; height: 64px; border-radius: 20px;
+    background: rgba(125,212,232,.14);
+    display: flex; align-items: center; justify-content: center;
+    margin-bottom: 28px;
+  }
+  .device-icon svg { width: 34px; height: 34px; stroke: var(--primary); }
+  h1 { font-size: 52px; line-height: 1.1; letter-spacing: -.02em; font-weight: 650; }
+  .sub { color: var(--primary); font-size: 20px; margin-top: 10px; font-weight: 500; }
+  .status {
+    display: inline-flex; align-items: center; gap: 8px;
+    margin-top: 24px; padding: 8px 16px; border-radius: 999px;
+    background: rgba(74,222,128,.1); color: var(--ok);
+    font-size: 14px; font-weight: 500;
+  }
+  .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--ok); animation: pulse 2s infinite; }
+  @keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: .35; } }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; margin-bottom: 20px; }
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 28px;
+    padding: 28px;
+  }
+  .card h2 { font-size: 17px; font-weight: 600; color: var(--primary); margin-bottom: 18px; letter-spacing: .01em; }
+  .row { display: flex; justify-content: space-between; gap: 16px; padding: 11px 0; border-bottom: 1px solid rgba(38,43,56,.55); font-size: 14.5px; }
+  .row:last-child { border-bottom: 0; }
+  .row .k { color: var(--text-dim); flex-shrink: 0; }
+  .row .v { color: var(--text); text-align: right; font-variant-numeric: tabular-nums; }
+  .shot { width: 100%; border-radius: 24px; border: 1px solid var(--border); display: block; }
+  .shots { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 20px; }
+  @media (max-width: 760px) { .shots { grid-template-columns: 1fr; } h1 { font-size: 36px; } .hero { padding: 36px 28px; border-radius: 32px; } }
+  .feature { display: flex; gap: 14px; padding: 12px 0; }
+  .feature .ic { width: 34px; height: 34px; border-radius: 12px; background: rgba(125,212,232,.12); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+  .feature .ic svg { width: 18px; height: 18px; stroke: var(--primary); }
+  .feature .t { font-weight: 600; font-size: 15px; }
+  .feature .d { color: var(--text-dim); font-size: 13.5px; }
+  pre {
+    background: #0A0C11; border: 1px solid var(--border); border-radius: 16px;
+    padding: 18px 20px; overflow-x: auto; font-size: 13px; line-height: 1.65;
+    font-family: "SF Mono", "JetBrains Mono", ui-monospace, monospace; color: #C9D4E3;
+  }
+  code { font-family: "SF Mono", "JetBrains Mono", ui-monospace, monospace; font-size: .92em; background: rgba(125,212,232,.1); padding: 2px 6px; border-radius: 6px; color: var(--primary); }
+  pre code { background: none; padding: 0; color: inherit; }
+  .btn {
+    display: inline-flex; align-items: center; gap: 10px;
+    background: linear-gradient(90deg, #2F7CF6, #4DC3FF);
+    color: #06121A; font-weight: 650; font-size: 15px;
+    padding: 14px 28px; border-radius: 999px; text-decoration: none;
+    margin-top: 28px; transition: transform .2s ease;
+  }
+  .btn:hover { transform: translateY(-2px); }
+  footer { text-align: center; color: var(--text-dim); font-size: 13px; margin-top: 40px; }
+  a.plain { color: var(--primary); text-decoration: none; }
+  .badge { display: inline-block; font-size: 12px; color: var(--text-dim); border: 1px solid var(--border); border-radius: 999px; padding: 3px 10px; margin-right: 6px; margin-top: 6px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <section class="hero">
+    <div class="device-icon">
+      <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="7" y="2.5" width="10" height="19" rx="2.4"/><path d="M10 18.5h4"/>
+      </svg>
+    </div>
+    <h1>iPhone 6s Plus<br>LineageOS 24</h1>
+    <div class="sub">Snowcastle · Apple A9 (TSMC S8003) · Android 17</div>
+    <div class="status"><span class="dot"></span>从源码编译 · 正在运行</div>
+  </section>
+
+  <div class="shots">
+    <img class="shot" src="img/hero.png" alt="关于本机 M3E 页面">
+    <img class="shot" src="img/detail.png" alt="详情页面">
+  </div>
+
+  <div class="grid">
+    <div class="card">
+      <h2>设备状态</h2>
+      <div class="row"><span class="k">系统</span><span class="v">LineageOS 24.0 / Android 17</span></div>
+      <div class="row"><span class="k">内核</span><span class="v">HoolockLinux 7.3.0-rc1+</span></div>
+      <div class="row"><span class="k">GPU</span><span class="v">Mesa zink · PowerVR A9</span></div>
+      <div class="row"><span class="k">触摸</span><span class="v">apple-z2</span></div>
+      <div class="row"><span class="k">内存页</span><span class="v">16K</span></div>
+      <div class="row"><span class="k">构建</span><span class="v">system / vendor / vendor_dlkm</span></div>
+    </div>
+
+    <div class="card">
+      <h2>项目内容</h2>
+      <div class="feature">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round"><path d="M12 3v18M3 12h18"/></svg></div>
+        <div><div class="t">about-md3e</div><div class="d">Material 3 Expressive 的「关于本机」独立 App</div></div>
+      </div>
+      <div class="feature">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round"><path d="M4 4h16v16H4z"/><path d="M8 12h8M12 8v8"/></svg></div>
+        <div><div class="t">patches</div><div class="d">device tree / Settings / 内核 / soong 共 8 个补丁</div></div>
+      </div>
+      <div class="feature">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg></div>
+        <div><div class="t">scripts</div><div class="d">构建、监控、推送、启动链工具</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card" style="margin-bottom:20px">
+    <h2>快速开始</h2>
+    <pre><code>git clone https://github.com/NanoTurtle1145/snowcastle-android
+cd snowcastle-android/about-md3e
+./gradlew :app:assembleDebug</code></pre>
+    <div style="margin-top:18px">
+      <span class="badge">Android 17</span>
+      <span class="badge">LineageOS 24</span>
+      <span class="badge">Material 3 Expressive</span>
+      <span class="badge">Apple A9</span>
+      <span class="badge">snowcastle</span>
+    </div>
+    <a class="btn" href="https://github.com/NanoTurtle1145/snowcastle-android">
+      GitHub · NanoTurtle1145
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+    </a>
+  </div>
+
+  <footer>
+    Snowcastle · Built from source · <a class="plain" href="https://github.com/NanoTurtle1145">NanoTurtle1145</a>
+  </footer>
+</div>
+</body>
+</html>
