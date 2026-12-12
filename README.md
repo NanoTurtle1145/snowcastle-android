@@ -9,6 +9,20 @@ iPhone 6s Plus 运行 LineageOS 24（Android 17）的移植项目。
 - 内核：HoolockLinux 7.3.0-rc1+，16K 页
 - 系统：自编译 system / vendor / vendor_dlkm
 
+
+## 发布
+
+### v1.0.0（2026-12-12）
+
+第一版可启动构建。
+
+- `snowcastle-images-20261212.tar.gz`：system.img、vendor.img、vendor_dlkm.img
+- `Settings.apk`：带「移植者 / GitHub / 系统定制」条目的系统设置
+- `about-md3e.apk`：Material 3 Expressive 关于本机
+- `scripts-20261212.tar.gz`：部署与启动脚本
+
+已知问题见 [KNOWN_ISSUES.md](KNOWN_ISSUES.md)。
+
 ## 目录
 
 | 目录 | 内容 |
