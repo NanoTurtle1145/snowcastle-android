@@ -38,6 +38,61 @@
   .row:last-child { border-bottom: 0; }
   .row .k { color: var(--text-dim); flex-shrink: 0; }
   .row .v { text-align: right; }
+
+  /* ===== 硬朗线条轮播 ===== */
+  .carousel-block { margin: 6px 0 10px; }
+  .carousel {
+    position: relative;
+    border: 1px solid #2A3040;
+    background: #0C0F16;
+    overflow: hidden;
+  }
+  .carousel::before {
+    content: ""; position: absolute; inset: 0; pointer-events: none;
+    background-image:
+      linear-gradient(rgba(125,212,232,.05) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(125,212,232,.05) 1px, transparent 1px);
+    background-size: 44px 44px;
+  }
+  .carousel-track { display: flex; transition: transform .55s cubic-bezier(.7,0,.2,1); position: relative; z-index: 1; }
+  .banner {
+    flex: 0 0 100%; display: flex; align-items: center; gap: 28px;
+    padding: 30px 36px; min-height: 156px; position: relative;
+  }
+  .banner + .banner { border-left: 1px solid #222836; }
+  .banner-logo {
+    width: 76px; height: 76px; flex-shrink: 0;
+    background: #F2F5F9; border: 1px solid #39414F;
+    display: flex; align-items: center; justify-content: center;
+    padding: 10px;
+  }
+  .banner-logo img { max-width: 100%; max-height: 100%; object-fit: contain; }
+  .banner-logo svg { width: 100%; height: 100%; }
+  .banner-body { min-width: 0; }
+  .banner-kicker { font-family: "SF Mono","JetBrains Mono",ui-monospace,monospace; font-size: 11px; letter-spacing: .22em; color: var(--accent); text-transform: uppercase; }
+  .banner-name { font-family: "SF Mono","JetBrains Mono",ui-monospace,monospace; font-size: 26px; font-weight: 700; letter-spacing: .04em; color: #fff; margin: 4px 0 6px; text-transform: uppercase; }
+  .banner-desc { color: var(--text-dim); font-size: 13.5px; line-height: 1.5; }
+  .banner-link { display: inline-flex; align-items: center; gap: 6px; margin-top: 10px; font-family: "SF Mono","JetBrains Mono",ui-monospace,monospace; font-size: 12px; color: var(--primary); text-decoration: none; border-bottom: 1px solid rgba(125,212,232,.4); padding-bottom: 1px; }
+  .banner-link:hover { border-color: var(--primary); }
+  .banner-index {
+    position: absolute; right: 26px; bottom: 18px; font-family: "SF Mono","JetBrains Mono",ui-monospace,monospace;
+    font-size: 42px; font-weight: 800; color: transparent;
+    -webkit-text-stroke: 1px #2E3747; letter-spacing: -.03em; line-height: 1;
+  }
+  .carousel-nav {
+    display: flex; align-items: center; gap: 14px; justify-content: space-between;
+    border: 1px solid #2A3040; border-top: 0; background: #0A0D13; padding: 10px 14px;
+  }
+  .nav-group { display: flex; gap: 8px; }
+  .nav-btn {
+    width: 34px; height: 30px; background: transparent; border: 1px solid #333B4C; color: var(--text-dim);
+    font-family: "SF Mono",monospace; font-size: 15px; cursor: pointer; transition: all .18s ease;
+  }
+  .nav-btn:hover { border-color: var(--primary); color: var(--primary); }
+  .dots { display: flex; gap: 6px; align-items: center; }
+  .dot-line { width: 26px; height: 2px; background: #2A3040; cursor: pointer; transition: all .2s ease; border: 0; padding: 0; }
+  .dot-line.active { background: var(--accent); transform: scaleY(2); }
+
   /* timeline */
   .timeline { position: relative; padding-left: 34px; }
   .timeline::before { content: ""; position: absolute; left: 11px; top: 8px; bottom: 8px; width: 2px; background: linear-gradient(180deg, var(--accent), rgba(47,124,246,.15)); border-radius: 2px; }
@@ -93,6 +148,122 @@
     <p class="lede">把 iOS 设备变成一台完整的 Android 手机：从 checkm8 引导链、自编译的 Linux 内核，到从源码构建的 LineageOS 24 system / vendor / vendor_dlkm 镜像，全部跑在这台 iPhone 6s Plus 上。</p>
     <div class="status"><span class="dot"></span>已从源码构建并成功启动</div>
   </section>
+
+  
+  <div class="carousel-block">
+    <div class="carousel" id="proj-carousel">
+      <div class="carousel-track" id="carousel-track">
+      <div class="banner">
+        <div class="banner-logo"><img src="img/banners/checkra1n.png" alt="CHECKRA1N"></div>
+        <div class="banner-body">
+          <div class="banner-kicker">BOOT / JAILBREAK</div>
+          <div class="banner-name">CHECKRA1N</div>
+          <div class="banner-desc">基于 checkm8 漏洞的越狱与引导工具，iOS 12+。</div>
+          <a class="banner-link" href="https://checkra.in/" target="_blank" rel="noopener">checkra.in <span>→</span></a>
+        </div>
+        <div class="banner-index">01</div>
+      </div>
+      <div class="banner">
+        <div class="banner-logo"><img src="img/banners/palera1n.png" alt="PALERA1N"></div>
+        <div class="banner-body">
+          <div class="banner-kicker">BOOT</div>
+          <div class="banner-name">PALERA1N</div>
+          <div class="banner-desc">iOS 15–18 的 checkm8 半越狱引导工具，命令行 + 图形界面。</div>
+          <a class="banner-link" href="https://palera.in/" target="_blank" rel="noopener">palera.in <span>→</span></a>
+        </div>
+        <div class="banner-index">02</div>
+      </div>
+      <div class="banner">
+        <div class="banner-logo"><img src="img/banners/pongoos.png" alt="PONGOOS"></div>
+        <div class="banner-body">
+          <div class="banner-kicker">BOOTLOADER</div>
+          <div class="banner-name">PONGOOS</div>
+          <div class="banner-desc">checkra1n 团队的二级引导环境，提供 pongoterm 交互式加载 Linux。</div>
+          <a class="banner-link" href="https://github.com/checkra1n/pongoOS" target="_blank" rel="noopener">github.com/checkra1n/pongoOS <span>→</span></a>
+        </div>
+        <div class="banner-index">03</div>
+      </div>
+      <div class="banner">
+        <div class="banner-logo"><img src="img/banners/m1n1.png" alt="M1N1"></div>
+        <div class="banner-body">
+          <div class="banner-kicker">BOOTLOADER</div>
+          <div class="banner-name">M1N1</div>
+          <div class="banner-desc">Apple Silicon 引导加载器，负责设备树与内核跳转（Orchard 分支）。</div>
+          <a class="banner-link" href="https://github.com/AsahiLinux/m1n1" target="_blank" rel="noopener">github.com/AsahiLinux/m1n1 <span>→</span></a>
+        </div>
+        <div class="banner-index">04</div>
+      </div>
+      <div class="banner">
+        <div class="banner-logo"><img src="img/banners/hoolocklinux.png" alt="HOOLOCKLINUX"></div>
+        <div class="banner-body">
+          <div class="banner-kicker">KERNEL</div>
+          <div class="banner-name">HOOLOCKLINUX</div>
+          <div class="banner-desc">为 Apple A9 移植的 Linux 内核，7.3.0-rc1+，16K 页。</div>
+          <a class="banner-link" href="https://github.com/HoolockLinux" target="_blank" rel="noopener">github.com/HoolockLinux <span>→</span></a>
+        </div>
+        <div class="banner-index">05</div>
+      </div>
+      <div class="banner">
+        <div class="banner-logo"><img src="img/banners/linux-apfs-rw.png" alt="LINUX-APFS-RW"></div>
+        <div class="banner-body">
+          <div class="banner-kicker">FILESYSTEM</div>
+          <div class="banner-name">LINUX-APFS-RW</div>
+          <div class="banner-desc">APFS 读写内核模块，把镜像部署到 iOS 的 preboot 分区。</div>
+          <a class="banner-link" href="https://github.com/linux-apfs/linux-apfs-rw" target="_blank" rel="noopener">github.com/linux-apfs/linux-apfs-rw <span>→</span></a>
+        </div>
+        <div class="banner-index">06</div>
+      </div>
+      <div class="banner">
+        <div class="banner-logo"><img src="img/banners/lineageos.svg" alt="LINEAGEOS 24"></div>
+        <div class="banner-body">
+          <div class="banner-kicker">SYSTEM</div>
+          <div class="banner-name">LINEAGEOS 24</div>
+          <div class="banner-desc">Android 17 源码与 mainline 通用设备树，system/vendor 镜像来源。</div>
+          <a class="banner-link" href="https://lineageos.org/" target="_blank" rel="noopener">lineageos.org <span>→</span></a>
+        </div>
+        <div class="banner-index">07</div>
+      </div>
+      <div class="banner">
+        <div class="banner-logo"><img src="img/banners/mesa.svg" alt="MESA"></div>
+        <div class="banner-body">
+          <div class="banner-kicker">GRAPHICS</div>
+          <div class="banner-name">MESA</div>
+          <div class="banner-desc">zink（Vulkan over GLES）+ PowerVR 驱动，让 SurfaceFlinger 跑起来。</div>
+          <a class="banner-link" href="https://www.mesa3d.org/" target="_blank" rel="noopener">mesa3d.org <span>→</span></a>
+        </div>
+        <div class="banner-index">08</div>
+      </div>
+      <div class="banner">
+        <div class="banner-logo"><img src="img/banners/android.svg" alt="AOSP · SOONG"></div>
+        <div class="banner-body">
+          <div class="banner-kicker">BUILD</div>
+          <div class="banner-name">AOSP · SOONG</div>
+          <div class="banner-desc">AOSP 构建系统，产出 system / vendor / vendor_dlkm 三件套镜像。</div>
+          <a class="banner-link" href="https://source.android.com/" target="_blank" rel="noopener">source.android.com <span>→</span></a>
+        </div>
+        <div class="banner-index">09</div>
+      </div>
+      <div class="banner">
+        <div class="banner-logo"><img src="img/banners/nanoturtle.png" alt="SNOWCASTLE-ANDROID"></div>
+        <div class="banner-body">
+          <div class="banner-kicker">PROJECT</div>
+          <div class="banner-name">SNOWCASTLE-ANDROID</div>
+          <div class="banner-desc">本项目：设备树补丁、构建脚本、MD3E 界面与完整过程记录。</div>
+          <a class="banner-link" href="https://github.com/NanoTurtle1145/snowcastle-android" target="_blank" rel="noopener">github.com/NanoTurtle1145/snowcastle-android <span>→</span></a>
+        </div>
+        <div class="banner-index">10</div>
+      </div>
+      </div>
+    </div>
+    <div class="carousel-nav">
+      <div class="nav-group">
+        <button class="nav-btn" id="prev-btn" aria-label="上一个">‹</button>
+        <button class="nav-btn" id="next-btn" aria-label="下一个">›</button>
+      </div>
+      <div class="dots" id="carousel-dots"></div>
+      <div style="font-family:'SF Mono',monospace;font-size:11px;letter-spacing:.18em;color:#58627a" id="carousel-counter">01 / 10</div>
+    </div>
+  </div>
 
   <h2 class="section-title">项目概述</h2>
   <div class="grid">
@@ -275,5 +446,37 @@ scp -P 2222 system.img vendor.img vendor_dlkm.img mobile@127.0.0.1:/var/mobile/
     snowcastle · iPhone 6s Plus · LineageOS 24 (Android 17) · Built from source by <a class="plain" href="https://github.com/NanoTurtle1145">NanoTurtle1145</a>
   </footer>
 </div>
+
+<script>
+(function(){
+  var track = document.getElementById('carousel-track');
+  if (!track) return;
+  var slides = track.children.length;
+  var dotsBox = document.getElementById('carousel-dots');
+  var counter = document.getElementById('carousel-counter');
+  var current = 0, timer = null;
+  for (var i = 0; i < slides; i++) {
+    var b = document.createElement('button');
+    b.className = 'dot-line' + (i === 0 ? ' active' : '');
+    b.setAttribute('aria-label', '第' + (i+1) + '张');
+    (function(idx){ b.onclick = function(){ go(idx); restart(); }; })(i);
+    dotsBox.appendChild(b);
+  }
+  function go(n){
+    current = (n + slides) % slides;
+    track.style.transform = 'translateX(-' + (current * 100) + '%)';
+    var ds = dotsBox.children;
+    for (var j = 0; j < ds.length; j++) ds[j].classList.toggle('active', j === current);
+    counter.textContent = String(current+1).padStart(2,'0') + ' / ' + String(slides).padStart(2,'0');
+  }
+  function restart(){ if (timer) clearInterval(timer); timer = setInterval(function(){ go(current+1); }, 4500); }
+  document.getElementById('prev-btn').onclick = function(){ go(current-1); restart(); };
+  document.getElementById('next-btn').onclick = function(){ go(current+1); restart(); };
+  var box = document.getElementById('proj-carousel');
+  box.addEventListener('mouseenter', function(){ if(timer) clearInterval(timer); });
+  box.addEventListener('mouseleave', restart);
+  restart();
+})();
+</script>
 </body>
 </html>
