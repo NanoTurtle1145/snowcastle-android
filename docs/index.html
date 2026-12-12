@@ -3,160 +3,217 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>snowcastle — iPhone 6s Plus · LineageOS 24</title>
-<meta name="description" content="在 iPhone 6s Plus (Apple A9) 上运行 LineageOS 24 (Android 17) 的移植项目">
+<title>snowcastle — iPhone 6s Plus · Android 17 / LineageOS 24</title>
+<meta name="description" content="在 iPhone 6s Plus (Apple A9) 上从源码构建并运行 LineageOS 24 (Android 17) 的完整移植项目">
 <style>
   :root {
-    --bg: #0B0D12;
-    --surface: #14171F;
-    --surface-high: #1B1F2A;
-    --border: #262B38;
-    --text: #E8EAF0;
-    --text-dim: #9AA3B5;
-    --primary: #7FD4E8;
-    --primary-container: #14343F;
-    --accent: #4DC3FF;
-    --ok: #4ADE80;
+    --bg: #0B0D12; --surface: #14171F; --surface-high: #1B1F2A; --border: #262B38;
+    --text: #E8EAF0; --text-dim: #9AA3B5; --primary: #7FD4E8; --accent: #4DC3FF; --ok: #4ADE80;
   }
   * { margin: 0; padding: 0; box-sizing: border-box; }
   body {
-    background: radial-gradient(1200px 600px at 20% -10%, #123039 0%, var(--bg) 55%);
-    color: var(--text);
-    font-family: -apple-system, "SF Pro Text", "PingFang SC", "Noto Sans SC", system-ui, sans-serif;
-    line-height: 1.6;
-    min-height: 100vh;
+    background: radial-gradient(1200px 700px at 15% -10%, #123039 0%, var(--bg) 55%);
+    color: var(--text); font-family: -apple-system, "SF Pro Text", "PingFang SC", "Noto Sans SC", system-ui, sans-serif;
+    line-height: 1.65; min-height: 100vh;
   }
-  .wrap { max-width: 1040px; margin: 0 auto; padding: 64px 24px 80px; }
-  .hero {
-    background: linear-gradient(135deg, #14343F 0%, #1B2A44 55%, #23314F 100%);
-    border-radius: 40px;
-    padding: 48px 40px;
-    margin-bottom: 20px;
-    position: relative;
-    overflow: hidden;
-  }
-  .hero::after {
-    content: "";
-    position: absolute; right: -80px; top: -80px;
-    width: 320px; height: 320px; border-radius: 50%;
-    background: radial-gradient(circle, rgba(125,212,232,.22), transparent 70%);
-  }
-  .device-icon {
-    width: 64px; height: 64px; border-radius: 20px;
-    background: rgba(125,212,232,.14);
-    display: flex; align-items: center; justify-content: center;
-    margin-bottom: 28px;
-  }
-  .device-icon svg { width: 34px; height: 34px; stroke: var(--primary); }
-  h1 { font-size: 52px; line-height: 1.1; letter-spacing: -.02em; font-weight: 650; }
-  .sub { color: var(--primary); font-size: 20px; margin-top: 10px; font-weight: 500; }
-  .status {
-    display: inline-flex; align-items: center; gap: 8px;
-    margin-top: 24px; padding: 8px 16px; border-radius: 999px;
-    background: rgba(74,222,128,.1); color: var(--ok);
-    font-size: 14px; font-weight: 500;
-  }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 60px 24px 90px; }
+  .hero { background: linear-gradient(135deg, #14343F 0%, #1B2A44 55%, #23314F 100%); border-radius: 40px; padding: 52px 44px; position: relative; overflow: hidden; margin-bottom: 20px; }
+  .hero::after { content: ""; position: absolute; right: -100px; top: -100px; width: 360px; height: 360px; border-radius: 50%; background: radial-gradient(circle, rgba(125,212,232,.2), transparent 70%); }
+  .logos { display: flex; gap: 18px; align-items: center; margin-bottom: 30px; }
+  .logo-box { width: 62px; height: 62px; border-radius: 20px; background: rgba(125,212,232,.13); display: flex; align-items: center; justify-content: center; }
+  .logo-box svg { width: 32px; height: 32px; fill: var(--primary); }
+  .logo-box.lineage { border-radius: 50%; }
+  h1 { font-size: 50px; line-height: 1.08; letter-spacing: -.02em; font-weight: 650; }
+  .sub { color: var(--primary); font-size: 19px; margin-top: 12px; font-weight: 500; }
+  .lede { color: var(--text-dim); font-size: 15.5px; margin-top: 18px; max-width: 720px; }
+  .status { display: inline-flex; align-items: center; gap: 8px; margin-top: 26px; padding: 8px 18px; border-radius: 999px; background: rgba(74,222,128,.1); color: var(--ok); font-size: 14px; font-weight: 500; }
   .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--ok); animation: pulse 2s infinite; }
-  @keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: .35; } }
-  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; margin-bottom: 20px; }
-  .card {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 28px;
-    padding: 28px;
-  }
-  .card h2 { font-size: 17px; font-weight: 600; color: var(--primary); margin-bottom: 18px; letter-spacing: .01em; }
-  .row { display: flex; justify-content: space-between; gap: 16px; padding: 11px 0; border-bottom: 1px solid rgba(38,43,56,.55); font-size: 14.5px; }
+  @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:.35} }
+  .section-title { font-size: 26px; font-weight: 650; letter-spacing: -.01em; margin: 44px 0 18px; display: flex; align-items: center; gap: 12px; }
+  .section-title::before { content: ""; width: 5px; height: 26px; border-radius: 3px; background: linear-gradient(180deg, var(--accent), #2F7CF6); }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 18px; }
+  .card { background: var(--surface); border: 1px solid var(--border); border-radius: 26px; padding: 26px; }
+  .card h3 { font-size: 16.5px; font-weight: 600; color: var(--primary); margin-bottom: 14px; }
+  .row { display: flex; justify-content: space-between; gap: 16px; padding: 10px 0; border-bottom: 1px solid rgba(38,43,56,.55); font-size: 14.5px; }
   .row:last-child { border-bottom: 0; }
   .row .k { color: var(--text-dim); flex-shrink: 0; }
-  .row .v { color: var(--text); text-align: right; font-variant-numeric: tabular-nums; }
-  .shot { width: 100%; border-radius: 24px; border: 1px solid var(--border); display: block; }
-  .shots { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 20px; }
-  @media (max-width: 760px) { .shots { grid-template-columns: 1fr; } h1 { font-size: 36px; } .hero { padding: 36px 28px; border-radius: 32px; } }
-  .feature { display: flex; gap: 14px; padding: 12px 0; }
-  .feature .ic { width: 34px; height: 34px; border-radius: 12px; background: rgba(125,212,232,.12); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
-  .feature .ic svg { width: 18px; height: 18px; stroke: var(--primary); }
-  .feature .t { font-weight: 600; font-size: 15px; }
-  .feature .d { color: var(--text-dim); font-size: 13.5px; }
-  pre {
-    background: #0A0C11; border: 1px solid var(--border); border-radius: 16px;
-    padding: 18px 20px; overflow-x: auto; font-size: 13px; line-height: 1.65;
-    font-family: "SF Mono", "JetBrains Mono", ui-monospace, monospace; color: #C9D4E3;
-  }
-  code { font-family: "SF Mono", "JetBrains Mono", ui-monospace, monospace; font-size: .92em; background: rgba(125,212,232,.1); padding: 2px 6px; border-radius: 6px; color: var(--primary); }
+  .row .v { text-align: right; }
+  /* timeline */
+  .timeline { position: relative; padding-left: 34px; }
+  .timeline::before { content: ""; position: absolute; left: 11px; top: 8px; bottom: 8px; width: 2px; background: linear-gradient(180deg, var(--accent), rgba(47,124,246,.15)); border-radius: 2px; }
+  .step { position: relative; padding: 0 0 30px 0; }
+  .step:last-child { padding-bottom: 0; }
+  .step::before { content: ""; position: absolute; left: -30px; top: 7px; width: 14px; height: 14px; border-radius: 50%; background: var(--bg); border: 3px solid var(--accent); }
+  .step .num { font-size: 12px; color: var(--accent); font-weight: 700; letter-spacing: .08em; }
+  .step h4 { font-size: 18px; font-weight: 620; margin: 3px 0 6px; }
+  .step p { color: var(--text-dim); font-size: 14.5px; max-width: 780px; }
+  .step code, .tag code { font-family: "SF Mono","JetBrains Mono",ui-monospace,monospace; font-size: .9em; background: rgba(125,212,232,.1); padding: 2px 6px; border-radius: 6px; color: var(--primary); }
+  .tags { margin-top: 8px; display: flex; flex-wrap: wrap; gap: 6px; }
+  .tag { font-size: 12px; color: var(--text-dim); border: 1px solid var(--border); border-radius: 999px; padding: 3px 10px; }
+  .tech { display: flex; gap: 14px; padding: 13px 0; border-bottom: 1px solid rgba(38,43,56,.5); align-items: flex-start; }
+  .tech:last-child { border-bottom: 0; }
+  .tech .ic { width: 38px; height: 38px; border-radius: 13px; background: rgba(125,212,232,.11); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+  .tech .ic svg { width: 20px; height: 20px; stroke: var(--primary); fill: none; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+  .tech .t { font-weight: 600; font-size: 15px; }
+  .tech .d { color: var(--text-dim); font-size: 13.5px; }
+  .shots { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+  @media (max-width: 760px) { .shots { grid-template-columns: 1fr; } h1 { font-size: 34px; } .hero { padding: 36px 28px; border-radius: 30px; } }
+  .shot { width: 100%; border-radius: 22px; border: 1px solid var(--border); display: block; }
+  .shot-cap { color: var(--text-dim); font-size: 12.5px; text-align: center; margin-top: 8px; }
+  pre { background: #0A0C11; border: 1px solid var(--border); border-radius: 16px; padding: 18px 20px; overflow-x: auto; font-size: 13px; line-height: 1.7; font-family: "SF Mono","JetBrains Mono",ui-monospace,monospace; color: #C9D4E3; }
   pre code { background: none; padding: 0; color: inherit; }
-  .btn {
-    display: inline-flex; align-items: center; gap: 10px;
-    background: linear-gradient(90deg, #2F7CF6, #4DC3FF);
-    color: #06121A; font-weight: 650; font-size: 15px;
-    padding: 14px 28px; border-radius: 999px; text-decoration: none;
-    margin-top: 28px; transition: transform .2s ease;
-  }
+  .btn { display: inline-flex; align-items: center; gap: 10px; background: linear-gradient(90deg, #2F7CF6, #4DC3FF); color: #06121A; font-weight: 650; font-size: 15px; padding: 14px 28px; border-radius: 999px; text-decoration: none; margin-top: 24px; transition: transform .2s ease; }
   .btn:hover { transform: translateY(-2px); }
-  footer { text-align: center; color: var(--text-dim); font-size: 13px; margin-top: 40px; }
+  footer { text-align: center; color: var(--text-dim); font-size: 13px; margin-top: 50px; }
   a.plain { color: var(--primary); text-decoration: none; }
-  .badge { display: inline-block; font-size: 12px; color: var(--text-dim); border: 1px solid var(--border); border-radius: 999px; padding: 3px 10px; margin-right: 6px; margin-top: 6px; }
 </style>
 </head>
 <body>
 <div class="wrap">
 
   <section class="hero">
-    <div class="device-icon">
-      <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-        <rect x="7" y="2.5" width="10" height="19" rx="2.4"/><path d="M10 18.5h4"/>
-      </svg>
+    <div class="logos">
+      <div class="logo-box" title="Apple A9 / iPhone">
+        <svg viewBox="0 0 384 512"><path d="M318.7 268.7c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76.4-19.7C63.3 141.2 4 184.8 4 273.5q0 39.3 14.4 81.2c12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-90-61.7-91.9zm-56.6-164.2c27.3-32.4 24.8-61.9 24-72.5-24.1 1.4-52 16.4-67.9 34.9-17.5 19.8-27.8 44.3-25.6 71.9 26.1 2 49.9-11.4 69.5-34.3z"/></svg>
+      </div>
+      <div class="logo-box" title="Android 17">
+        <svg viewBox="0 0 24 24"><path d="M6 9h12v7a2 2 0 0 1-2 2h-1v3h-2v-3h-2v3H9v-3H8a2 2 0 0 1-2-2V9zm-2.5 0a1.5 1.5 0 0 1 1.5 1.5v4a1.5 1.5 0 0 1-3 0v-4A1.5 1.5 0 0 1 3.5 9zm17 0A1.5 1.5 0 0 1 22 10.5v4a1.5 1.5 0 0 1-3 0v-4A1.5 1.5 0 0 1 20.5 9zM7.6 2.9l1 1.7A6.4 6.4 0 0 1 12 3.9c1.2 0 2.3.3 3.3.8l1.1-1.8a.5.5 0 0 1 .9.5l-1 1.7A6.5 6.5 0 0 1 18 11H6a6.5 6.5 0 0 1 1.7-5.9l-1-1.7a.5.5 0 0 1 .9-.5zM8.2 6.7a.7.7 0 1 0 0 1.4.7.7 0 0 0 0-1.4zm7.6 0a.7.7 0 1 0 0 1.4.7.7 0 0 0 0-1.4z"/></svg>
+      </div>
+      <div class="logo-box lineage" title="LineageOS 24">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8" fill="none" stroke="var(--primary)" stroke-width="2.2"/><path d="M4 12h16" stroke="var(--primary)" stroke-width="2.2"/></svg>
+      </div>
     </div>
-    <h1>iPhone 6s Plus<br>LineageOS 24</h1>
-    <div class="sub">Snowcastle · Apple A9 (TSMC S8003) · Android 17</div>
-    <div class="status"><span class="dot"></span>从源码编译 · 正在运行</div>
+    <h1>iPhone 6s Plus<br>Android 17</h1>
+    <div class="sub">LineageOS 24 · snowcastle · Apple A9 (TSMC S8003)</div>
+    <p class="lede">把 iOS 设备变成一台完整的 Android 手机：从 checkm8 引导链、自编译的 Linux 内核，到从源码构建的 LineageOS 24 system / vendor / vendor_dlkm 镜像，全部跑在这台 iPhone 6s Plus 上。</p>
+    <div class="status"><span class="dot"></span>已从源码构建并成功启动</div>
   </section>
 
-  <div class="shots">
-    <img class="shot" src="img/hero.png" alt="关于本机 M3E 页面">
-    <img class="shot" src="img/detail.png" alt="详情页面">
-  </div>
-
+  <h2 class="section-title">项目概述</h2>
   <div class="grid">
     <div class="card">
-      <h2>设备状态</h2>
-      <div class="row"><span class="k">系统</span><span class="v">LineageOS 24.0 / Android 17</span></div>
-      <div class="row"><span class="k">内核</span><span class="v">HoolockLinux 7.3.0-rc1+</span></div>
-      <div class="row"><span class="k">GPU</span><span class="v">Mesa zink · PowerVR A9</span></div>
-      <div class="row"><span class="k">触摸</span><span class="v">apple-z2</span></div>
-      <div class="row"><span class="k">内存页</span><span class="v">16K</span></div>
-      <div class="row"><span class="k">构建</span><span class="v">system / vendor / vendor_dlkm</span></div>
+      <h3>设备信息</h3>
+      <div class="row"><span class="k">机型</span><span class="v">iPhone 6s Plus（N66m）</span></div>
+      <div class="row"><span class="k">SoC</span><span class="v">Apple A9 · TSMC S8003</span></div>
+      <div class="row"><span class="k">内存</span><span class="v">2 GB</span></div>
+      <div class="row"><span class="k">代号</span><span class="v">snowcastle</span></div>
+      <div class="row"><span class="k">iOS</span><span class="v">15.8.4（checkm8 可用）</span></div>
     </div>
-
     <div class="card">
-      <h2>项目内容</h2>
-      <div class="feature">
-        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round"><path d="M12 3v18M3 12h18"/></svg></div>
-        <div><div class="t">about-md3e</div><div class="d">Material 3 Expressive 的「关于本机」独立 App</div></div>
-      </div>
-      <div class="feature">
-        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round"><path d="M4 4h16v16H4z"/><path d="M8 12h8M12 8v8"/></svg></div>
-        <div><div class="t">patches</div><div class="d">device tree / Settings / 内核 / soong 共 8 个补丁</div></div>
-      </div>
-      <div class="feature">
-        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg></div>
-        <div><div class="t">scripts</div><div class="d">构建、监控、推送、启动链工具</div></div>
-      </div>
+      <h3>软件栈</h3>
+      <div class="row"><span class="k">系统</span><span class="v">LineageOS 24.0 / Android 17</span></div>
+      <div class="row"><span class="k">内核</span><span class="v">HoolockLinux 7.3.0-rc1+（16K 页）</span></div>
+      <div class="row"><span class="k">镜像</span><span class="v">system / vendor / vendor_dlkm</span></div>
+      <div class="row"><span class="k">分区</span><span class="v">APFS 卷上的镜像文件</span></div>
+      <div class="row"><span class="k">构建</span><span class="v">AOSP Soong + Ninja</span></div>
     </div>
   </div>
 
-  <div class="card" style="margin-bottom:20px">
-    <h2>快速开始</h2>
-    <pre><code>git clone https://github.com/NanoTurtle1145/snowcastle-android
-cd snowcastle-android/about-md3e
-./gradlew :app:assembleDebug</code></pre>
-    <div style="margin-top:18px">
-      <span class="badge">Android 17</span>
-      <span class="badge">LineageOS 24</span>
-      <span class="badge">Material 3 Expressive</span>
-      <span class="badge">Apple A9</span>
-      <span class="badge">snowcastle</span>
+  <h2 class="section-title">完整过程</h2>
+  <div class="timeline">
+    <div class="step">
+      <div class="num">STEP 01</div>
+      <h4>引导链：从 DFU 到 Linux</h4>
+      <p>用 checkm8 漏洞进入 DFU → palera1n 注入 pongoOS → pongoterm 发送自制的 m1n1 引导镜像 → <code>bootm</code> 启动 Linux 内核。所有镜像通过 USB 链加载，设备电池和 NAND 保持 iOS 原样。</p>
+      <div class="tags"><span class="tag">checkm8</span><span class="tag">palera1n</span><span class="tag">pongoOS</span><span class="tag">pongoterm</span><span class="tag">m1n1</span><span class="tag">bootm</span></div>
     </div>
+    <div class="step">
+      <div class="num">STEP 02</div>
+      <h4>内核：HoolockLinux 7.3.0-rc1</h4>
+      <p>为 A9 移植的 Linux 内核，16K 物理页，内建 APFS 读写（<code>linux-apfs-rw</code>）、NVMe、USB、GPU、触摸等驱动；<code>vermagic</code> 需与设备内核严格匹配，否则模块加载失败。</p>
+      <div class="tags"><span class="tag">HoolockLinux</span><span class="tag">linux-apfs-rw</span><span class="tag">16K pages</span><span class="tag">aarch64</span></div>
+    </div>
+    <div class="step">
+      <div class="num">STEP 03</div>
+      <h4>设备树：device/apple/snowcastle</h4>
+      <p>基于 <code>device/mainline</code> 的通用设备树，声明 A9 / snowcastle 的硬件、分区方案（APFS 卷上的镜像文件）、fstab、init 与内核配置；配套工具包括 <code>hKernelFWExtractor</code>、<code>makez2fw</code>、<code>plooshfinder</code>。</p>
+      <div class="tags"><span class="tag">device tree</span><span class="tag">generic_init</span><span class="tag">IMAGES 模式</span><span class="tag">APFS</span></div>
+    </div>
+    <div class="step">
+      <div class="num">STEP 04</div>
+      <h4>系统：从源码构建 LineageOS 24</h4>
+      <p>同步 LineageOS 24（Android 17）源码树，配合自编译内核与设备树，用 Soong/Ninja 构建出 <code>system.img</code>、<code>vendor.img</code>、<code>vendor_dlkm.img</code>。期间修复了 zstd 可见性、APFS 模块只读、16K 页对齐、Git LFS webview 等问题。</p>
+      <div class="tags"><span class="tag">LineageOS 24</span><span class="tag">Android 17</span><span class="tag">Soong</span><span class="tag">Ninja</span><span class="tag">EROFS</span></div>
+    </div>
+    <div class="step">
+      <div class="num">STEP 05</div>
+      <h4>部署：iOS 侧镜像布局</h4>
+      <p>镜像放在 iOS 的 <code>/private/preboot/android/</code> 下，由 Android 侧的 <code>generic_init</code> 在启动早期通过 loop 设备挂载。通过 SSH 推送、sha256 校验、保留原包备份，确保 iOS 侧可随时回滚。</p>
+      <div class="tags"><span class="tag">preboot</span><span class="tag">loop device</span><span class="tag">sha256</span><span class="tag">回滚</span></div>
+    </div>
+    <div class="step">
+      <div class="num">STEP 06</div>
+      <h4>外设驱动：GPU / 触摸 / 音频</h4>
+      <p>GPU 用 Mesa <code>zink</code> + PowerVR Vulkan 驱动跑起 SurfaceFlinger；触摸是 <code>apple-z2</code> SPI 驱动 + 固件；音频链路为 <code>apple-aop</code> / <code>apple-sio</code> / <code>snd-soc-apple-s8000-mca</code> + <code>cs42l71</code> / <code>cs35l19</code> 编解码器。</p>
+      <div class="tags"><span class="tag">Mesa zink</span><span class="tag">PowerVR</span><span class="tag">apple-z2</span><span class="tag">snd-soc</span><span class="tag">AOP</span></div>
+    </div>
+    <div class="step">
+      <div class="num">STEP 07</div>
+      <h4>界面：Material 3 Expressive 定制</h4>
+      <p>基于 <code>material3 1.5.0-alpha25</code> 的 MD3E 组件重写「关于本机」：动态取色、形状 morph 动画、ButtonGroup、FloatingToolbar，并接入自编译 system 的 Settings。</p>
+      <div class="tags"><span class="tag">Jetpack Compose</span><span class="tag">Material 3 Expressive</span><span class="tag">MotionScheme</span></div>
+    </div>
+  </div>
+
+  <h2 class="section-title">使用到的项目与组件</h2>
+  <div class="grid">
+    <div class="card">
+      <div class="tech"><div class="ic"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h10"/></svg></div><div><div class="t">checkm8 / palera1n / pongoOS</div><div class="d">A9 设备引导链，DFU 注入与 Linux 引导</div></div></div>
+      <div class="tech"><div class="ic"><svg viewBox="0 0 24 24"><path d="M12 3v18M5 8l7-5 7 5M5 16l7 5 7-5"/></svg></div><div><div class="t">m1n1（Orchard）</div><div class="d">Apple Silicon 引导加载器 / 设备树传递</div></div></div>
+      <div class="tech"><div class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9 15l3-6 3 6"/></svg></div><div><div class="t">HoolockLinux 内核</div><div class="d">7.3.0-rc1+，A9 与 Android 补丁</div></div></div>
+      <div class="tech"><div class="ic"><svg viewBox="0 0 24 24"><path d="M4 4h16v16H4z"/><path d="M8 9h8M8 13h8M8 17h5"/></svg></div><div><div class="t">linux-apfs-rw</div><div class="d">APFS 读写模块（部署镜像到 iOS 分区）</div></div></div>
+    </div>
+    <div class="card">
+      <div class="tech"><div class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M4 12h16"/></svg></div><div><div class="t">LineageOS 24</div><div class="d">Android 17 源码与 mainline 设备树</div></div></div>
+      <div class="tech"><div class="ic"><svg viewBox="0 0 24 24"><path d="M4 18l4-12 4 9 4-9 4 12"/></svg></div><div><div class="t">AOSP Soong / Ninja</div><div class="d">系统镜像构建（system / vendor / vendor_dlkm）</div></div></div>
+      <div class="tech"><div class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="12" rx="2"/><path d="M8 21h8"/></svg></div><div><div class="t">Mesa zink + PowerVR</div><div class="d">GPU 渲染（Vulkan over GLES）</div></div></div>
+      <div class="tech"><div class="ic"><svg viewBox="0 0 24 24"><path d="M12 3v18M5 8h14M5 16h14"/></svg></div><div><div class="t">Material 3 Expressive</div><div class="d">Jetpack Compose 界面（material3 1.5.0-alpha25）</div></div></div>
+    </div>
+  </div>
+
+  <h2 class="section-title">界面截图</h2>
+  <div class="shots">
+    <div><img class="shot" src="img/hero.png" alt="关于本机"><div class="shot-cap">「关于本机」· MD3E 动态取色</div></div>
+    <div><img class="shot" src="img/detail.png" alt="详情"><div class="shot-cap">快捷操作 · ButtonGroup</div></div>
+  </div>
+
+  <h2 class="section-title">构建与部署</h2>
+  <div class="card">
+    <pre><code># 1. 构建系统镜像（LineageOS 24）
+cd lineage-24
+source build/envsetup.sh
+breakfast snowcastle
+m systemimage vendorimage vendor_dlkmimage
+
+# 2. 推送镜像到 iOS 侧（SSH over USB）
+scp -P 2222 system.img vendor.img vendor_dlkm.img mobile@127.0.0.1:/var/mobile/
+# 然后在 iOS root shell 中移动到 /private/preboot/android/
+
+# 3. 启动：DFU → palera1n → pongoOS → m1n1 → bootm
+./scripts/boot.sh
+</code></pre>
+  </div>
+
+  <h2 class="section-title">当前状态</h2>
+  <div class="grid">
+    <div class="card">
+      <h3>已完成</h3>
+      <div class="row"><span class="k">系统启动</span><span class="v" style="color:var(--ok)">✓</span></div>
+      <div class="row"><span class="k">GPU 渲染（Mesa zink）</span><span class="v" style="color:var(--ok)">✓</span></div>
+      <div class="row"><span class="k">触摸（apple-z2）</span><span class="v" style="color:var(--ok)">✓</span></div>
+      <div class="row"><span class="k">自编译三件套镜像</span><span class="v" style="color:var(--ok)">✓</span></div>
+      <div class="row"><span class="k">MD3E 界面定制</span><span class="v" style="color:var(--ok)">✓</span></div>
+    </div>
+    <div class="card">
+      <h3>进行中 / 待解决</h3>
+      <div class="row"><span class="k">内核模块 vermagic 匹配</span><span class="v">修复中</span></div>
+      <div class="row"><span class="k">Wi-Fi HAL</span><span class="v">待补</span></div>
+      <div class="row"><span class="k">音频播放（HAL policy）</span><span class="v">调试中</span></div>
+      <div class="row"><span class="k">存储持久化（NBD/APFS）</span><span class="v">方案调研</span></div>
+    </div>
+  </div>
+
+  <div style="text-align:center">
     <a class="btn" href="https://github.com/NanoTurtle1145/snowcastle-android">
       GitHub · NanoTurtle1145
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
@@ -164,7 +221,7 @@ cd snowcastle-android/about-md3e
   </div>
 
   <footer>
-    Snowcastle · Built from source · <a class="plain" href="https://github.com/NanoTurtle1145">NanoTurtle1145</a>
+    snowcastle · iPhone 6s Plus · LineageOS 24 (Android 17) · Built from source by <a class="plain" href="https://github.com/NanoTurtle1145">NanoTurtle1145</a>
   </footer>
 </div>
 </body>
