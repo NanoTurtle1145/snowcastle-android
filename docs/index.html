@@ -231,6 +231,66 @@
   .carousel-nav { border-color: #242A37; }
   .banner { border-left-color: #1E2430; }
   .banner-logo { background: #F2F5F9; }
+
+  /* ============ v2：透明 logo / 蛇形流程 / 指示器预览 ============ */
+  .logo-box { width: 54px; height: 54px; border: 0; background: transparent; padding: 0; }
+  .logo-box svg { width: 40px; height: 40px; fill: var(--accent); }
+  .logo-box.lineage { border: 0; }
+  .banner-logo { width: 72px; height: 72px; background: transparent; border: 0; padding: 0; }
+  .banner-logo img { max-width: 100%; max-height: 100%; object-fit: contain; }
+  .banner-logo img[src$=".svg"] { filter: brightness(0) invert(1); }
+  .tech img { opacity: .8; }
+  .tech img[src$=".svg"] { filter: brightness(0) invert(1); }
+  .tech:hover img { opacity: 1; }
+
+  /* 蛇形流程 */
+  .flow { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; position: relative; }
+  .flow-step {
+    border: 1px solid #242A37; background: #0B0E14; padding: 18px 18px 14px;
+    position: relative; transition: border-color .18s ease, background .18s ease;
+  }
+  .flow-step:hover { border-color: #3C4A63; background: #0D1118; }
+  .flow-step .fnum { font-family: "SF Mono","JetBrains Mono",ui-monospace,monospace; font-size: 10.5px; letter-spacing: .22em; color: var(--accent); }
+  .flow-step h4 { font-size: 14.5px; font-weight: 700; margin: 5px 0 6px; letter-spacing: .01em; }
+  .flow-step p { font-size: 12.5px; color: var(--text-dim); line-height: 1.55; }
+  .flow-step .tags { margin-top: 10px; gap: 4px; }
+  .flow-step .tag { font-size: 10px; padding: 2px 7px; }
+  /* 网格定位：蛇形 */
+  .fs1 { grid-area: 1 / 1; } .fs2 { grid-area: 1 / 2; } .fs3 { grid-area: 1 / 3; }
+  .fs4 { grid-area: 2 / 3; } .fs5 { grid-area: 2 / 2; } .fs6 { grid-area: 2 / 1; }
+  .fs7 { grid-area: 3 / 1; }
+  /* 箭头 */
+  .flow-step::after {
+    position: absolute; color: #3A4356; font-size: 15px; line-height: 1;
+    font-family: "SF Mono",monospace; z-index: 2;
+  }
+  .flow-step[data-arrow="r"]::after { content: "→"; right: -13px; top: 50%; transform: translateY(-50%); }
+  .flow-step[data-arrow="l"]::after { content: "←"; left: -13px; top: 50%; transform: translateY(-50%); }
+  .flow-step[data-arrow="d"]::after { content: "↓"; left: 50%; bottom: -18px; transform: translateX(-50%); }
+  @media (max-width: 860px) {
+    .flow { grid-template-columns: 1fr; }
+    .fs1,.fs2,.fs3,.fs4,.fs5,.fs6,.fs7 { grid-area: auto; }
+    .flow-step::after { display: none; }
+  }
+
+  /* 指示器：hover 预览 */
+  .dot-item {
+    width: 30px; height: 30px; border: 1px solid #2A3040; background: #0B0E14;
+    padding: 4px; cursor: pointer; position: relative; transition: border-color .15s ease;
+  }
+  .dot-item img { width: 100%; height: 100%; object-fit: contain; opacity: .45; transition: opacity .15s ease; }
+  .dot-item img[src$=".svg"] { filter: brightness(0) invert(1); }
+  .dot-item:hover, .dot-item.active { border-color: var(--accent); }
+  .dot-item:hover img, .dot-item.active img { opacity: 1; }
+  .dot-tip {
+    position: absolute; bottom: calc(100% + 12px); left: 50%;
+    transform: translate(-50%, 6px); opacity: 0; pointer-events: none;
+    background: #0B0E14; border: 1px solid #2A3040; padding: 10px 12px; width: 230px;
+    transition: opacity .16s ease, transform .16s ease; z-index: 20; text-align: left;
+  }
+  .dot-tip b { display: block; font-family: "SF Mono",monospace; font-size: 10.5px; letter-spacing: .14em; color: var(--primary); }
+  .dot-tip i { display: block; font-style: normal; font-size: 11.5px; color: var(--text-dim); margin-top: 5px; line-height: 1.45; }
+  .dot-item:hover .dot-tip { opacity: 1; transform: translate(-50%, 0); }
 </style>
 </head>
 <body>
@@ -391,48 +451,48 @@
   </div>
 
   <h2 class="section-title">完整过程</h2>
-  <div class="timeline">
-    <div class="step">
-      <div class="num">STEP 01</div>
-      <h4>引导链：从 DFU 到 Linux</h4>
-      <p>用 checkm8 漏洞进入 DFU → palera1n 注入 pongoOS → pongoterm 发送自制的 m1n1 引导镜像 → <code>bootm</code> 启动 Linux 内核。所有镜像通过 USB 链加载，设备电池和 NAND 保持 iOS 原样。</p>
-      <div class="tags"><span class="tag">checkm8</span><span class="tag">palera1n</span><span class="tag">pongoOS</span><span class="tag">pongoterm</span><span class="tag">m1n1</span><span class="tag">bootm</span></div>
+  <div class="flow">
+    <div class="flow-step fs1" data-arrow="r">
+      <div class="fnum">STEP 01</div>
+      <h4>引导链：DFU → Linux</h4>
+      <p>checkm8 进 DFU → palera1n 注入 pongoOS → pongoterm 发 m1n1 → bootm 启动内核。</p>
+      <div class="tags"><span class="tag">checkm8</span><span class="tag">palera1n</span><span class="tag">pongoOS</span><span class="tag">m1n1</span></div>
     </div>
-    <div class="step">
-      <div class="num">STEP 02</div>
-      <h4>内核：HoolockLinux 7.3.0-rc1</h4>
-      <p>为 A9 移植的 Linux 内核，16K 物理页，内建 APFS 读写（<code>linux-apfs-rw</code>）、NVMe、USB、GPU、触摸等驱动；<code>vermagic</code> 需与设备内核严格匹配，否则模块加载失败。</p>
-      <div class="tags"><span class="tag">HoolockLinux</span><span class="tag">linux-apfs-rw</span><span class="tag">16K pages</span><span class="tag">aarch64</span></div>
+    <div class="flow-step fs2" data-arrow="r">
+      <div class="fnum">STEP 02</div>
+      <h4>内核：HoolockLinux 7.3</h4>
+      <p>A9 移植内核，16K 页，内建 APFS 读写/NVMe/USB/GPU/触摸驱动。</p>
+      <div class="tags"><span class="tag">HoolockLinux</span><span class="tag">16K pages</span><span class="tag">APFS</span></div>
     </div>
-    <div class="step">
-      <div class="num">STEP 03</div>
-      <h4>设备树：device/apple/snowcastle</h4>
-      <p>基于 <code>device/mainline</code> 的通用设备树，声明 A9 / snowcastle 的硬件、分区方案（APFS 卷上的镜像文件）、fstab、init 与内核配置；配套工具包括 <code>hKernelFWExtractor</code>、<code>makez2fw</code>、<code>plooshfinder</code>。</p>
-      <div class="tags"><span class="tag">device tree</span><span class="tag">generic_init</span><span class="tag">IMAGES 模式</span><span class="tag">APFS</span></div>
+    <div class="flow-step fs3" data-arrow="d">
+      <div class="fnum">STEP 03</div>
+      <h4>设备树：snowcastle</h4>
+      <p>mainline 通用设备树，声明硬件、分区方案与内核配置。</p>
+      <div class="tags"><span class="tag">device tree</span><span class="tag">generic_init</span><span class="tag">IMAGES</span></div>
     </div>
-    <div class="step">
-      <div class="num">STEP 04</div>
-      <h4>系统：从源码构建 LineageOS 24</h4>
-      <p>同步 LineageOS 24（Android 17）源码树，配合自编译内核与设备树，用 Soong/Ninja 构建出 <code>system.img</code>、<code>vendor.img</code>、<code>vendor_dlkm.img</code>。期间修复了 zstd 可见性、APFS 模块只读、16K 页对齐、Git LFS webview 等问题。</p>
-      <div class="tags"><span class="tag">LineageOS 24</span><span class="tag">Android 17</span><span class="tag">Soong</span><span class="tag">Ninja</span><span class="tag">EROFS</span></div>
+    <div class="flow-step fs4" data-arrow="l">
+      <div class="fnum">STEP 04</div>
+      <h4>系统：源码构建 LineageOS 24</h4>
+      <p>Android 17 源码 + 自编译内核，Soong/Ninja 产出三件套镜像。</p>
+      <div class="tags"><span class="tag">LineageOS 24</span><span class="tag">Soong</span><span class="tag">EROFS</span></div>
     </div>
-    <div class="step">
-      <div class="num">STEP 05</div>
-      <h4>部署：iOS 侧镜像布局</h4>
-      <p>镜像放在 iOS 的 <code>/private/preboot/android/</code> 下，由 Android 侧的 <code>generic_init</code> 在启动早期通过 loop 设备挂载。通过 SSH 推送、sha256 校验、保留原包备份，确保 iOS 侧可随时回滚。</p>
-      <div class="tags"><span class="tag">preboot</span><span class="tag">loop device</span><span class="tag">sha256</span><span class="tag">回滚</span></div>
+    <div class="flow-step fs5" data-arrow="l">
+      <div class="fnum">STEP 05</div>
+      <h4>部署：preboot 镜像布局</h4>
+      <p>镜像放 iOS /private/preboot/android/，generic_init 用 loop 挂载。</p>
+      <div class="tags"><span class="tag">preboot</span><span class="tag">loop device</span><span class="tag">sha256</span></div>
     </div>
-    <div class="step">
-      <div class="num">STEP 06</div>
-      <h4>外设驱动：GPU / 触摸 / 音频</h4>
-      <p>GPU 用 Mesa <code>zink</code> + PowerVR Vulkan 驱动跑起 SurfaceFlinger；触摸是 <code>apple-z2</code> SPI 驱动 + 固件；音频链路为 <code>apple-aop</code> / <code>apple-sio</code> / <code>snd-soc-apple-s8000-mca</code> + <code>cs42l71</code> / <code>cs35l19</code> 编解码器。</p>
-      <div class="tags"><span class="tag">Mesa zink</span><span class="tag">PowerVR</span><span class="tag">apple-z2</span><span class="tag">snd-soc</span><span class="tag">AOP</span></div>
+    <div class="flow-step fs6" data-arrow="d">
+      <div class="fnum">STEP 06</div>
+      <h4>外设：GPU/触摸/音频</h4>
+      <p>Mesa zink + PowerVR、apple-z2 触摸、apple-aop/sio + snd-soc 音频链。</p>
+      <div class="tags"><span class="tag">Mesa zink</span><span class="tag">apple-z2</span><span class="tag">snd-soc</span></div>
     </div>
-    <div class="step">
-      <div class="num">STEP 07</div>
-      <h4>界面：Material 3 Expressive 定制</h4>
-      <p>基于 <code>material3 1.5.0-alpha25</code> 的 MD3E 组件重写「关于本机」：动态取色、形状 morph 动画、ButtonGroup、FloatingToolbar，并接入自编译 system 的 Settings。</p>
-      <div class="tags"><span class="tag">Jetpack Compose</span><span class="tag">Material 3 Expressive</span><span class="tag">MotionScheme</span></div>
+    <div class="flow-step fs7">
+      <div class="fnum">STEP 07</div>
+      <h4>界面：Material 3 Expressive</h4>
+      <p>MD3E 重写「关于本机」：动态取色、形状 morph、ButtonGroup、FloatingToolbar。</p>
+      <div class="tags"><span class="tag">Compose</span><span class="tag">MD3E</span><span class="tag">MotionScheme</span></div>
     </div>
   </div>
 
@@ -556,16 +616,22 @@ scp -P 2222 system.img vendor.img vendor_dlkm.img mobile@127.0.0.1:/var/mobile/
 (function(){
   var track = document.getElementById('carousel-track');
   if (!track) return;
-  var slides = track.children.length;
+  var banners = track.querySelectorAll('.banner');
+  var slides = banners.length;
   var dotsBox = document.getElementById('carousel-dots');
   var counter = document.getElementById('carousel-counter');
   var current = 0, timer = null;
   for (var i = 0; i < slides; i++) {
-    var b = document.createElement('button');
-    b.className = 'dot-line' + (i === 0 ? ' active' : '');
-    b.setAttribute('aria-label', '第' + (i+1) + '张');
-    (function(idx){ b.onclick = function(){ go(idx); restart(); }; })(i);
-    dotsBox.appendChild(b);
+    var b = banners[i];
+    var img = b.querySelector('.banner-logo img');
+    var name = b.querySelector('.banner-name').textContent;
+    var desc = b.querySelector('.banner-desc').textContent;
+    var btn = document.createElement('button');
+    btn.className = 'dot-item' + (i === 0 ? ' active' : '');
+    btn.setAttribute('aria-label', name);
+    btn.innerHTML = '<img src="' + img.getAttribute('src') + '" alt=""><span class="dot-tip"><b>' + name + '</b><i>' + desc + '</i></span>';
+    (function(idx){ btn.onclick = function(){ go(idx); restart(); }; })(i);
+    dotsBox.appendChild(btn);
   }
   function go(n){
     current = (n + slides) % slides;
