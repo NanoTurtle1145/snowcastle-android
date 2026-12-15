@@ -61,6 +61,16 @@ iPhone 6s Plus / iPhone 6s 运行 LineageOS 24（Android 17）的移植项目。
 |---|---|
 | ![](screenshots/about-m3e-final.png) | ![](screenshots/about-scroll2.png) |
 
+2026-12-16 实拍（Android 17 / Orchard 内核 / GPU 已加载）：
+
+| 桌面 | 关于手机 | 设备详情 |
+|---|---|---|
+| ![](docs/img/shot-home.png) | ![](docs/img/shot-about.png) | ![](docs/img/shot-details1.png) |
+
+| 设备详情（硬件/移植） | 应用抽屉（含 SnowCam） | 关于手机（Build） |
+|---|---|---|
+| ![](docs/img/shot-details2.png) | ![](docs/img/shot-apps.png) | ![](docs/img/shot-about2.png) |
+
 ## 相机
 
 后置摄像头已通过 mainline ISP 出图（2026-12-16）：OrchardLinux 内核（原包 config 基线）+ Orchard 树编的 dtb（含 ISP/DART 节点）+ `t8010_isp.ko` + `apple/isp-s8000.bin` → `/dev/video0`。配套小 App **SnowCam**（`snowcam/`）可全屏预览并点按存 JPEG。
