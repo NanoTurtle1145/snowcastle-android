@@ -12,6 +12,15 @@ iPhone 6s Plus / iPhone 6s 运行 LineageOS 24（Android 17）的移植项目。
 
 ## 发布
 
+### v1.2.0（2026-12-16）— 相机 bring-up + Orchard 内核
+
+- **后置相机出图**：mainline `t8010_isp` 驱动（Orchard 树）+ `apple/isp-s8000.bin` 固件 → `/dev/video0` 1280×720 NV12 抓帧成功
+- **Orchard 内核重建**：`m1n1-boot-n66m-orchard.bin`（OrchardLinux 源码 + 原包 config + APFS + Orchard 树编的 `s8003-n66m.dtb`）；`uname -r` = `7.3.0-rc1+`
+- **SnowCam**：极简 V4L2 相机 App（全屏预览，轻触存 JPEG），源码 `snowcam/`，APK 随 release
+- **camera-kit**：模块（6 个 .ko）+ 固件 + SnowCam + camtest + `run-camera.sh` 一键部署
+- 镜像沿用 v1.1.0 的 system / vendor / vendor_dlkm；相机固化到 vendor 的计划见 [docs/CAMERA.md](docs/CAMERA.md)
+- 已知：前置 `/dev/video1` 无帧；Camera2 HAL 未做；torch 与抓帧互斥
+
 ### v1.1.0（2026-12-13）
 
 - **音频链路开机自动**：`vendor/mods` 内置 39 个音频相关模块，`snowcastle_postboot.sh` 开机按序加载并设置 Speaker Volume
@@ -39,6 +48,9 @@ iPhone 6s Plus / iPhone 6s 运行 LineageOS 24（Android 17）的移植项目。
 | 目录 | 内容 |
 |---|---|
 | `about-md3e/` | Material 3 Expressive 风格「关于本机」独立 App |
+| `snowcam/` | 极简 V4L2 相机 App（SnowCam）源码与构建脚本 |
+| `kernel/` | OrchardLinux 内核 + 原包 config 的复现材料与构建脚本 |
+| `docs/` | Pages 站点与 [相机 bring-up / vendor 固化计划](docs/CAMERA.md) |
 | `patches/` | 让 LineageOS 24 在 snowcastle 上编译通过的源码补丁 |
 | `scripts/` | 构建、监控、推送、启动脚本 |
 | `screenshots/` | 效果截图 |
@@ -48,6 +60,16 @@ iPhone 6s Plus / iPhone 6s 运行 LineageOS 24（Android 17）的移植项目。
 | 关于本机（M3E） | 详情页 |
 |---|---|
 | ![](screenshots/about-m3e-final.png) | ![](screenshots/about-scroll2.png) |
+
+## 相机
+
+后置摄像头已通过 mainline ISP 出图（2026-12-16）：OrchardLinux 内核（原包 config 基线）+ Orchard 树编的 dtb（含 ISP/DART 节点）+ `t8010_isp.ko` + `apple/isp-s8000.bin` → `/dev/video0`。配套小 App **SnowCam**（`snowcam/`）可全屏预览并点按存 JPEG。
+
+| SnowCam 预览 | V4L2 抓帧 |
+|---|---|
+| ![](snowcam/screenshots/preview.png) | ![](snowcam/screenshots/photo.jpg) |
+
+完整记录、限制与 **固化到 vendor 的计划** 见 [docs/CAMERA.md](docs/CAMERA.md)。
 
 ## 补丁
 
@@ -64,20 +86,14 @@ iPhone 6s Plus / iPhone 6s 运行 LineageOS 24（Android 17）的移植项目。
 
 ## 内核构建
 
-内核改用 [OrchardLinux](https://github.com/OrchardLinux/linux) 源码树（HoolockLinux 的衍生分支，与原始包的 `Image.73gpu` 同源，含完整 A9 驱动：PCIe H9P / DART / NVMe ANS / ISP / SIO 音频 / DRM），配**原包内核的 config**（从 `Image.73gpu` 的 IKCONFIG 提取）编译：
+内核用 [OrchardLinux](https://github.com/OrchardLinux/linux) 源码树（HoolockLinux 的衍生分支，与原始包的 `Image.73gpu` 同源，含完整 A9 驱动：PCIe H9P / DART / NVMe ANS / ISP / SIO 音频 / DRM），配**原包内核的 config** 编译。复现材料与脚本在 [`kernel/`](kernel/)：
 
-- 只改两处：`CONFIG_INITRAMFS_SOURCE` → 从原包内核提取的 `ramdisk-gpu.cpio`；`CONFIG_LOCALVERSION="+"`（uname/vermagic = `7.3.0-rc1+`，与原包内核一致）
-- `fs/apfs` 不在 Orchard 树上，取自 linux-apfs-rw 并接到 `fs/Kconfig`、`fs/Makefile`
+- `kernel/orchard-orig.config`（原包 IKCONFIG，5,833 符号）、`kernel/ramdisk-gpu.cpio`（内建 initramfs）、`kernel/fs-apfs.tar.gz`（Orchard 树缺 APFS）、`kernel/orchard-m1n1.bin`、`kernel/bootargs.bin`
+- `kernel/build-orchard.sh`：下载 Orchard 源码 → 加 APFS → 改 `INITRAMFS_SOURCE`、`LOCALVERSION="+"`、`APFS_FS=y` → `make Image` + `dtbs`
+- `kernel/pack-blob.sh`：`m1n1 + bootargs + dtb + Image` → `m1n1-boot-n66m-orchard.bin`
+- **dtb 必须用 Orchard 树编的**（`apple,s8003-pcie` + `phy-ip`，含 ISP/DART 节点）；旧 dtb 配新内核会 NVMe I/O error
 
-```bash
-# 1. 原包 config + 两处修改
-scripts/config --file .config --set-str INITRAMFS_SOURCE "$PWD/ramdisk-gpu.cpio"
-scripts/config --file .config --set-str LOCALVERSION "+"
-make olddefconfig && make -j8 Image
-# 2. blob = m1n1 + bootargs + dtb + Image
-```
-
-配置与原包 config 相比仅剩 7 个工具链特性符号差异（clang 版本不同）；后续「一点一点加」相机等新驱动。
+配置与原包 config 相比仅剩 7 个工具链特性符号差异（clang 版本不同）。
 
 ## 编译 about-md3e
 

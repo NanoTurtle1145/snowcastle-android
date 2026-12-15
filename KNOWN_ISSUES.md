@@ -119,3 +119,14 @@ adb shell 'cat /proc/asound/cards'
 # 混音控件
 adb shell 'tinymix2 -D 0 controls'
 ```
+
+## 10. 相机现状（2026-12-16）
+
+后置摄像头已出图，但**系统相机 App 还看不到相机**：
+
+- 需要刷入 Orchard 内核 blob（`m1n1-boot-n66m-orchard.bin`）——原包内核的 dtb 没有 ISP 节点、缺 antigua 相机供电驱动
+- 相机模块（`mc`/`videodev`/`videobuf2-*`/`t8010_isp`）与固件 `apple/isp-s8000.bin` 目前要手动加载（`camera-kit` 的 `run-camera.sh`）；`/data` 是 tmpfs，重启后需重跑
+- 只带了一个直连 V4L2 的小 App（SnowCam）；AOSP Camera2 HAL / external camera provider 尚未做
+- 前置摄像头（`/dev/video1`）能 probe、STREAMON，但收不到帧
+- torch 开启时与抓帧冲突（REQBUFS busy）
+- 固化到 vendor 的计划见 `docs/CAMERA.md`

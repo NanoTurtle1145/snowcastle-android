@@ -324,8 +324,8 @@
     </div>
     <h1>iPhone 6s Plus<br>Android 17</h1>
     <div class="sub">LineageOS 24 (Android 17) for Apple A9</div>
-    <p class="lede">把 iOS 设备变成一台完整的 Android 手机：从 checkm8 引导链、OrchardLinux 内核，到从源码构建的 LineageOS 24 system / vendor / vendor_dlkm 镜像，全部跑在这台 iPhone 6s Plus 上（v1.1.0 起支持 iPhone 6s / N71）。</p>
-    <div class="status"><span class="dot"></span>已从源码构建并成功启动 · v1.1.0 支持 iPhone 6s (N71)</div>
+    <p class="lede">把 iOS 设备变成一台完整的 Android 手机：从 checkm8 引导链、OrchardLinux 内核（原包 config 重建），到从源码构建的 LineageOS 24 system / vendor / vendor_dlkm 镜像，全部跑在这台 iPhone 6s Plus 上（v1.1.0 起支持 iPhone 6s / N71）。2026-12-16：后置摄像头经 mainline ISP 驱动出图，SnowCam 可预览/拍照。</p>
+    <div class="status"><span class="dot"></span>已从源码构建并成功启动 · 后置相机已出图（Orchard 内核）</div>
   </section>
 
   
@@ -585,13 +585,46 @@
     <div><img class="shot" src="img/detail.png" alt="详情"><div class="shot-cap">快捷操作（ButtonGroup）</div></div>
   </div>
 
+  <h2 class="section-title">相机（2026-12-16）</h2>
+  <div class="grid">
+    <div class="card">
+      <h3>后置摄像头 · mainline ISP</h3>
+      <div class="row"><span class="k">驱动</span><span class="v">t8010_isp.ko（apple,s8000-isp）</span></div>
+      <div class="row"><span class="k">固件</span><span class="v">apple/isp-s8000.bin（2.5 MB）</span></div>
+      <div class="row"><span class="k">节点</span><span class="v">/dev/video0 后置 · /dev/video1 前置</span></div>
+      <div class="row"><span class="k">抓帧</span><span class="v" style="color:var(--ok)">1280×720 NV12 ✓</span></div>
+      <div class="row"><span class="k">前置</span><span class="v">/dev/video1 无帧（待查）</span></div>
+    </div>
+    <div class="card">
+      <h3>SnowCam（小相机 App）</h3>
+      <div class="row"><span class="k">方式</span><span class="v">直连 /dev/video0（V4L2）</span></div>
+      <div class="row"><span class="k">预览</span><span class="v">1280×720 全屏</span></div>
+      <div class="row"><span class="k">拍照</span><span class="v">轻触画面 → JPEG</span></div>
+      <div class="row"><span class="k">源码</span><span class="v">snowcam/</span></div>
+      <div class="row"><span class="k">系统相机 App</span><span class="v">待做（Camera2 HAL）</span></div>
+    </div>
+    <div class="card">
+      <h3>相机固化（计划）</h3>
+      <div class="row"><span class="k">模块</span><span class="v">vendor/mods/*.ko（+6）</span></div>
+      <div class="row"><span class="k">固件</span><span class="v">vendor/firmware/apple/</span></div>
+      <div class="row"><span class="k">加载</span><span class="v">snowcastle_postboot.sh</span></div>
+      <div class="row"><span class="k">权限</span><span class="v">ueventd /dev/video* 0666</span></div>
+      <div class="row"><span class="k">详情</span><span class="v">docs/CAMERA.md</span></div>
+    </div>
+  </div>
+  <div class="shots">
+    <div><img class="shot" src="img/camera-preview.png" alt="SnowCam 预览"><div class="shot-cap">SnowCam 实时预览（1280×720 后置）</div></div>
+    <div><img class="shot" src="img/camera-frame.png" alt="后置抓帧"><div class="shot-cap">V4L2 抓帧（1280×720 NV12 → PNG）</div></div>
+  </div>
+
   <h2 class="section-title">构建与部署</h2>
   <div class="card">
     <pre><code># 0. 内核（OrchardLinux 源码 + 原包 config）
 #    CONFIG_INITRAMFS_SOURCE → ramdisk-gpu.cpio
 #    CONFIG_LOCALVERSION="+"（uname/vermagic = 7.3.0-rc1+）
+#    脚本见仓库 kernel/：build-orchard.sh → pack-blob.sh
 make O=~/android/kb-orchard -j8 Image
-#    blob = m1n1 + bootargs + dtb + Image
+#    blob = m1n1 + bootargs + Orchard dtb + Image
 
 # 1. 构建系统镜像（LineageOS 24）
 cd lineage-24
@@ -613,17 +646,20 @@ scp -P 2222 system.img vendor.img vendor_dlkm.img mobile@127.0.0.1:/var/mobile/
     <div class="card">
       <h3>已完成</h3>
       <div class="row"><span class="k">系统启动</span><span class="v" style="color:var(--ok)">✓</span></div>
+      <div class="row"><span class="k">Orchard 内核（原包 config）</span><span class="v" style="color:var(--ok)">✓</span></div>
       <div class="row"><span class="k">GPU 渲染（Mesa zink）</span><span class="v" style="color:var(--ok)">✓</span></div>
       <div class="row"><span class="k">触摸（apple-z2）</span><span class="v" style="color:var(--ok)">✓</span></div>
       <div class="row"><span class="k">音频直连（tinyplay，扬声器/耳机）</span><span class="v" style="color:var(--ok)">✓</span></div>
+      <div class="row"><span class="k">后置相机（ISP 预览/拍照 · SnowCam）</span><span class="v" style="color:var(--ok)">✓</span></div>
       <div class="row"><span class="k">自编译三件套镜像</span><span class="v" style="color:var(--ok)">✓</span></div>
       <div class="row"><span class="k">MD3E 界面定制</span><span class="v" style="color:var(--ok)">✓</span></div>
       <div class="row"><span class="k">iPhone 6s（N71）支持</span><span class="v" style="color:var(--ok)">✓ v1.1.0</span></div>
     </div>
     <div class="card">
       <h3>进行中 / 待解决</h3>
-      <div class="row"><span class="k">相机 ISP（t8010_isp bring-up）</span><span class="v">调试中</span></div>
-      <div class="row"><span class="k">内核重建（OrchardLinux + 原包 config）</span><span class="v">编译中</span></div>
+      <div class="row"><span class="k">相机固化到 vendor</span><span class="v">计划中</span></div>
+      <div class="row"><span class="k">Camera2 HAL（系统相机 App）</span><span class="v">待做</span></div>
+      <div class="row"><span class="k">前置摄像头（/dev/video1 无帧）</span><span class="v">待查</span></div>
       <div class="row"><span class="k">音频 HAL（stereo→mono downmix）</span><span class="v">调试中</span></div>
       <div class="row"><span class="k">Wi-Fi HAL</span><span class="v">待补</span></div>
       <div class="row"><span class="k">数据持久化（/data tmpfs）</span><span class="v">方案调研</span></div>
