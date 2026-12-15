@@ -18,6 +18,7 @@ iPhone 6s Plus / iPhone 6s 运行 LineageOS 24（Android 17）的移植项目。
 - **Orchard 内核重建**：`m1n1-boot-n66m-orchard.bin`（OrchardLinux 源码 + 原包 config + APFS + Orchard 树编的 `s8003-n66m.dtb`）；`uname -r` = `7.3.0-rc1+`
 - **SnowCam**：极简 V4L2 相机 App（全屏预览，轻触存 JPEG），源码 `snowcam/`，APK 随 release
 - **camera-kit**：模块（6 个 .ko）+ 固件 + SnowCam + camtest + `run-camera.sh` 一键部署
+- **下载（雨云 S3，国内更快）**：[m1n1-boot-n66m-orchard.bin](https://cdn.cn-sy1.rains3.com/snowcastle/v1.2.0/m1n1-boot-n66m-orchard.bin) · [camera-kit-20261216.zip](https://cdn.cn-sy1.rains3.com/snowcastle/v1.2.0/camera-kit-20261216.zip) · [SnowCam.apk](https://cdn.cn-sy1.rains3.com/snowcastle/v1.2.0/SnowCam.apk) · [RELEASE_NOTES-v1.2.0.md](https://cdn.cn-sy1.rains3.com/snowcastle/v1.2.0/RELEASE_NOTES-v1.2.0.md)
 - 镜像沿用 v1.1.0 的 system / vendor / vendor_dlkm；相机固化到 vendor 的计划见 [docs/CAMERA.md](docs/CAMERA.md)
 - 已知：前置 `/dev/video1` 无帧；Camera2 HAL 未做；torch 与抓帧互斥
 
