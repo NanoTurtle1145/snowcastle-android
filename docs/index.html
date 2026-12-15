@@ -324,8 +324,8 @@
     </div>
     <h1>iPhone 6s Plus<br>Android 17</h1>
     <div class="sub">LineageOS 24 (Android 17) for Apple A9</div>
-    <p class="lede">把 iOS 设备变成一台完整的 Android 手机：从 checkm8 引导链、自编译的 Linux 内核，到从源码构建的 LineageOS 24 system / vendor / vendor_dlkm 镜像，全部跑在这台 iPhone 6s Plus 上。</p>
-    <div class="status"><span class="dot"></span>已从源码构建并成功启动</div>
+    <p class="lede">把 iOS 设备变成一台完整的 Android 手机：从 checkm8 引导链、OrchardLinux 内核，到从源码构建的 LineageOS 24 system / vendor / vendor_dlkm 镜像，全部跑在这台 iPhone 6s Plus 上（v1.1.0 起支持 iPhone 6s / N71）。</p>
+    <div class="status"><span class="dot"></span>已从源码构建并成功启动 · v1.1.0 支持 iPhone 6s (N71)</div>
   </section>
 
   
@@ -376,9 +376,9 @@
         <div class="banner-logo"><img src="img/banners/hoolocklinux.png" alt="HOOLOCKLINUX"></div>
         <div class="banner-body">
           <div class="banner-kicker">KERNEL</div>
-          <div class="banner-name">HOOLOCKLINUX</div>
-          <div class="banner-desc">为 Apple A9 移植的 Linux 内核，7.3.0-rc1+，16K 页。</div>
-          <a class="banner-link" href="https://github.com/HoolockLinux" target="_blank" rel="noopener">github.com/HoolockLinux <span>→</span></a>
+          <div class="banner-name">ORCHARDLINUX</div>
+          <div class="banner-desc">HoolockLinux 衍生内核，完整 A9 驱动：H9P / DART / ANS / ISP / 音频 / DRM，7.3.0-rc1+，16K 页。</div>
+          <a class="banner-link" href="https://github.com/OrchardLinux/linux" target="_blank" rel="noopener">github.com/OrchardLinux/linux <span>→</span></a>
         </div>
         <div class="banner-index">05</div>
       </div>
@@ -454,11 +454,12 @@
       <div class="row"><span class="k">Apple 型号</span><span class="v">iPhone8,2（N66m）</span></div>
       <div class="row"><span class="k">LineageOS 代号</span><span class="v">snowcastle</span></div>
       <div class="row"><span class="k">iOS</span><span class="v">15.8.4（checkm8 可用）</span></div>
+      <div class="row"><span class="k">iPhone 6s</span><span class="v">N71 / S8000 · v1.1.0 测试包</span></div>
     </div>
     <div class="card">
       <h3>软件栈</h3>
       <div class="row"><span class="k">系统</span><span class="v">LineageOS 24.0 / Android 17</span></div>
-      <div class="row"><span class="k">内核</span><span class="v">HoolockLinux 7.3.0-rc1+（16K 页）</span></div>
+      <div class="row"><span class="k">内核</span><span class="v">OrchardLinux 7.3.0-rc1+（16K 页）</span></div>
       <div class="row"><span class="k">镜像</span><span class="v">system / vendor / vendor_dlkm</span></div>
       <div class="row"><span class="k">分区</span><span class="v">APFS 卷上的镜像文件</span></div>
       <div class="row"><span class="k">构建</span><span class="v">AOSP Soong + Ninja</span></div>
@@ -475,9 +476,9 @@
     </div>
     <div class="flow-step fs2" data-arrow="r">
       <div class="fnum">STEP 02</div>
-      <h4>内核：HoolockLinux 7.3</h4>
-      <p>A9 移植内核，16K 页，内建 APFS 读写/NVMe/USB/GPU/触摸驱动。</p>
-      <div class="tags"><span class="tag">HoolockLinux</span><span class="tag">16K pages</span><span class="tag">APFS</span></div>
+      <h4>内核：OrchardLinux 7.3</h4>
+      <p>HoolockLinux 衍生内核（与原始包同源），完整 A9 驱动：PCIe H9P / DART / NVMe ANS / ISP / SIO 音频 / DRM；16K 页，内建 APFS、NVMe、USB、SELinux。</p>
+      <div class="tags"><span class="tag">OrchardLinux</span><span class="tag">16K pages</span><span class="tag">APFS</span></div>
     </div>
     <div class="flow-step fs3" data-arrow="d">
       <div class="fnum">STEP 03</div>
@@ -535,9 +536,9 @@
       <div class="ic"><img src="img/asahilinux.svg" alt=""></div>
       <div><div class="t">m1n1</div><div class="d">Apple Silicon 引导加载器（Orchard 分支）</div></div>
     </a>
-    <a class="tech" href="https://github.com/HoolockLinux" target="_blank" rel="noopener">
+    <a class="tech" href="https://github.com/OrchardLinux/linux" target="_blank" rel="noopener">
       <div class="ic"><img src="img/linux.svg" alt=""></div>
-      <div><div class="t">HoolockLinux</div><div class="d">A9 移植的 Linux 内核 7.3.0-rc1+</div></div>
+      <div><div class="t">OrchardLinux</div><div class="d">HoolockLinux 衍生内核，A9 完整驱动，7.3.0-rc1+</div></div>
     </a>
     <a class="tech" href="https://github.com/linux-apfs/linux-apfs-rw" target="_blank" rel="noopener">
       <div class="ic"><img src="img/github.svg" alt=""></div>
@@ -586,7 +587,13 @@
 
   <h2 class="section-title">构建与部署</h2>
   <div class="card">
-    <pre><code># 1. 构建系统镜像（LineageOS 24）
+    <pre><code># 0. 内核（OrchardLinux 源码 + 原包 config）
+#    CONFIG_INITRAMFS_SOURCE → ramdisk-gpu.cpio
+#    CONFIG_LOCALVERSION="+"（uname/vermagic = 7.3.0-rc1+）
+make O=~/android/kb-orchard -j8 Image
+#    blob = m1n1 + bootargs + dtb + Image
+
+# 1. 构建系统镜像（LineageOS 24）
 cd lineage-24
 source build/envsetup.sh
 breakfast snowcastle
@@ -608,15 +615,18 @@ scp -P 2222 system.img vendor.img vendor_dlkm.img mobile@127.0.0.1:/var/mobile/
       <div class="row"><span class="k">系统启动</span><span class="v" style="color:var(--ok)">✓</span></div>
       <div class="row"><span class="k">GPU 渲染（Mesa zink）</span><span class="v" style="color:var(--ok)">✓</span></div>
       <div class="row"><span class="k">触摸（apple-z2）</span><span class="v" style="color:var(--ok)">✓</span></div>
+      <div class="row"><span class="k">音频直连（tinyplay，扬声器/耳机）</span><span class="v" style="color:var(--ok)">✓</span></div>
       <div class="row"><span class="k">自编译三件套镜像</span><span class="v" style="color:var(--ok)">✓</span></div>
       <div class="row"><span class="k">MD3E 界面定制</span><span class="v" style="color:var(--ok)">✓</span></div>
+      <div class="row"><span class="k">iPhone 6s（N71）支持</span><span class="v" style="color:var(--ok)">✓ v1.1.0</span></div>
     </div>
     <div class="card">
       <h3>进行中 / 待解决</h3>
-      <div class="row"><span class="k">内核模块 vermagic 匹配</span><span class="v">修复中</span></div>
+      <div class="row"><span class="k">相机 ISP（t8010_isp bring-up）</span><span class="v">调试中</span></div>
+      <div class="row"><span class="k">内核重建（OrchardLinux + 原包 config）</span><span class="v">编译中</span></div>
+      <div class="row"><span class="k">音频 HAL（stereo→mono downmix）</span><span class="v">调试中</span></div>
       <div class="row"><span class="k">Wi-Fi HAL</span><span class="v">待补</span></div>
-      <div class="row"><span class="k">音频播放（HAL policy）</span><span class="v">调试中</span></div>
-      <div class="row"><span class="k">存储持久化（NBD/APFS）</span><span class="v">方案调研</span></div>
+      <div class="row"><span class="k">数据持久化（/data tmpfs）</span><span class="v">方案调研</span></div>
     </div>
   </div>
 
@@ -628,7 +638,7 @@ scp -P 2222 system.img vendor.img vendor_dlkm.img mobile@127.0.0.1:/var/mobile/
   </div>
 
   <footer>
-    iPhone 6s Plus 运行 LineageOS 24（Android 17），由 <a class="plain" href="https://github.com/NanoTurtle1145">NanoTurtle1145</a> 从源码构建
+    iPhone 6s Plus / iPhone 6s 运行 LineageOS 24（Android 17），OrchardLinux 内核，由 <a class="plain" href="https://github.com/NanoTurtle1145">NanoTurtle1145</a> 从源码构建
   </footer>
 </div>
 

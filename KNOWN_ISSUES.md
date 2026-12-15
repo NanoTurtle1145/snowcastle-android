@@ -7,7 +7,7 @@
 **现象**：
 
 - 触摸屏无响应
-- 音频无声
+- 音频（Android 播放器）无声
 
 **原因**：
 
@@ -62,3 +62,60 @@ insmod: failed to load ...: Exec format error
 ## 5. 首次启动较慢
 
 首次启动需要初始化系统服务，约 1 到 3 分钟。之后启动会快一些。
+
+## 9. 音频现状（2026-12-12 实测）
+
+iPhone 6s Plus 有三路音频输出，当前状态：
+
+| 输出 | 硬件 | 状态 |
+|---|---|---|
+| 扬声器（cs35l19） | card 0，单声道 48000Hz S16_LE | 可用（tinyplay 直连） |
+| 耳机（cs42l71） | card 1，立体声 8000-48000Hz | 可用（tinyplay 直连） |
+| 听筒（cs42l71 Receiver） | card 1 的 Receiver 输出 | 未路由（DAPM 路径未连接） |
+
+Android 播放器（Auxio 等）还无法外放：HAL 的 `AugmentCapabilities` 把所有输出设备的最大声道数强制提升到 2，但 alsa-lib 的 plug 层只能转换格式和采样率，不能改变声道数。结果是 HAL 用立体声打开单声道的扬声器 PCM，报 `set_channels(2): Invalid argument`。
+
+### 手动播放音乐（扬声器）
+
+```sh
+# 转成单声道 WAV（扬声器只支持单声道）
+ffmpeg -i song.mp3 -ar 48000 -ac 1 /tmp/song.wav
+adb push /tmp/song.wav /data/local/tmp/
+# 音量最大
+adb shell 'tinymix2 -D 0 set "Speaker Volume" 204'
+# 播放到扬声器
+adb shell 'tinyplay2 /data/local/tmp/song.wav -D 0 -d 0'
+```
+
+### 手动播放音乐（耳机）
+
+```sh
+# 耳机支持立体声，直接用原文件
+adb shell 'tinyplay2 /data/local/tmp/song.wav -D 1 -d 0'
+```
+
+### 声卡顺序
+
+Android 的 HAL 把 Speaker 端点映射到 card 0。如果开机后 Speaker 不是 card 0，需要调整（先停 audioserver 再重绑，否则会卡死内核）：
+
+```sh
+adb shell 'stop audioserver; sleep 2
+echo sound-headset > /sys/bus/platform/drivers/asoc-simple-card/unbind
+echo sound-speaker > /sys/bus/platform/drivers/asoc-simple-card/unbind
+sleep 1
+echo sound-speaker > /sys/bus/platform/drivers/asoc-simple-card/bind
+sleep 1
+echo sound-headset > /sys/bus/platform/drivers/asoc-simple-card/bind
+start audioserver'
+```
+
+### 排查命令
+
+```sh
+# 每条 PCM 支持的格式/采样率/声道
+adb shell 'tinypcminfo2 -D 0 -d 0'
+# 声卡列表
+adb shell 'cat /proc/asound/cards'
+# 混音控件
+adb shell 'tinymix2 -D 0 controls'
+```
