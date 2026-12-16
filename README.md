@@ -60,17 +60,17 @@ iPhone 6s Plus / iPhone 6s 运行 LineageOS 24（Android 17）的移植项目。
 
 | 关于本机（M3E） | 详情页 |
 |---|---|
-| ![](screenshots/about-m3e-final.png) | ![](screenshots/about-scroll2.png) |
+| ![](https://cdn.cn-sy1.rains3.com/snowcastle/img/about-m3e-final.png) | ![](https://cdn.cn-sy1.rains3.com/snowcastle/img/about-scroll2.png) |
 
 2026-12-16 实拍（Android 17 / Orchard 内核 / GPU 已加载）：
 
 | 桌面 | 关于手机 | 设备详情 |
 |---|---|---|
-| ![](docs/img/shot-home.png) | ![](docs/img/shot-about.png) | ![](docs/img/shot-details1.png) |
+| ![](https://cdn.cn-sy1.rains3.com/snowcastle/img/shot-home.png) | ![](https://cdn.cn-sy1.rains3.com/snowcastle/img/shot-about.png) | ![](https://cdn.cn-sy1.rains3.com/snowcastle/img/shot-details1.png) |
 
 | 设备详情（硬件/移植） | 应用抽屉（含 SnowCam） | 关于手机（Build） |
 |---|---|---|
-| ![](docs/img/shot-details2.png) | ![](docs/img/shot-apps.png) | ![](docs/img/shot-about2.png) |
+| ![](https://cdn.cn-sy1.rains3.com/snowcastle/img/shot-details2.png) | ![](https://cdn.cn-sy1.rains3.com/snowcastle/img/shot-apps.png) | ![](https://cdn.cn-sy1.rains3.com/snowcastle/img/shot-about2.png) |
 
 ## 相机
 
@@ -78,7 +78,7 @@ iPhone 6s Plus / iPhone 6s 运行 LineageOS 24（Android 17）的移植项目。
 
 | SnowCam 预览 | V4L2 抓帧 |
 |---|---|
-| ![](snowcam/screenshots/preview.png) | ![](snowcam/screenshots/photo.jpg) |
+| ![](https://cdn.cn-sy1.rains3.com/snowcastle/img/snowcam-preview.png) | ![](https://cdn.cn-sy1.rains3.com/snowcastle/img/snowcam-photo.jpg) |
 
 完整记录、限制与 **固化到 vendor 的计划** 见 [docs/CAMERA.md](docs/CAMERA.md)。
 
