@@ -51,9 +51,13 @@ insmod: failed to load ...: Exec format error
 
 脚本会加载 Wi-Fi（`wlan0`）与蓝牙（`hci0`）驱动、挂载固件。重启后需要重新执行。
 
-## 3.1 Wi-Fi 仍缺上层 HAL
+## 3.1 Wi-Fi / 蓝牙的开机自动加载（已定位，非 HAL 问题）
 
-`wlan0` 出现后，Android framework 仍缺少 `android.hardware.wifi.IWifi` HAL，设置里的 Wi-Fi 开关不可用。需要补 AOSP reference HAL 并重新编译 vendor 镜像。
+Wi-Fi 与蓝牙的驱动、固件都是好的，Android 里的设置也能正常使用（原包和早期镜像开机自动加载后即可连接 Wi-Fi、使用蓝牙）。
+
+`v1.1.0` 需要手动跑 `enable-wifi-bt.sh` 的原因只是**开机链里没加载 Wi-Fi/蓝牙模块**：`snowcastle_postboot.sh` 只加载音频模块，`modules.load.normal` 只剩 9 行；早期镜像的 `modules.load.normal` 有 42 行（含 brcmfmac/蓝牙），开机即自动加载。
+
+修复：把 `enable-wifi-bt.sh` 里的 insmod 链加进 `snowcastle_postboot.sh`（或恢复 `modules.load.normal` 自动加载），即可重启后直接可用。原包镜像里也没有独立的 `android.hardware.wifi` HAL 服务，说明这套栈不需要额外 vendor HAL，之前“缺 HAL”的判断不成立。
 
 ## 4. 数据不持久化
 
