@@ -74,7 +74,7 @@ if [ "$YES" != 1 ]; then printf '继续推送？[y/N] '; read -r a; case "$a" in
 
 # 连通性（同时首次输入密码；之后 scp/ssh 复用 ControlMaster）
 say "连接手机 SSH（密码默认 alpine）..."
-ssh "${SSH_OPTS[@]}" "$USER@$HOST" 'echo connected' || die "SSH 连不上：确认 iPhone 正常开机、已 usbipd attach 到 WSL、且另开终端在跑 sudo iproxy $PORT 22"
+ssh "${SSH_OPTS[@]}" "$USER@$HOST" 'echo connected' || die "SSH 连不上：确认 iPhone 正常开机、已 usbipd attach 到 WSL、且另开终端在跑 sudo iproxy $PORT 22（没装 iproxy 就 sudo apt install -y libusbmuxd-tools usbmuxd）"
 
 say "检查手机空间"
 ssh "${SSH_OPTS[@]}" "$USER@$HOST" "df -h /tmp /private/preboot 2>/dev/null || df -h /tmp; mkdir -p '$DEST'"
