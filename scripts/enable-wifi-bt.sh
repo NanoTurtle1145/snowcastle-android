@@ -7,7 +7,7 @@ ADB=${ADB:-adb}
 DIR="$(cd "$(dirname "$0")" && pwd)"
 S="${1:-}"
 if [ -z "$S" ]; then
-  S=$($ADB devices 2>/dev/null | awk '$2=="device" && $1 !~ /_adb-tls/ {print $1; exit}')
+  S=$($ADB devices 2>/dev/null | awk '$2=="device" && $1 !~ /_adb-tls/ && $1 !~ /^adb-/ {print $1; exit}')
 fi
 [ -n "$S" ] || { echo "没有 adb 设备"; exit 1; }
 echo "== 设备: $S"
@@ -20,19 +20,22 @@ $ADB -s "$S" push "$DIR/modules/." /data/local/tmp/origall/ 2>&1 | tail -1
 $ADB -s "$S" push "$DIR/firmware/." /data/local/tmp/firmware/ 2>&1 | tail -1
 
 echo "== 2/5 挂载固件目录"
-$ADB -s "$S" shell 'mount --bind /data/local/tmp/firmware /vendor/firmware 2>/dev/null; ls /vendor/firmware/brcm/*.hcd 2>/dev/null | head -2'
+$ADB -s "$S" shell 'mount --bind /data/local/tmp/firmware /vendor/firmware 2>/dev/null; echo -n /vendor/firmware > /sys/module/firmware_class/parameters/path; ls /vendor/firmware/brcm/*.hcd 2>/dev/null | head -2'
 
 echo "== 3/5 加载 Wi-Fi 模块"
 $ADB -s "$S" shell '
 cd /data/local/tmp/origall
+echo 0 > /sys/bus/pci/drivers_autoprobe 2>/dev/null
 for m in rfkill libarc4 cfg80211 mac80211 brcmutil brcmfmac brcmfmac-wcc brcmfmac-bca brcmfmac-cyw; do
   [ -f "$m.ko" ] && insmod "$m.ko" 2>/dev/null
 done
-echo "PCI unbind/bind..."
-echo 0000:02:00.0 > /sys/bus/pci/drivers/brcmfmac/unbind 2>/dev/null
-sleep 1
-echo 0000:02:00.0 > /sys/bus/pci/drivers/brcmfmac/bind 2>/dev/null
+echo 1 > /sys/bus/pci/drivers_autoprobe 2>/dev/null
+if [ -d /sys/bus/pci/devices/0000:02:00.0 ] && [ ! -e /sys/bus/pci/devices/0000:02:00.0/driver ]; then
+  echo "PCI bind 0000:02:00.0..."
+  echo 0000:02:00.0 > /sys/bus/pci/drivers/brcmfmac/bind 2>/dev/null
+fi
 sleep 2
+setprop ctl.restart wificond 2>/dev/null
 '
 
 echo "== 4/5 加载蓝牙与触摸模块"

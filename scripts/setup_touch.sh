@@ -22,6 +22,9 @@ echo spi2.0 > /sys/bus/spi/drivers/apple-z2/bind 2>/dev/null || {
 }
 sleep 2
 
-echo "[3/3] verify"
+echo "[3/4] restore firmware loader path to /vendor/firmware"
+echo -n /vendor/firmware > /sys/module/firmware_class/parameters/path
+
+echo "[4/4] verify"
 echo "input: $(ls /dev/input/ | tr '\n' ' ')"
 dmesg | grep -i 'apple-z2 spi2.0' | tail -3

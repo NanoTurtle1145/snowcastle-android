@@ -1,56 +1,44 @@
 # 已知问题（v1.2.0 + Orchard 内核）
 
-> 更新：2026-12-19。对应 v1.2.0 资产：v1.1.0 三件套镜像（`system.img` `fbd86752…` / `vendor.img` `c5fa4c26…` / 相机版 `vendor_dlkm.img` `01a478b7…`）+ `m1n1-boot-n66m-orchard.bin`（`d659410c…`，25,529,512 B）+ `camera-kit-20261216.zip`。
-> 按严重程度排序；「新」表示 Orchard 内核上 2026-12-19 实测发现。
+> 更新：2026-12-20。对应 v1.2.0 资产：v1.1.0 三件套镜像（`system.img` `fbd86752…` / `vendor.img` `c5fa4c26…` / 相机版 `vendor_dlkm.img` `01a478b7…`）+ `m1n1-boot-n66m-orchard.bin`（`d659410c…`，25,529,512 B）+ `camera-kit-20261216.zip`。
+> 2026-12-20 已在 Orchard 内核上完成音频/Wi-Fi 卡死/蓝牙/后置相机四者共存实机验证，并打出候选固化包（`release-v1.2.1/vendor.img` + 带 `fbcon=nodefer` Tux 启动 logo 的 `v121-blob.bin`，待充电后推机整体验收）。
 
 ## 0. 当前实测可用
 
-- 启动：Orchard 内核 `7.3.0-rc1+`、NVMe/APFS、显示/背光、adb
+- 启动：Orchard 内核 `7.3.0-rc1+`、NVMe/APFS、显示/背光、adb（`v121-blob.bin` 已加 `fbcon=nodefer` 显示内核 Tux 企鹅启动 logo）
 - GPU：`setup-android.sh` → SurfaceFlinger `Mesa zink Vulkan 1.2 (PowerVR Apple A9)`，Mesa 27.0.0-devel
-- 触摸：`setup_touch.sh` 重绑 `spi2.0` 后 `event0/event1` 可用
-- 后置相机：`/dev/video0` V4L2 NV12 + SnowCam（12-16 验证；需 `camera-kit/run-camera.sh`）
+- 触摸：`setup_touch.sh` 重绑 `spi2.0` 后 `event0/event1` 可用（已修：重绑后自动恢复 `firmware_class.path=/vendor/firmware`）
+- 音频：`firmware_class.path=/vendor/firmware` 下双声卡 `0 [Speaker]` / `1 [Headphones]` 正常注册（12-20 Orchard 实机验证）
+- Wi-Fi / 蓝牙：Orchard 内核 PCIe port 1（`0000:02:00.0`）正常枚举，去掉 `unbind` 改用 `drivers_autoprobe=0` 顺序加载 `brcmfmac` + `brcmfmac-wcc` 后 `wlan0` 与 `hci0` 均正常注册（12-20 实机验证；蓝牙已在 Android 侧进入 `State: ON`，Wi-Fi 需重启 `wificond` 接管 `nl80211`，已写入脚本与 `snowcastle_postboot.sh` 待重启验收）
+- 后置相机：`/dev/video0` V4L2 NV12（1280×720 30fps `camtest` 12-20 复验通过）+ SnowCam，已与音频/Wi-Fi/蓝牙同机共存
 - 电池/充电（SN2400 + bq27540，healthd 读数正常）、按键、手电（sysfs `white:flash`）
 
-## 1. 【阻断·新】加载 Wi-Fi 模块后整机卡死（Orchard 内核）
+## 1. 【已定位并修复，待推新 vendor 复验】加载 Wi-Fi 模块后整机卡死（Orchard 内核）
 
-**现象**：在 v1.2.0（Orchard 内核）上运行 `enable-wifi-bt.sh`，执行到「加载 Wi-Fi 模块 + `echo 0000:02:00.0 > unbind; bind`」后 adb/USB 立即消失、设备黑屏无响应、不再重新枚举（host `journalctl -k` 只有 `USB disconnect`，之后无新设备），需强制重启。
+**原现象（v1.2.0）**：在 Orchard 内核上运行旧版 `enable-wifi-bt.sh`，执行到 `echo 0000:02:00.0 > unbind; bind` 后 adb/USB 立即消失、设备黑屏无响应。
 
-**对照**：
+**根因（2026-12-20 实机定案）**：
 
-- 原包 blob（原包内核 + 原 dtb + 原包 vendor_dlkm）开机自动加载 Wi-Fi/蓝牙，Android 设置里可连 Wi-Fi、蓝牙正常（用户实测）
-- v1.1.0 + 原包内核时 `enable-wifi-bt.sh` 也能用（wlan0/hci0 出现）
-- 不是「新内核没编 Wi-Fi/蓝牙」：当前 Orchard build 的 `.config` 有 `CONFIG_APPLE_T8010_WLAN=y`、`CONFIG_BRCMFMAC=m` + `CONFIG_BRCMFMAC_PCIE=y`、`CONFIG_PCIE_APPLE=y`/`CONFIG_PCIE_APPLE_H9P=y`、`CONFIG_PCI_PWRCTRL_APPLE_WIFI=y`、`CONFIG_BT=m`/`CONFIG_BT_HCIBCM4377=m`/`CONFIG_BT_HCIUART_BCM=y`；dtb 也含 `wifi@0,0`（`apple,wlan-uart`）与 `wlan-platform-control@20a0c8000/20a0d0000`（`apple,t8010-wlan-uart-provider`）
+1. Orchard 内核与 DTB 的 PCIe port 1（`0000:00:01.0` → `0000:02:00.0` `14e4:43a3`）**本身完全正常**，BAR 与 IOMMU group 2 均一次分配成功。
+2. `brcmfmac.ko` 加载后会立刻触发 PCIe probe，但 Android 无 `/sbin/modprobe` 拉起 `brcmfmac-wcc.ko`（报 `brcmf_fwvid_request_module: mod=wcc: failed 256`）。旧脚本随后**无条件执行 `unbind 0000:02:00.0`**，在 Orchard H9P PCIe 上触发总线挂死。
+3. 另外，Android `init` 早期拉起 `wificond` 时 `cfg80211.ko` 尚未加载，`wificond` 因缺少 `nl80211` 退出；后期手工加载 `wlan0` 后若不重启 `wificond`，设置里开关 Wi-Fi 会报 `Failed to setup iface in nl80211=wlan0`。
 
-**怀疑原因**（待定位）：
+**修复（已写入 `snowcastle_postboot.sh` 与 `enable-wifi-bt.sh`/`ps1`）**：
 
-1. Orchard 内核/DT 下 PCIe port 1（Wi-Fi）上电/枚举时序——历史 PITFALLS §22：Hoolock 内核时 `port 1` 电源超时、Wi-Fi 不枚举；Orchard 树虽有 `apple-t8010-wlan`/`PCI_PWRCTRL_APPLE_WIFI`，但本 build 是否正常需看启动 dmesg
-2. `enable-wifi-bt.sh` 里的 `unbind/bind 0000:02:00.0`（原包内核时代的 workaround，可能不适用/触发异常）
-3. 模块与内核不完全同源（`vendor_dlkm` 曾出现 `struct module size mismatch`，见 §9）
-4. `firmware_class.path` 被触摸脚本改成 `/data/local/tmp/fw`，`brcm/` 固件找不到（一般只会 probe 失败，不像卡死主因）
+- 加载前重置 `firmware_class.path=/vendor/firmware`；
+- 置 `/sys/bus/pci/drivers_autoprobe=0` → 加载 `rfkill`/`libarc4`/`cfg80211`/`mac80211`/`brcmutil`/`brcmfmac`/`brcmfmac-wcc` → 恢复 `drivers_autoprobe=1` → 仅在未绑定时 `bind 0000:02:00.0`（**彻底移除 `unbind`**）；
+- `wlan0` 就绪后执行 `setprop ctl.restart wificond` 接管 `nl80211`（待重启推送新版 `vendor.img` 后复验设置页扫描连接）。
 
-**排查步骤**：
+## 2. 【已实机验证修复】音频无声：`firmware_class.path` 被触摸/相机脚本覆盖
 
-- 重启进 Android 后，**先不要**跑 `enable-wifi-bt.sh`；取 `dmesg | grep -iE "pcie|wifi|wlan|t8010|brcm|port"`，看 port 1 是否上电/枚举、有无 `endpoint power control never ready`
-- 对比原包 blob 启动日志（原包可 Wi-Fi/BT）
-- 逐个 insmod 定位：先 `rfkill libarc4 cfg80211 mac80211 brcmutil brcmfmac`（去掉 unbind/bind），观察 `wlan0`/`dmesg`；再单独加载蓝牙链（`bluetooth btbcm hci_uart hci_bcm4377`），找出卡死点
-- 临时方案：用原包 blob（`m1n1-boot-n66m-audio2.bin` 等）+ v1.1.0 镜像可 Wi-Fi/蓝牙，但没有相机 ISP 驱动
+**现象（v1.2.0）**：`setup_touch.sh` 与 `run-camera.sh` 将 `/sys/module/firmware_class/parameters/path` 改为 `/data/local/tmp/fw` 且未恢复，导致 `snowcastle_postboot.sh` 加载 `apple-sio` 时找不到 `apple/s8000-smartio.bin`（`-ENOENT`），`/proc/asound/cards` 为空。
 
-## 2. 【新·已定位根因】音频无声：`firmware_class.path` 被触摸/相机脚本覆盖
+**修复（2026-12-20 实机验证双声卡恢复）**：
 
-**现象**：当前 Orchard 启动，`snowcastle_postboot.sh` 加载了 22 个音频模块，但 `/proc/asound/cards` = `--- no soundcards ---`。dmesg：
-
-```
-apple-sio 20ae00000.dma-controller: error -ENOENT: failed to load firmware apple/s8000-smartio.bin
-apple-sio 20ae00000.dma-controller: probe with driver apple-sio failed with error -2
-```
-
-**根因**：`setup_touch.sh` 与 `run-camera.sh` 都会执行 `echo -n /data/local/tmp/fw > /sys/module/firmware_class/parameters/path`（touch 只放 `n66-fwstart.z2fw`，camera 只放 `isp-s8000.bin`）。`snowcastle_postboot.sh` 在 `sys.boot_completed=1` 才加载音频模块；若此时 path 已被改成 `/data/local/tmp/fw`，`apple-sio` 就找不到 `apple/s8000-smartio.bin` → probe 失败 → 无 `sound-speaker`/`sound-headset` 声卡（`apple-aop` 有 ueventd 兜底所以还能加载）。
-
-**修复**：
-
-- 在 `snowcastle_postboot.sh` 加载模块前先重置：`echo -n /vendor/firmware > /sys/module/firmware_class/parameters/path`（之后 touch/camera 脚本再改回 `/data/local/tmp/fw`）
-- 或把 `/vendor/firmware/apple/*.bin` 全部拷进 `/data/local/tmp/fw/apple`（连同 `isp-s8000.bin`），让 path 指向的目录自包含
-- 修好后 `cat /proc/asound/cards` 应出现 `Speaker`(card0 单声道) / `Headphones`(card1 立体声)
+- `snowcastle_postboot.sh` 加载模块前显式重置 `echo -n /vendor/firmware > /sys/module/firmware_class/parameters/path`；
+- `setup_touch.sh` 重绑 `spi2.0` 后恢复为 `/vendor/firmware`；
+- `run-camera.sh` 在 `/vendor/firmware/apple/isp-s8000.bin` 存在时不改动 path（否则先同步 `/vendor/firmware/apple/*.bin` 保持自包含）；
+- 实测在 `/vendor/firmware` 下 `/proc/asound/cards` 正常出现 `0 [Speaker]` 与 `1 [Headphones]`。
 
 ## 3. `/data` 为 tmpfs（数据不持久化）
 
