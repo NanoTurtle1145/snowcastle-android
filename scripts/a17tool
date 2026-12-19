@@ -22,12 +22,12 @@
 #   r11s [参数...]    devctl r11s 直通（mode/system/adb/...）
 #   host              本机监控面板（devctl host mon）
 #   web               启动构建网页面板（http://127.0.0.1:8090/）
-#   env               source 开发环境（source ~/android/dev/env.sh）
+#   env               source 开发环境（source ~/项目/android/dev/env.sh）
 set -u
 DEV="$(cd "$(dirname "$0")" && pwd)"
-ANDROID_HOME="${HOME}/android"
+ANDROID_HOME="${HOME}/项目/android"
 SRC="$ANDROID_HOME/lineage-24"
-PKG="$HOME/Work/a17/6sPlus_Android17"
+PKG="$HOME/项目/Work/a17/6sPlus_Android17"
 LATEST="$ANDROID_HOME/build-latest.log"
 PIDF="$ANDROID_HOME/.build.pid"
 ADB_SERIAL=$(adb devices 2>/dev/null | awk '$2=="device" && $1 !~ /_adb-tls/ {print $1; exit}')

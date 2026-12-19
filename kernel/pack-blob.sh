@@ -3,7 +3,7 @@
 # 用法: ./pack-blob.sh [dtb] [image] [out]
 set -euo pipefail
 DIR="$(cd "$(dirname "$0")" && pwd)"
-BUILD=${BUILD:-$HOME/android/kb-orchard}
+BUILD=${BUILD:-$HOME/项目/android/kb-orchard}
 DTB=${1:-$BUILD/arch/arm64/boot/dts/apple/s8003-n66m.dtb}
 IMAGE=${2:-$BUILD/arch/arm64/boot/Image}
 OUT=${3:-$DIR/m1n1-boot-n66m-orchard.bin}

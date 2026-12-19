@@ -8,7 +8,7 @@
 #   ./build.sh --clean systemimage
 #   ./build.sh --watch systemimage   # 构建结束后自动跑 monitor 汇总
 set -u
-HOME_ANDROID="$HOME/android"
+HOME_ANDROID="$HOME/项目/android"
 DEV_DIR="$HOME_ANDROID/dev"
 SRC="$HOME_ANDROID/lineage-24"
 JOBS=$(nproc)

@@ -1,8 +1,8 @@
 #!/bin/bash
 # apply-local-patches.sh — 在 repo sync 之后重新应用所有本地修改
 set -u
-SRC="${ANDROID_SRC:-$HOME/android/lineage-24}"
-P="$HOME/android/dev/patches"
+SRC="${ANDROID_SRC:-$HOME/项目/android/lineage-24}"
+P="$HOME/项目/android/dev/patches"
 die(){ echo "ERROR: $*" >&2; exit 1; }
 [ -d "$SRC" ] || die "源码目录不存在: $SRC"
 [ -d "$P" ] || die "补丁目录不存在: $P"
@@ -26,8 +26,8 @@ echo "== 安装 ipsw 预编译二进制（如果缺失）"
 IPSW="$SRC/device/apple/snowcastle/prebuilts/ipsw/ipsw"
 mkdir -p "$(dirname "$IPSW")"
 if [ ! -x "$IPSW" ]; then
-  if [ -x "$HOME/android/toolchains/ipsw" ]; then cp "$HOME/android/toolchains/ipsw" "$IPSW"; chmod +x "$IPSW"; echo "   copied"
-  else echo "   !! 未找到 ~/android/toolchains/ipsw，请手动放置"; fi
+  if [ -x "$HOME/项目/android/toolchains/ipsw" ]; then cp "$HOME/项目/android/toolchains/ipsw" "$IPSW"; chmod +x "$IPSW"; echo "   copied"
+  else echo "   !! 未找到 ~/项目/android/toolchains/ipsw，请手动放置"; fi
 fi
 
 echo "== 检查 plooshfinder 子模块"
@@ -35,4 +35,4 @@ if [ ! -f "$SRC/device/apple/snowcastle/utilities/hKernelFWExtractor/plooshfinde
   echo "   init submodule..."
   git -C "$SRC/device/apple/snowcastle/utilities/hKernelFWExtractor" submodule update --init --recursive 2>&1 | tail -2
 fi
-echo "== 完成。请重新执行 breakfast/m 前先 source ~/android/dev/env.sh"
+echo "== 完成。请重新执行 breakfast/m 前先 source ~/项目/android/dev/env.sh"

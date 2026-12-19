@@ -1,7 +1,7 @@
 #!/bin/bash
 # fix-worktrees.sh — 修复 repo sync 中断导致的空 working tree（stale lock / 空 index）
 set -u
-SRC="$HOME/android/lineage-24"
+SRC="$HOME/项目/android/lineage-24"
 export https_proxy="http://127.0.0.1:7890" http_proxy="http://127.0.0.1:7890"
 export no_proxy="mirrors.ustc.edu.cn"
 cd "$SRC" || exit 1

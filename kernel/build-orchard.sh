@@ -6,11 +6,11 @@
 # 说明见 README.md
 set -euo pipefail
 DIR="$(cd "$(dirname "$0")" && pwd)"
-WORK=${WORK:-$HOME/android}
+WORK=${WORK:-$HOME/项目/android}
 ORCHARD=${ORCHARD:-$WORK/orchard-linux}
 BUILD=${BUILD:-$WORK/kb-orchard}
 COMMIT=${ORCHARD_COMMIT:-451f0f574b73716312d37b30b52db4a36a7381c0}
-CLANG=${CLANG:-$HOME/android/lineage-24/prebuilts/clang/host/linux-x86/clang-r547379/bin}
+CLANG=${CLANG:-$HOME/项目/android/lineage-24/prebuilts/clang/host/linux-x86/clang-r547379/bin}
 export PATH="$CLANG:$PATH" LLVM=1 ARCH=arm64
 
 if [ ! -d "$ORCHARD" ]; then

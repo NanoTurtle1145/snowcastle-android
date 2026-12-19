@@ -2,7 +2,7 @@
 # fix-lfs.sh — 把 repo 树里 "只 checkout 了 Git LFS 指针" 的文件替换成真实内容
 # 原理: 读取指针文件的 oid/size + 最近祖先目录的 .lfsconfig url，走 LFS batch API 下载
 set -u
-SRC="${ANDROID_SRC:-$HOME/android/lineage-24}"
+SRC="${ANDROID_SRC:-$HOME/项目/android/lineage-24}"
 export https_proxy="${https_proxy:-http://127.0.0.1:7890}" http_proxy="${http_proxy:-http://127.0.0.1:7890}"
 cd "$SRC" || exit 1
 echo "== 扫描 LFS 指针文件（约 1~2 分钟）..."

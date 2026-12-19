@@ -2,8 +2,8 @@
 # push-built.sh — 把 out/target/product/snowcastle 编出来的镜像推到 iPhone APFS 卷
 # 用法: ./push-built.sh [--volume-root /private/preboot/android] [--dry-run]
 set -u
-SRC="${ANDROID_SRC:-$HOME/android/lineage-24}"
-PKG="$HOME/Work/a17/6sPlus_Android17"
+SRC="${ANDROID_SRC:-$HOME/项目/android/lineage-24}"
+PKG="$HOME/项目/Work/a17/6sPlus_Android17"
 STAGE=$(mktemp -d /tmp/snowcastle-push.XXXXXX)
 VOL=""
 DRY=""
@@ -28,7 +28,7 @@ ls -l "$STAGE/preboot/android"
 ARGS=(--package "$STAGE")
 [ -n "$VOL" ] && ARGS+=(--volume-root "$VOL")
 [ -n "$DRY" ] && ARGS+=("$DRY")
-"$HOME/Work/a17/tools/boot/push-android-ssh.sh" "${ARGS[@]}"
+"$HOME/项目/Work/a17/tools/boot/push-android-ssh.sh" "${ARGS[@]}"
 RC=$?
 rm -rf "$STAGE"
 exit $RC

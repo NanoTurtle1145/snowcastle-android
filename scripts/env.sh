@@ -1,8 +1,8 @@
 #!/bin/bash
 # env.sh — snowcastle (Android 17 / LineageOS 24) 开发环境（source 使用）
-# 用法: source ~/android/dev/env.sh
-export ANDROID_SRC="${ANDROID_SRC:-$HOME/android/lineage-24}"
-export ANDROID_TOOLCHAIN="${ANDROID_TOOLCHAIN:-$HOME/android/toolchains/LLVM-23.1.7-Linux-X64}"
+# 用法: source ~/项目/android/dev/env.sh
+export ANDROID_SRC="${ANDROID_SRC:-$HOME/项目/android/lineage-24}"
+export ANDROID_TOOLCHAIN="${ANDROID_TOOLCHAIN:-$HOME/项目/android/toolchains/LLVM-23.1.7-Linux-X64}"
 export https_proxy="${https_proxy:-http://127.0.0.1:7890}"
 export http_proxy="${http_proxy:-http://127.0.0.1:7890}"
 export no_proxy="${no_proxy:-mirrors.ustc.edu.cn}"
