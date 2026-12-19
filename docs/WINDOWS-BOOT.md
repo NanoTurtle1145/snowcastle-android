@@ -2,6 +2,8 @@
 
 > 目标：Windows 11 主机上**完全不用 WSL / Ubuntu / usbipd**，用 Windows 原生程序走完 DFU → PongoOS → m1n1/Android。
 > 适用：iPhone 6s / 6s Plus（A9，checkm8）。
+>
+> **已经装了 WSL 的用户**：直接用 `boot-kit-linux.zip`（v1.2.0 release / S3 里的 `boot-kit-linux.zip`）走 WSL 方案更省事：`usbipd attach` → `sudo ./palera1n -l -p -k Pongo.bin` → `sudo ./pongoterm`；步骤和依赖见包内 `README.txt` 与 `FOR-TESTER-WINDOWS.md` 的「方案 A」。本文的 no-WSL 方案适合不想装 WSL 或 WSL 不可用时。
 
 ## 原理
 
