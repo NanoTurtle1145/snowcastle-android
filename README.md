@@ -51,9 +51,9 @@ iPhone 6s Plus / iPhone 6s 运行 LineageOS 24（Android 17）的移植项目。
 | `about-md3e/` | Material 3 Expressive 风格「关于本机」独立 App |
 | `snowcam/` | 极简 V4L2 相机 App（SnowCam）源码与构建脚本 |
 | `kernel/` | OrchardLinux 内核 + 原包 config 的复现材料与构建脚本 |
-| `docs/` | Pages 站点与 [相机 bring-up / vendor 固化计划](docs/CAMERA.md) |
+| `docs/` | Pages 站点、[相机 bring-up / vendor 固化计划](docs/CAMERA.md)、[Windows 原生启动（不用 WSL）](docs/WINDOWS-BOOT.md) |
 | `patches/` | 让 LineageOS 24 在 snowcastle 上编译通过的源码补丁 |
-| `scripts/` | 构建、监控、推送、启动脚本 |
+| `scripts/` | 构建、监控、推送、启动脚本（含 Windows 原生 `pongo_term_windows.py`） |
 | `screenshots/` | 效果截图 |
 
 ## 效果
