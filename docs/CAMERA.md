@@ -3,16 +3,16 @@
 > 2026-12-16，iPhone 6s Plus（TSMC S8003 / n66m）。
 > 结论：**后置摄像头已出图**——mainline `t8010_isp` 驱动（OrchardLinux 树）+ `apple/isp-s8000.bin` 固件，V4L2 抓帧正常；`/dev/video0`（后置）、`/dev/video1`（前置，未出帧）。
 
-## 下载（雨云 S3 镜像，国内更快）
+## 下载（GitHub Releases）
 
 | 文件 | 链接 |
 |---|---|
-| `m1n1-boot-n66m-orchard.bin` | https://cdn.cn-sy1.rains3.com/snowcastle/v1.2.0/m1n1-boot-n66m-orchard.bin |
-| `camera-kit-20261216.zip` | https://cdn.cn-sy1.rains3.com/snowcastle/v1.2.0/camera-kit-20261216.zip |
-| `SnowCam.apk` | https://cdn.cn-sy1.rains3.com/snowcastle/v1.2.0/SnowCam.apk |
-| `RELEASE_NOTES-v1.2.0.md` | https://cdn.cn-sy1.rains3.com/snowcastle/v1.2.0/RELEASE_NOTES-v1.2.0.md |
+| `m1n1-boot-n66m-orchard.bin` | https://github.com/NanoTurtle1145/snowcastle-android/releases/download/v1.2.0/m1n1-boot-n66m-orchard.bin |
+| `camera-kit-20261216.zip` | https://github.com/NanoTurtle1145/snowcastle-android/releases/download/v1.2.0/camera-kit-20261216.zip |
+| `SnowCam.apk` | https://github.com/NanoTurtle1145/snowcastle-android/releases/download/v1.2.0/SnowCam.apk |
+| `RELEASE_NOTES-v1.2.0.md` | https://github.com/NanoTurtle1145/snowcastle-android/releases/download/v1.2.0/RELEASE_NOTES-v1.2.0.md |
 
-GitHub Release 同资产：https://github.com/NanoTurtle1145/snowcastle-android/releases/tag/v1.2.0
+GitHub Release 页面：https://github.com/NanoTurtle1145/snowcastle-android/releases/tag/v1.2.0
 
 ## 1. 当前进展
 
