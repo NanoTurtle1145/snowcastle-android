@@ -6,10 +6,21 @@
 <title>Snowcastle — iPhone 6s Plus · Android 17（LineageOS 24）</title>
 <meta name="description" content="在 iPhone 6s Plus / iPhone 6s (Apple A9) 上从源码构建并运行 LineageOS 24 (Android 17) 与 OrchardLinux 7.3 的完整移植项目">
 <meta name="theme-color" content="#0B0C0E">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&family=Noto+Serif+SC:wght@400;500&display=swap" rel="stylesheet">
 <style>
+  @font-face {
+    font-family: "Instrument Serif";
+    font-style: italic;
+    font-weight: 400;
+    font-display: swap;
+    src: url("fonts/instrument-serif-italic-latin.woff2") format("woff2");
+  }
+  @font-face {
+    font-family: "Snowcastle Epigraph Serif";
+    font-style: normal;
+    font-weight: 500;
+    font-display: swap;
+    src: url("fonts/epigraph-serif-sc.woff2") format("woff2");
+  }
   /* ================================================================
      Snowcastle — Minimalist Editorial Engineering Stylesheet
      ================================================================ */
@@ -30,8 +41,8 @@
     --svg-filter-dim: brightness(0) invert(0.65);
     --radius-sm: 6px;
     --radius-md: 10px;
-    --font-sans: -apple-system, BlinkMacSystemFont, "Inter", "SF Pro Text", "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", "Microsoft YaHei", system-ui, sans-serif;
-    --font-serif: "Instrument Serif", "Noto Serif SC", "Songti SC", Georgia, serif;
+    --font-sans: -apple-system, BlinkMacSystemFont, "Inter", "SF Pro Text", "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", "Noto Sans CJK SC", "Microsoft YaHei", system-ui, sans-serif;
+    --font-serif: "Snowcastle Epigraph Serif", "Instrument Serif", "Noto Serif CJK SC", "Source Han Serif SC", "Noto Serif SC", "Songti SC", "STSong", "SimSun", Georgia, "Liberation Serif", "Nimbus Roman", serif;
     --font-mono: "JetBrains Mono", "SF Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
   }
 
@@ -222,11 +233,12 @@
 
   .hero-epigraph {
     font-family: var(--font-serif);
-    font-style: italic;
-    font-size: 17px;
+    font-style: normal;
+    font-weight: 500;
+    font-size: 16px;
     color: var(--text-soft);
-    letter-spacing: 0.01em;
-    margin-bottom: 10px;
+    letter-spacing: 0.04em;
+    margin-bottom: 12px;
   }
 
   h1 {
@@ -997,9 +1009,9 @@
     text-align: center;
   }
   .footer-quote {
-    font-family: var(--font-serif);
+    font-family: "Instrument Serif", Georgia, "Liberation Serif", "Nimbus Roman", serif;
     font-style: italic;
-    font-size: 20px;
+    font-size: 22px;
     color: var(--text-soft);
     letter-spacing: 0.01em;
     margin-bottom: 12px;
