@@ -328,28 +328,39 @@
     color: var(--text);
   }
 
-  /* Minimal Flat Screenshot Preview */
+  /* Real iPhone 6s Plus Hardware Mockup */
   .hero-stage {
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 10px;
+    gap: 12px;
   }
   .phone-top, .phone-home { display: none; }
   .phone-frame {
-    width: 232px;
-    padding: 6px;
-    border-radius: 12px;
-    background: var(--surface);
-    border: 1px solid var(--border);
+    position: relative;
+    width: 268px;
+    aspect-ratio: 1288 / 2546;
+    padding: 0;
+    border-radius: 0;
+    background: transparent;
+    border: 0;
+    filter: drop-shadow(0 18px 36px rgba(0, 0, 0, 0.36));
+  }
+  [data-theme="light"] .phone-frame {
+    filter: drop-shadow(0 16px 30px rgba(0, 0, 0, 0.14));
   }
   .phone-screen {
-    width: 100%;
-    aspect-ratio: 9 / 16;
-    border-radius: 7px;
+    position: absolute;
+    left: 8.1522%;
+    top: 12.2152%;
+    width: 83.8509%;
+    height: 75.4124%;
+    aspect-ratio: auto;
+    border-radius: 1px;
     overflow: hidden;
     background: #08090C;
     cursor: zoom-in;
+    z-index: 1;
   }
   .phone-screen img {
     width: 100%;
@@ -357,6 +368,16 @@
     object-fit: cover;
     display: block;
     transition: opacity 0.2s ease;
+  }
+  .phone-hardware-overlay {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    pointer-events: none;
+    user-select: none;
+    z-index: 2;
   }
   .stage-tabs {
     display: flex;
@@ -1131,7 +1152,7 @@
 
       <div class="status-pill">
         <span class="pulse-dot" aria-hidden="true"></span>
-        <span>v1.2.0 已发布 · 2026-12-20 音频 / Wi-Fi / 蓝牙 / 相机四子系统同机实测通过</span>
+        <span>2026-12-21 · 16 GiB 原生持久化 /data、PowerVR GPU、Audio HAL 外放、Wi-Fi 与 mpv 视频播放已实机跑通</span>
       </div>
 
       <div class="hero-cta">
@@ -1155,17 +1176,18 @@
         </div>
         <div class="phone-screen" id="hero-screen-trigger" title="点击放大查看原图">
           <img id="hero-screen-img"
-               src="https://cdn.cn-sy1.rains3.com/snowcastle/img/shot-home.png"
+               src="img/shot-home.png"
                data-fallback="img/shot-home.png"
                alt="iPhone 6s Plus 运行 Android 17 桌面实拍">
         </div>
+        <img class="phone-hardware-overlay" src="img/iphone6sp-frame.png" alt="iPhone 6s Plus 真机机身">
         <div class="phone-home" aria-hidden="true"></div>
       </div>
       <div class="stage-tabs" role="tablist" aria-label="切换真机画面">
-        <button class="stage-tab active" type="button" data-src="https://cdn.cn-sy1.rains3.com/snowcastle/img/shot-home.png" data-fallback="img/shot-home.png" data-cap="桌面（Android 17 · Mesa zink / PowerVR）">桌面</button>
-        <button class="stage-tab" type="button" data-src="https://cdn.cn-sy1.rains3.com/snowcastle/img/shot-details1.png" data-fallback="img/shot-details1.png" data-cap="设备详情（LineageOS 24.0 / Android 17 / 内核 7.3）">设备详情</button>
-        <button class="stage-tab" type="button" data-src="https://cdn.cn-sy1.rains3.com/snowcastle/img/camera-preview.png" data-fallback="img/camera-preview.png" data-cap="SnowCam 后置相机实时预览（mainline t8010_isp · 1280×720）">相机预览</button>
-        <button class="stage-tab" type="button" data-src="https://cdn.cn-sy1.rains3.com/snowcastle/img/hero.png" data-fallback="img/hero.png" data-cap="关于本机（Material 3 Expressive 动态取色）">MD3E</button>
+        <button class="stage-tab active" type="button" data-src="img/shot-home.png" data-fallback="img/shot-home.png" data-cap="桌面（Android 17 · Mesa zink / PowerVR）">桌面</button>
+        <button class="stage-tab" type="button" data-src="img/shot-details1.png" data-fallback="img/shot-details1.png" data-cap="设备详情（LineageOS 24.0 / Android 17 / 内核 7.3）">设备详情</button>
+        <button class="stage-tab" type="button" data-src="img/camera-preview.png" data-fallback="img/camera-preview.png" data-cap="SnowCam 后置相机实时预览（mainline t8010_isp · 1280×720）">相机预览</button>
+        <button class="stage-tab" type="button" data-src="img/hero.png" data-fallback="img/hero.png" data-cap="关于本机（Material 3 Expressive 动态取色）">MD3E</button>
       </div>
     </div>
   </section>
@@ -1206,28 +1228,28 @@
 
     <div class="milestone-band">
       <div>
-        <span class="badge badge-gold">2026-12-20 · 实机突破</span>
-        <h3>音频、Wi-Fi、蓝牙与相机在 Orchard 内核同机共存</h3>
+        <span class="badge badge-gold">2026-12-21 · 实机里程碑</span>
+        <h3>16 GiB 原生持久化 /data、GPU 加速与多媒体全通</h3>
         <p>
-          此前 v1.2.0 在 Orchard 内核上遇到的两处阻断问题均已在真机上定案：音频无声源于触摸/相机脚本改写了 <code>firmware_class.path</code> 后未恢复；Wi-Fi 卡死源于无条件 <code>unbind 0000:02:00.0</code> 触发 H9P PCIe 挂死。采用 <code>drivers_autoprobe=0</code> 顺序加载 <code>brcmfmac</code> + <code>brcmfmac-wcc</code>、重启 <code>wificond</code> 并统一恢复固件路径后，四个子系统在同一轮开机中稳定并存，相关固化与 <code>fbcon=nodefer</code> Tux 企鹅启动 logo 正在面向 v1.2.1 验收。
+          通过 <code>APFSContainerResize</code> 与 <code>gdisk</code>（4K 单扇区对齐）划出 <code>nvme0n1p2</code>（64 MiB <code>metadata</code>）与 <code>nvme0n1p3</code>（15.9 GiB <code>userdata</code>），iOS 侧 APFS（<code>nvme0n1p1</code>）保持严格只读，<code>std_parts</code> 启动已实测落地并完整保存配置与 App。<code>v1.2.1</code> <code>vendor.img</code> 固化了 Wi-Fi 冷启动（<code>rfkill</code>/<code>cfg80211</code>）与 Audio HAL 立体声下混；启用 Mesa zink PowerVR GPU 后，<code>mpv-android</code>（<code>vo=gpu</code> + <code>ao=audiotrack</code>）已流畅带声播放 Bad Apple!! 影绘视频，PongoOS 端亦已成功加载运行 6,574 帧 <code>badapple.mod</code>。
         </p>
       </div>
       <div class="milestone-list">
         <div class="mini-check">
-          <strong>双声卡恢复注册</strong>
-          <span>card0 Speaker · card1 Headphones</span>
+          <strong>原生持久化分区</strong>
+          <span>16G /data · 64M /metadata · ext4</span>
         </div>
         <div class="mini-check">
-          <strong>Wi-Fi 零 unbind</strong>
-          <span>wlan0 · BCM4350 · wificond</span>
+          <strong>Audio HAL 外放</strong>
+          <span>CS35L19 · downmix · 202/204</span>
         </div>
         <div class="mini-check">
-          <strong>蓝牙栈就绪</strong>
-          <span>hci0 · BCM4350C5 · State ON</span>
+          <strong>Wi-Fi / 蓝牙冷启动</strong>
+          <span>wlan0 · hci0 · 自动加载</span>
         </div>
         <div class="mini-check">
-          <strong>后置相机抓帧</strong>
-          <span>/dev/video0 · 1280×720 NV12 30fps</span>
+          <strong>视频与 Pongo 模块</strong>
+          <span>mpv-android · badapple.mod</span>
         </div>
       </div>
     </div>
@@ -1655,14 +1677,16 @@
       </div>
 
       <div class="card">
-        <div class="card-title"><h3>功能验证矩阵</h3><span class="badge badge-ok">2026-12-20</span></div>
+        <div class="card-title"><h3>功能验证矩阵</h3><span class="badge badge-ok">2026-12-21</span></div>
         <div class="spec-row"><span class="k">启动 · NVMe · 显示 · adb</span><span class="v ok">已验证 ✓</span></div>
-        <div class="spec-row"><span class="k">GPU 硬件加速（Mesa zink）</span><span class="v ok">已验证 ✓</span></div>
+        <div class="spec-row"><span class="k">16 GiB 原生持久化 /data · /metadata</span><span class="v ok">ext4 rw · APFS ro ✓</span></div>
+        <div class="spec-row"><span class="k">GPU 硬件加速（Mesa zink）</span><span class="v ok">PowerVR Apple A9 ✓</span></div>
         <div class="spec-row"><span class="k">触摸屏（apple-z2）</span><span class="v ok">已验证 ✓</span></div>
-        <div class="spec-row"><span class="k">双声卡（扬声器 / 耳机直连）</span><span class="v ok">已修复并实测 ✓</span></div>
-        <div class="spec-row"><span class="k">Wi-Fi / 蓝牙（BCM4350）</span><span class="v ok">零 unbind 实测通过 ✓</span></div>
+        <div class="spec-row"><span class="k">双声卡 + Audio HAL 扬声器外放</span><span class="v ok">立体声下混已验证 ✓</span></div>
+        <div class="spec-row"><span class="k">Wi-Fi / 蓝牙（BCM4350）</span><span class="v ok">冷启动自动加载 ✓</span></div>
         <div class="spec-row"><span class="k">后置相机（t8010_isp / SnowCam）</span><span class="v ok">1280×720 NV12 ✓</span></div>
-        <div class="spec-row"><span class="k">Audio HAL / Camera2 HAL / 前置 / 持久化</span><span class="v warn">开发与固化中</span></div>
+        <div class="spec-row"><span class="k">视频播放（mpv vo=gpu + audiotrack）</span><span class="v ok">Bad Apple 带声流畅 ✓</span></div>
+        <div class="spec-row"><span class="k">Camera2 HAL / 前置 / GPU 自启</span><span class="v warn">开发与固化中</span></div>
       </div>
     </div>
   </section>
