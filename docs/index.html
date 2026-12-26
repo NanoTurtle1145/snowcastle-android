@@ -17,11 +17,20 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="canonical" href="https://snowcastle.nanoturtle.cn/">
   <link rel="icon" href="img/snowcastle.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://cdn.cn-sy1.rains3.com">
   <link rel="preload" href="fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
   <script>
     try {
       if (localStorage.getItem('snowcastle-theme') === 'light') document.documentElement.dataset.theme = 'light';
     } catch {}
+
+    // Keep the original screenshots available when the image CDN is unreachable.
+    const imageCDN = 'https://cdn.cn-sy1.rains3.com/snowcastle/';
+    document.addEventListener('error', ({ target }) => {
+      if (target instanceof HTMLImageElement && target.src.startsWith(imageCDN)) {
+        target.src = target.src.slice(imageCDN.length);
+      }
+    }, true);
   </script>
   <link rel="stylesheet" href="site.css?v=121-2">
   <script defer src="site.js?v=121-2"></script>
@@ -72,8 +81,8 @@
         </div>
         <div class="demo" role="group" aria-label="系统截图与界面设计预览">
           <button type="button" class="phone" aria-label="放大桌面截图">
-            <img id="screen" src="img/shot-home.png" width="1080" height="1920" alt="LineageOS 24 桌面" fetchpriority="high">
-            <img class="frame" src="img/iphone6sp-frame.png" width="1288" height="2546" alt="" fetchpriority="high">
+            <img id="screen" src="https://cdn.cn-sy1.rains3.com/snowcastle/img/shot-home.png" width="1080" height="1920" alt="LineageOS 24 桌面" fetchpriority="high">
+            <img class="frame" src="https://cdn.cn-sy1.rains3.com/snowcastle/img/iphone6sp-frame.png" width="1288" height="2546" alt="" fetchpriority="high">
           </button>
           <div class="switcher">
             <button type="button" class="circle previous" aria-label="上一个界面"><svg aria-hidden="true"><use href="#chevron"/></svg></button>
@@ -135,18 +144,18 @@
         </div>
       </div>
       <div class="gallery-rail">
-        <button type="button" class="shot" id="home" data-cat="system"><img loading="lazy" src="img/shot-home.png" alt="LineageOS 24 桌面"><span>系统桌面</span></button>
-        <button type="button" class="shot" id="details" data-cat="system"><img loading="lazy" src="img/shot-details1.png" alt="设备详情，LineageOS 24.0 与 Android 17"><span>设备详情</span></button>
-        <button type="button" class="shot" id="about" data-cat="design"><img loading="lazy" src="img/hero.png" alt="Material 3 Expressive 关于本机设计"><span>关于本机 · MD3E</span></button>
-        <button type="button" class="shot" data-cat="system"><img loading="lazy" src="img/shot-about.png" alt="设置中的关于手机"><span>关于手机</span></button>
-        <button type="button" class="shot" data-cat="system"><img loading="lazy" src="img/shot-details2.png" alt="设备详情下半页"><span>硬件与系统信息</span></button>
-        <button type="button" class="shot" data-cat="system"><img loading="lazy" src="img/shot-apps.png" alt="桌面的应用抽屉"><span>应用抽屉</span></button>
-        <button type="button" class="shot" data-cat="system"><img loading="lazy" src="img/shot-about2.png" alt="系统构建信息"><span>构建信息</span></button>
-        <button type="button" class="shot" id="preview" data-cat="camera"><img loading="lazy" src="img/camera-preview.png" alt="早期 SnowCam 横向预览画面"><span>SnowCam · 早期预览</span></button>
-        <button type="button" class="shot" data-cat="camera"><img loading="lazy" src="img/camera-photo.jpg" alt="后置相机初次抓帧的照片"><span>后置相机 · 早期样张</span></button>
-        <button type="button" class="shot" data-cat="design"><img loading="lazy" src="img/detail.png" alt="关于本机的快捷操作"><span>快捷操作 · MD3E</span></button>
-        <button type="button" class="shot" data-cat="design"><img loading="lazy" src="img/welcome-zh.png" alt="中文欢迎界面"><span>首次启动 · 中文</span></button>
-        <button type="button" class="shot" data-cat="design"><img loading="lazy" src="img/welcome.png" alt="英文欢迎界面"><span>首次启动 · English</span></button>
+        <button type="button" class="shot" id="home" data-cat="system"><img loading="lazy" src="https://cdn.cn-sy1.rains3.com/snowcastle/img/shot-home.png" alt="LineageOS 24 桌面"><span>系统桌面</span></button>
+        <button type="button" class="shot" id="details" data-cat="system"><img loading="lazy" src="https://cdn.cn-sy1.rains3.com/snowcastle/img/shot-details1.png" alt="设备详情，LineageOS 24.0 与 Android 17"><span>设备详情</span></button>
+        <button type="button" class="shot" id="about" data-cat="design"><img loading="lazy" src="https://cdn.cn-sy1.rains3.com/snowcastle/img/hero.png" alt="Material 3 Expressive 关于本机设计"><span>关于本机 · MD3E</span></button>
+        <button type="button" class="shot" data-cat="system"><img loading="lazy" src="https://cdn.cn-sy1.rains3.com/snowcastle/img/shot-about.png" alt="设置中的关于手机"><span>关于手机</span></button>
+        <button type="button" class="shot" data-cat="system"><img loading="lazy" src="https://cdn.cn-sy1.rains3.com/snowcastle/img/shot-details2.png" alt="设备详情下半页"><span>硬件与系统信息</span></button>
+        <button type="button" class="shot" data-cat="system"><img loading="lazy" src="https://cdn.cn-sy1.rains3.com/snowcastle/img/shot-apps.png" alt="桌面的应用抽屉"><span>应用抽屉</span></button>
+        <button type="button" class="shot" data-cat="system"><img loading="lazy" src="https://cdn.cn-sy1.rains3.com/snowcastle/img/shot-about2.png" alt="系统构建信息"><span>构建信息</span></button>
+        <button type="button" class="shot" id="preview" data-cat="camera"><img loading="lazy" src="https://cdn.cn-sy1.rains3.com/snowcastle/img/camera-preview.png" alt="早期 SnowCam 横向预览画面"><span>SnowCam · 早期预览</span></button>
+        <button type="button" class="shot" data-cat="camera"><img loading="lazy" src="https://cdn.cn-sy1.rains3.com/snowcastle/img/camera-photo.jpg" alt="后置相机初次抓帧的照片"><span>后置相机 · 早期样张</span></button>
+        <button type="button" class="shot" data-cat="design"><img loading="lazy" src="https://cdn.cn-sy1.rains3.com/snowcastle/img/detail.png" alt="关于本机的快捷操作"><span>快捷操作 · MD3E</span></button>
+        <button type="button" class="shot" data-cat="design"><img loading="lazy" src="https://cdn.cn-sy1.rains3.com/snowcastle/img/welcome-zh.png" alt="中文欢迎界面"><span>首次启动 · 中文</span></button>
+        <button type="button" class="shot" data-cat="design"><img loading="lazy" src="https://cdn.cn-sy1.rains3.com/snowcastle/img/welcome.png" alt="英文欢迎界面"><span>首次启动 · English</span></button>
       </div>
       <div class="rail-controls">
         <span class="rail-progress"><span></span></span>
@@ -271,16 +280,16 @@ m systemimage vendorimage vendor_dlkmimage</pre></div>
       <div class="heading"><h2>开源项目</h2></div>
       <p class="section-note">这是 NanoTurtle1145 维护的非官方构建，基于 <a href="https://github.com/LineageOS/android_device_apple_snowcastle" target="_blank" rel="noopener">LineageOS 的 Snowcastle 设备树</a>和 OrchardLinux 内核。下列项目提供了系统、驱动和引导工具。</p>
       <div class="projects">
-        <a href="https://github.com/OrchardLinux/linux" target="_blank" rel="noopener"><img src="img/banners/hoolocklinux.png" loading="lazy" alt=""><div><strong>OrchardLinux</strong><span>Apple A9 内核与驱动</span></div><svg aria-hidden="true"><use href="#external"/></svg></a>
+        <a href="https://github.com/OrchardLinux/linux" target="_blank" rel="noopener"><img src="https://cdn.cn-sy1.rains3.com/snowcastle/img/banners/hoolocklinux.png" loading="lazy" alt=""><div><strong>OrchardLinux</strong><span>Apple A9 内核与驱动</span></div><svg aria-hidden="true"><use href="#external"/></svg></a>
         <a href="https://lineageos.org/" target="_blank" rel="noopener"><img src="img/banners/lineageos.svg" loading="lazy" alt=""><div><strong>LineageOS</strong><span>Android 系统与界面</span></div><svg aria-hidden="true"><use href="#external"/></svg></a>
         <a href="https://www.mesa3d.org/" target="_blank" rel="noopener"><img src="img/banners/mesa.svg" loading="lazy" alt=""><div><strong>Mesa</strong><span>Zink 图形加速</span></div><svg aria-hidden="true"><use href="#external"/></svg></a>
-        <a href="https://github.com/AsahiLinux/m1n1" target="_blank" rel="noopener"><img src="img/banners/m1n1.png" loading="lazy" alt=""><div><strong>m1n1</strong><span>引导与设备树</span></div><svg aria-hidden="true"><use href="#external"/></svg></a>
-        <a href="https://github.com/checkra1n/pongoOS" target="_blank" rel="noopener"><img src="img/banners/pongoos.png" loading="lazy" alt=""><div><strong>PongoOS</strong><span>引导环境</span></div><svg aria-hidden="true"><use href="#external"/></svg></a>
-        <a href="https://palera.in/" target="_blank" rel="noopener"><img src="img/banners/palera1n.png" loading="lazy" alt=""><div><strong>palera1n</strong><span>USB 引导工具</span></div><svg aria-hidden="true"><use href="#external"/></svg></a>
-        <a href="https://checkra.in/" target="_blank" rel="noopener"><img src="img/banners/checkra1n.png" loading="lazy" alt=""><div><strong>checkra1n</strong><span>早期引导工具</span></div><svg aria-hidden="true"><use href="#external"/></svg></a>
-        <a href="https://github.com/linux-apfs/linux-apfs-rw" target="_blank" rel="noopener"><img src="img/banners/linux-apfs-rw.png" loading="lazy" alt=""><div><strong>linux-apfs-rw</strong><span>APFS 文件系统驱动</span></div><svg aria-hidden="true"><use href="#external"/></svg></a>
+        <a href="https://github.com/AsahiLinux/m1n1" target="_blank" rel="noopener"><img src="https://cdn.cn-sy1.rains3.com/snowcastle/img/banners/m1n1.png" loading="lazy" alt=""><div><strong>m1n1</strong><span>引导与设备树</span></div><svg aria-hidden="true"><use href="#external"/></svg></a>
+        <a href="https://github.com/checkra1n/pongoOS" target="_blank" rel="noopener"><img src="https://cdn.cn-sy1.rains3.com/snowcastle/img/banners/pongoos.png" loading="lazy" alt=""><div><strong>PongoOS</strong><span>引导环境</span></div><svg aria-hidden="true"><use href="#external"/></svg></a>
+        <a href="https://palera.in/" target="_blank" rel="noopener"><img src="https://cdn.cn-sy1.rains3.com/snowcastle/img/banners/palera1n.png" loading="lazy" alt=""><div><strong>palera1n</strong><span>USB 引导工具</span></div><svg aria-hidden="true"><use href="#external"/></svg></a>
+        <a href="https://checkra.in/" target="_blank" rel="noopener"><img src="https://cdn.cn-sy1.rains3.com/snowcastle/img/banners/checkra1n.png" loading="lazy" alt=""><div><strong>checkra1n</strong><span>早期引导工具</span></div><svg aria-hidden="true"><use href="#external"/></svg></a>
+        <a href="https://github.com/linux-apfs/linux-apfs-rw" target="_blank" rel="noopener"><img src="https://cdn.cn-sy1.rains3.com/snowcastle/img/banners/linux-apfs-rw.png" loading="lazy" alt=""><div><strong>linux-apfs-rw</strong><span>APFS 文件系统驱动</span></div><svg aria-hidden="true"><use href="#external"/></svg></a>
         <a href="https://source.android.com/" target="_blank" rel="noopener"><img src="img/banners/android.svg" loading="lazy" alt=""><div><strong>AOSP</strong><span>Android 源码与构建系统</span></div><svg aria-hidden="true"><use href="#external"/></svg></a>
-        <a href="https://github.com/NanoTurtle1145/snowcastle-android" target="_blank" rel="noopener"><img src="img/banners/nanoturtle.png" loading="lazy" alt=""><div><strong>snowcastle-android</strong><span>个人构建、补丁与工具</span></div><svg aria-hidden="true"><use href="#external"/></svg></a>
+        <a href="https://github.com/NanoTurtle1145/snowcastle-android" target="_blank" rel="noopener"><img src="https://cdn.cn-sy1.rains3.com/snowcastle/img/banners/nanoturtle.png" loading="lazy" alt=""><div><strong>snowcastle-android</strong><span>个人构建、补丁与工具</span></div><svg aria-hidden="true"><use href="#external"/></svg></a>
       </div>
       <div class="rail-controls">
         <span class="rail-progress"><span></span></span>
