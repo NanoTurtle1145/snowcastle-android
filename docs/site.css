@@ -118,7 +118,7 @@ nav a[aria-current]::after {
 .hero::after {
   background:
     linear-gradient(180deg, #02111f57, transparent 24%, transparent 75%, #05132740 87%, var(--bg)),
-    linear-gradient(90deg, #03152791, #0315275c 35%, transparent 62%);
+    linear-gradient(90deg, #03152791, #03152778 37%, transparent 66%);
 }
 [data-theme="light"] .hero::after {
   background: linear-gradient(180deg, #f1faff68, transparent 26%, transparent 79%, var(--bg)),
@@ -145,12 +145,14 @@ h1 {
   margin: 26px 0 25px;
   font-size: clamp(70px, 7.45vw, 108px);
   line-height: 1.05;
-  letter-spacing: -.065em;
+  letter-spacing: -.06em;
+  word-spacing: .035em;
   font-weight: 670;
   white-space: nowrap;
 }
 h1 span {
   display: block;
+  word-spacing: normal;
   margin-top: 9px;
   font-size: .718em;
   line-height: 1.15;
@@ -195,6 +197,7 @@ h1 em {
   background: linear-gradient(170deg, #70757a 4%, #dfebf1 10%, #88949c 18%, #c3cdd6 40%, #939ba2 82%, #515a64 94%, #bdc6cb 99%);
   border: 1px solid #79838b;
 }
+.phone, dialog img { touch-action: pan-y pinch-zoom; user-select: none }
 .frame { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none }
 #screen {
   position: absolute; top: 12.2%; left: 8.1%; width: 83.93%; height: 75.55%;
@@ -212,7 +215,7 @@ h1 em {
 [data-theme="light"] .switcher { color: var(--text) }
 [data-theme="light"] .switcher .circle { border-color: var(--hero-stroke); background: var(--glass-button) }
 [data-theme="light"] .switcher .circle:hover { color: var(--accent); border-color: var(--accent); background: white }
-@media (hover: hover) {
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
   .phone:hover { transform: perspective(1350px) rotateY(-5deg) rotateZ(5deg) translateY(-4px) }
 }
 
@@ -231,7 +234,7 @@ h1 em {
 /* Release notes and galleries */
 .section { padding-top: clamp(72px, 7vw, 112px); scroll-margin-top: -30px }
 .heading { display: flex; justify-content: space-between; align-items: center; gap: 24px; margin-bottom: 32px }
-.section-note { margin: -16px 0 28px; max-width: 780px; font-size: 14px; line-height: 1.85 }
+.section-note { overflow-wrap: anywhere; margin: -16px 0 28px; max-width: 780px; font-size: 14px; line-height: 1.85 }
 h2, h3 { text-wrap: balance }
 h2 { font-size: clamp(32px, 3vw, 45px); line-height: 1.24; letter-spacing: -.045em; font-weight: 650 }
 h3 { font-size: 22px; line-height: 1.4; font-weight: 600; letter-spacing: -.025em }
@@ -274,6 +277,7 @@ article .link { margin-top: auto }
   display: flex; align-items: center; gap: 14px; padding: 22px;
   background: var(--surface); border-radius: 16px; border: 1px solid var(--line);
 }
+.projects a div { min-width: 0; overflow-wrap: anywhere }
 .projects a:hover { border-color: var(--accent) }
 .projects img { width: 38px; height: 38px; object-fit: contain; border-radius: 6px }
 .projects a span { display: block; font-size: 13px; color: var(--muted); margin-top: 3px }
@@ -339,81 +343,165 @@ dialog .circle { background: #ffffff17 }
 .close { position: absolute; top: 16px; right: 16px; z-index: 2 }
 .viewer-bar { display: flex; align-items: center; justify-content: center; gap: 18px; max-width: 95vw; font-size: 14px; text-align: center }
 .toast:not(:empty) {
+  width: max-content; max-width: 90vw;
   position: fixed; bottom: 30px; left: 50%; transform: translateX(-50%); z-index: 11;
   padding: 12px 20px; border-radius: 16px; font-size: 14px; background: var(--text); color: var(--bg);
   box-shadow: 0 4px 30px #0003;
 }
 
 /* Responsive layout */
-@media (max-width: 1080px) {
-  .cover { grid-template-columns: 54% 46%; min-height: clamp(600px, 60vw, 760px) }
-  h1 { font-size: clamp(54px, 6.8vw, 84px) }
-  .facts dl { grid-template-columns: repeat(2, 1fr); row-gap: 24px }
-  .facts dl > div { --indent: 16px; padding-left: calc(var(--indent) + 52px) }
-  .facts dl > div:nth-child(odd) { --indent: 8px; border-left: none }
-  .shot, .projects > a { flex: 0 0 calc((100% - 40px) / 3) }
-  .split { grid-template-columns: 36% 1fr; gap: 6% }
-  .file { grid-template-columns: minmax(220px, 1fr) auto auto auto auto; gap: 14px }
+@media (min-width: 1750px) {
+  .hero::before { background-size: 100% 100% }
 }
-
-@media (max-width: 860px) {
-  :root { --top: 66px; --gutter: 20px }
-  #menu { display: inline-grid }
+@media (max-width: 1140px) {
+  :root { --gutter: 5vw; --top: 72px }
   .tools { gap: 10px }
+  .facts dl > div { --indent: 2.6vw; padding-left: calc(var(--indent) + 46px) }
+  .facts svg, .lineage { width: 30px; height: 30px }
+  .projects > a { flex-basis: calc((100% - 40px) / 3) }
+  .intro p { max-width: 460px }
+  .split { gap: 6% }
+}
+@media (max-width: 960px) {
+  :root { --top: 68px }
+  .brand { font-size: 22px }
+  .brand img { width: 36px }
+  #menu { display: grid }
   nav {
-    position: absolute; inset: var(--top) 0 auto; height: auto;
-    flex-direction: column; align-items: stretch; gap: 0;
-    padding: 8px var(--gutter) 16px;
-    background: var(--bg);
-    border-bottom: 1px solid var(--line);
-    box-shadow: 0 20px 44px rgb(0 0 0 / .28);
-    display: none;
+    position: absolute; left: 0; top: 100%; width: 100%; height: auto;
+    display: none; background: var(--bg); padding: 12px var(--gutter) 24px;
+    max-height: calc(100dvh - var(--top)); overflow-y: auto;
+    box-shadow: 0 22px 28px #0001; border-bottom: 1px solid var(--line);
   }
-  header.open { background: var(--bg); backdrop-filter: none }
-  header.open nav { display: flex }
-  nav a { padding: 13px 0; height: auto; border-bottom: 1px solid var(--line); font-size: 16px }
-  nav a:last-child { border-bottom: none }
-  nav a[aria-current]::after { left: 0; width: 28px; bottom: 8px }
-  .cover { grid-template-columns: 1fr; min-height: auto; gap: 12px; padding-bottom: 24px }
-  .intro { padding: 36px 0 12px }
-  h1 { font-size: clamp(42px, 11vw, 64px); white-space: normal; margin: 20px 0 18px }
-  .demo { padding: 12px 0 8px }
-  .phone { width: min(260px, 68vw); transform: perspective(1200px) rotateY(-6deg) rotateZ(4deg) }
-  .features { grid-template-columns: 1fr }
-  .art { width: min(190px, 50%) }
-  .heading { flex-wrap: wrap; gap: 16px; margin-bottom: 24px }
-  .section-note { margin: -10px 0 22px }
-  .shot, .projects > a { flex: 0 0 calc((100% - 20px) / 2) }
-  .split { grid-template-columns: 1fr; gap: 28px }
-  .download-head { flex-direction: column; align-items: flex-start; gap: 16px }
-  .file { grid-template-columns: auto 1fr auto auto; gap: 10px 14px; align-items: center }
-  .file > div { grid-column: 1 / -1 }
-  footer { flex-wrap: wrap; gap: 16px 24px; margin-top: 64px }
-  footer p { width: 100%; order: 3; margin: 0 }
-  footer .circle { margin-left: auto }
+  .open nav { display: grid; gap: 0 }
+  nav a { height: auto; padding: 14px 0 }
+  nav a[aria-current]::after { display: none }
+  .cover { min-height: 628px; grid-template-columns: 59% 41% }
+  h1 { font-size: 7.6vw }
+  .intro p { max-width: 390px }
+  .phone { width: 24vw }
+  .demo { padding: 35px 0 20px }
+  .actions { gap: 12px }
+  .button { padding: 0 22px; height: 50px; font-size: 15px }
+  .facts dl { grid-template-columns: 1fr 1fr; row-gap: 28px; padding: 14px 0 32px }
+  .facts dl > div { --indent: 6vw; padding-left: calc(var(--indent) + 50px) }
+  .facts dl > div:nth-child(odd) { --indent: 10px; border: none }
+  .features { gap: 14px }
+  article { padding: 20px }
+  article h3 { font-size: 19px }
+  .art { width: 70% }
+  .shot { flex-basis: calc((100% - 40px) / 3) }
+  .file { grid-template-columns: 1fr 64px 80px 92px auto; gap: 10px }
+  .split { grid-template-columns: 34% 1fr; gap: 5% }
+  .projects > a { flex-basis: calc((100% - 20px) / 2) }
 }
-
-@media (max-width: 560px) {
-  .brand { font-size: 20px }
-  .brand img { width: 34px; height: 30px }
-  .github { padding: 8px 11px; gap: 4px }
-  .github span { display: none }
-  .actions { flex-wrap: wrap; gap: 12px; margin-top: 28px }
-  .button { height: 48px; padding: 0 22px }
-  .facts dl { grid-template-columns: 1fr; padding: 20px 0 28px; row-gap: 18px }
-  .facts dl > div, .facts dl > div:nth-child(odd) { border-left: none; --indent: 4px; padding-left: 52px }
-  .shot { flex: 0 0 74% }
-  .projects > a { flex: 0 0 82% }
-  .segmented { max-width: 100%; overflow-x: auto }
-  .segmented button { padding: 7px 14px; white-space: nowrap }
-  .file { grid-template-columns: 1fr auto; gap: 8px 12px }
-  .file > div { grid-column: 1 / -1; margin-bottom: 2px }
-  .file > span:nth-of-type(2), .file a { justify-self: end }
+@media (max-width: 740px) {
+  :root { --gutter: max(5.6vw, 18px); --top: 64px }
+  .bar { gap: 8px }
+  .brand { font-size: 21px; gap: 7px }
+  .brand img { width: 33px }
+  .tools { gap: 3px; margin-right: -7px }
+  .github { border: none; padding: 10px; background: none }
+  .github span, .github svg { display: none }
+  .github img { width: 21px; height: 21px }
+  .hero::before { background-position: 65% bottom; background-size: auto 79% }
+  .hero::after {
+    background: linear-gradient(180deg, #05152a 0%, #06172c 21%, #05182a99 41%, transparent 64%, transparent 85%, var(--bg));
+  }
+  [data-theme="light"] .hero { background: #c3e5fa }
+  [data-theme="light"] .hero::after {
+    background: linear-gradient(180deg, #c3e5fa 0%, #c3e5fa 21%, #dbf0ffc9 44%, transparent 65%, transparent 85%, var(--bg));
+  }
+  .cover { display: block; text-align: center; min-height: 0 }
+  .intro { position: relative; padding: 30px 0 0 }
+  .release { margin: auto; font-size: 12px; padding: 5px 10px 5px 12px }
+  h1 { font-size: clamp(46px, 13.5vw, 78px); margin: 19px 0 16px }
+  h1 span { margin: 6px auto 0; font-size: .735em }
+  .intro p { margin: auto; max-width: 27em; font-size: clamp(14px, 3.85vw, 16px); text-wrap: balance; line-height: 1.75; letter-spacing: 0 }
+  .section-note { margin: -8px 0 22px }
+  .actions { margin-top: 24px; justify-content: center }
+  .button { height: 48px; font-size: 14px; padding: 0 20px; gap: 8px }
+  .demo { padding-top: 32px; gap: 12px; padding-bottom: 12px }
+  .phone { width: clamp(160px, min(48vw, 21.8svh), 232px); transform: perspective(950px) rotateY(-9deg) rotateZ(7deg) }
+  .facts { padding-top: 18px }
+  .facts dl { column-gap: 10px; grid-template-columns: 1.12fr 1fr; row-gap: 24px }
+  .facts dl > div, .facts dl > div:nth-child(odd) { --indent: 0px; border-left: none; padding-left: 35px }
+  .facts dt { font-size: clamp(15px, 3.8vw, 18px); letter-spacing: -.038em }
+  .facts dd { font-size: 12px; margin-top: 2px }
+  .facts svg, .lineage { width: 25px; height: 25px }
+  .lineage { width: 29px; height: 29px }
+  .section { padding-top: 58px; scroll-margin-top: -22px }
+  .heading { gap: 14px; margin-bottom: 23px; flex-wrap: wrap }
+  h2 { font-size: 29px }
+  .eyebrow { font-size: 13px; margin-bottom: 10px }
+  .link { font-size: 14px; gap: 4px }
+  .features, .split { grid-template-columns: minmax(0, 1fr) }
+  .split { gap: 32px }
+  article { display: grid; grid-template-columns: minmax(0, 1fr) 28%; align-items: center; gap: 0 15px; border-radius: 20px; padding: 22px }
+  article .art { grid-area: 1 / 2 / 4; width: 100%; margin: 0 }
+  article p { font-size: 14px; margin: 10px 0 17px; line-height: 1.7 }
+  article h3 { font-size: 18px }
+  article .link { width: fit-content }
+  #gallery .heading { flex-direction: column; align-items: flex-start; gap: 18px }
+  .segmented button { font-size: 13px; padding: 7px 14px }
+  .gallery-rail, .projects { gap: 14px }
+  .shot { flex-basis: calc((100% - 14px) / 2); font-size: 13px }
+  .shot img { border-radius: 12px; margin-bottom: 10px }
+  .rail-controls { margin-top: 18px }
+  .aside p { margin: 12px 0; font-size: 15px }
+  .matrix h3, summary { font-size: 17px }
+  .matrix p, details p { font-size: 14px }
+  .download-head { flex-direction: column; align-items: start }
+  .download-head h3 { font-size: 20px }
+  .download-panel { padding: 20px; border-radius: 20px }
+  .notice { padding: 13px; margin: 16px 0 0; font-size: 13px }
+  .file { grid-template-columns: auto 1fr auto; gap: 7px 14px; font-size: 12px; padding: 17px 0 }
+  .file > div { grid-area: 1 / 1 / 2 / -1 }
+  .file strong { display: block; padding-right: 74px; font-size: 15px }
+  .file div span { font-size: 12px; margin-top: 8px }
+  .file a { position: relative; grid-area: 1 / 3; place-self: start end; margin-top: -4px; border-radius: 8px; padding: 5px 8px; font-size: 12px; gap: 4px }
+  .file button { justify-self: end; font-size: 12px; padding: 5px 0 }
+  .checks { gap: 12px 22px }
+  .checks a, .legacy { font-size: 13px }
+  .steps pre { font-size: 12px }
   .code { padding: 16px 64px 16px 16px }
+  .projects > a { flex-basis: min(84%, 310px) }
+  footer { margin-top: 54px; display: grid; grid-template-columns: auto 1fr auto; padding: 26px 0 34px; gap: 12px 16px }
+  footer .brand { grid-column: span 2 }
+  footer p { grid-row: 2; grid-column: 1/-1 }
+  footer .circle { grid-column: 3; grid-row: 1 }
 }
-
+@media (max-width: 410px) {
+  .button { padding-inline: 16px }
+  .facts dl { column-gap: 5px }
+  .facts svg, .lineage { width: 22px; height: 22px }
+  .facts dl > div, .facts dl > div:nth-child(odd) { padding-left: 29px }
+  .facts dt { font-size: 14px }
+  .segmented button { padding-inline: 11px }
+  article { padding: 18px; grid-template-columns: 1fr 25%; column-gap: 8px }
+  article h3 { font-size: 17px }
+  .download-panel { padding: 16px }
+  .checks { gap: 16px }
+}
+@media (max-width: 374px) {
+  .intro .year { display: none }
+}
+@media (max-width: 360px) {
+  .facts dl { grid-template-columns: 1fr 1fr }
+  .facts dl > div, .facts dl > div:nth-child(odd) { padding-left: 0 }
+  .facts svg, .lineage { display: none }
+  .segmented button { padding-inline: 9px }
+  .projects > a { padding: 16px; gap: 10px }
+  .button { font-size: 13px; padding-inline: 13px }
+  .file { gap: 6px }
+  .file strong { font-size: 14px }
+  .file a { padding: 5px; font-size: 11px }
+}
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto }
-  *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important }
-  .phone:hover, .button:hover { transform: none }
+  .button:hover { transform: none }
+  *, *::before, *::after { transition: none !important; animation: none !important }
+}
+@media (forced-colors: active) {
+  h1 span { color: CanvasText }
 }

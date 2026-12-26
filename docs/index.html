@@ -8,7 +8,14 @@
   <meta name="theme-color" content="#061321">
   <meta property="og:title" content="Snowcastle · Android 17 on iPhone 6s Plus">
   <meta property="og:description" content="LineageOS 24 · Apple A9 · OrchardLinux 7.3。浏览真机界面，下载 v1.2.1 构建。">
-  <meta property="og:image" content="https://snowcastle.nanoturtle.cn/img/iphone6sp-home.png">
+  <meta property="og:image" content="https://snowcastle.nanoturtle.cn/img/snowcastle-preview.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="雪山与极光下的 iPhone 6s Plus，屏幕上是 LineageOS 24 桌面。">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://snowcastle.nanoturtle.cn/">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://snowcastle.nanoturtle.cn/">
   <link rel="icon" href="img/snowcastle.svg" type="image/svg+xml">
   <link rel="preload" href="fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
   <script>
@@ -16,8 +23,8 @@
       if (localStorage.getItem('snowcastle-theme') === 'light') document.documentElement.dataset.theme = 'light';
     } catch {}
   </script>
-  <link rel="stylesheet" href="site.css">
-  <script defer src="site.js"></script>
+  <link rel="stylesheet" href="site.css?v=121-2">
+  <script defer src="site.js?v=121-2"></script>
 </head>
 <body id="top">
   <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -57,13 +64,13 @@
         <div class="intro">
           <a class="release" href="#progress"><i></i>v1.2.1 已发布<svg aria-hidden="true"><use href="#chevron"/></svg></a>
           <h1 id="headline">Android 17<span><em>on</em> iPhone 6s Plus</span></h1>
-          <p>让 2015 年的 Apple A9 原生运行 LineageOS 24。<br>支持 16 GiB 数据持久化、Wi-Fi、蓝牙、外放与后置相机。</p>
+          <p>让 <span class="year">2015 年的 </span>Apple A9 原生运行 LineageOS 24。<br>16 GiB 存储，重启后保留应用和照片。</p>
           <div class="actions">
             <a class="button primary" href="#download"><svg aria-hidden="true"><use href="#get"/></svg>下载 v1.2.1</a>
             <a class="button secondary" href="#guide"><svg aria-hidden="true"><use href="#book"/></svg>部署指南</a>
           </div>
         </div>
-        <div class="demo" role="group" aria-label="真机界面预览">
+        <div class="demo" role="group" aria-label="系统截图与界面设计预览">
           <button type="button" class="phone" aria-label="放大桌面截图">
             <img id="screen" src="img/shot-home.png" width="1080" height="1920" alt="LineageOS 24 桌面" fetchpriority="high">
             <img class="frame" src="img/iphone6sp-frame.png" width="1288" height="2546" alt="" fetchpriority="high">
@@ -73,8 +80,8 @@
             <div class="dots">
               <button type="button" aria-label="桌面" aria-pressed="true" data-shot="home"></button>
               <button type="button" aria-label="设备详情" aria-pressed="false" data-shot="details"></button>
-              <button type="button" aria-label="相机预览" aria-pressed="false" data-shot="preview"></button>
-              <button type="button" aria-label="关于本机" aria-pressed="false" data-shot="about"></button>
+              <button type="button" aria-label="早期相机预览" aria-pressed="false" data-shot="preview"></button>
+              <button type="button" aria-label="关于本机 · MD3E" aria-pressed="false" data-shot="about"></button>
             </div>
             <button type="button" class="circle next" aria-label="下一个界面"><svg aria-hidden="true"><use href="#chevron"/></svg></button>
           </div>
@@ -159,7 +166,7 @@
         <div><h3>无线、音频与相机</h3><span class="status partial">需配置</span><p>首次启动会加载 Wi-Fi、蓝牙、扬声器和后摄驱动。重启后需处理 <a href="#postboot">postboot 标记</a>。后摄通过 SnowCam 使用。</p></div>
         <div><h3>PowerVR 图形加速</h3><span class="status partial">手动启用</span><p>每次启动后需手动运行 <a href="https://github.com/NanoTurtle1145/snowcastle-android/blob/main/scripts/enable_gpu.sh" target="_blank" rel="noopener">enable_gpu.sh</a> 并重启 SurfaceFlinger。Mesa Zink 和 Vulkan 已通过 mpv 有声播放测试。</p></div>
         <div><h3>蜂窝与其他外设</h3><span class="status pending">暂不可用</span><p>通话、短信、移动数据、Touch ID、NFC、振动、自动旋转、前摄与系统 Camera2 接口。</p></div>
-        <div><h3>OpenHarmony 7.0 移植实验</h3><span class="status pending">进行中</span><p>同一套 OrchardLinux 7.3（16 KiB 页）与 NVMe / APFS 只读引导链也在探索运行 OpenHarmony 7.0。真机已通过本地镜像和 USB NBD 启动至 init 与系统服务阶段，目前仍在推进 16 KiB 用户态及 appspawn 等服务的兼容，尚未进入桌面。</p></div>
+        <div><h3>OpenHarmony 7.0 移植实验</h3><span class="status pending">进行中</span><p>OpenHarmony 7.0 已在使用 16 KiB 内存页的 QEMU 虚拟机中进入桌面。iPhone 6s Plus 真机已通过本地镜像和 USB NBD 两种方式启动到系统服务阶段，桌面仍在适配中。</p></div>
       </div>
     </section>
 
@@ -262,7 +269,7 @@ m systemimage vendorimage vendor_dlkmimage</pre></div>
     </section>
     <section class="wrap section" id="ecosystem">
       <div class="heading"><h2>开源项目</h2></div>
-      <p class="section-note">说明：本站与 <code>snowcastle-android</code> 仓库并非上游 Snowcastle 项目官方站点或负责人维护，而是基于 <a href="https://github.com/LineageOS/android_device_apple_snowcastle" target="_blank" rel="noopener">LineageOS/android_device_apple_snowcastle</a> 设备树、OrchardLinux 内核及相关开源组件进行的个人编译、驱动整合与文档整理。</p>
+      <p class="section-note">这是 NanoTurtle1145 维护的非官方构建，基于 <a href="https://github.com/LineageOS/android_device_apple_snowcastle" target="_blank" rel="noopener">LineageOS 的 Snowcastle 设备树</a>和 OrchardLinux 内核。下列项目提供了系统、驱动和引导工具。</p>
       <div class="projects">
         <a href="https://github.com/OrchardLinux/linux" target="_blank" rel="noopener"><img src="img/banners/hoolocklinux.png" loading="lazy" alt=""><div><strong>OrchardLinux</strong><span>Apple A9 内核与驱动</span></div><svg aria-hidden="true"><use href="#external"/></svg></a>
         <a href="https://lineageos.org/" target="_blank" rel="noopener"><img src="img/banners/lineageos.svg" loading="lazy" alt=""><div><strong>LineageOS</strong><span>Android 系统与界面</span></div><svg aria-hidden="true"><use href="#external"/></svg></a>

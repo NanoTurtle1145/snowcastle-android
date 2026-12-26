@@ -2,6 +2,7 @@
   'use strict';
 
   const root = document.documentElement;
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   const header = document.querySelector('header');
   const nav = document.getElementById('nav');
   const menuBtn = document.getElementById('menu');
@@ -37,6 +38,8 @@
     if (!header || !menuBtn) return;
     header.classList.toggle('open', open);
     menuBtn.setAttribute('aria-expanded', String(open));
+    menuBtn.setAttribute('aria-label', open ? '关闭导航菜单' : '导航菜单');
+    if (open) nav?.querySelector('a')?.focus({ preventScroll: true });
   };
 
   const syncHeaderPinned = () => {
@@ -71,7 +74,7 @@
   });
 
   window.addEventListener('resize', () => {
-    if (window.innerWidth > 860 && header && header.classList.contains('open')) {
+    if (window.innerWidth > 960 && header && header.classList.contains('open')) {
       setMenuOpen(false);
     }
   });
@@ -171,7 +174,8 @@
       const hash = btn.dataset.hash;
       if (!hash) return;
       const ok = await copyText(hash);
-      showToast(ok ? '已复制 SHA-256 校验值' : '复制失败，请手动复制');
+      if (ok) showToast('已复制 SHA-256 校验值');
+      else window.prompt('请手动复制 SHA-256 校验值', hash);
     });
   });
 
@@ -200,20 +204,18 @@
     if (!section) return () => {};
     const rail = section.querySelector(railSelector);
     const bar = section.querySelector('.rail-progress span');
+    const controls = section.querySelector('.rail-controls');
     const prevBtn = section.querySelector('.rail-controls .previous');
     const nextBtn = section.querySelector('.rail-controls .next');
     if (!rail) return () => {};
 
     const update = () => {
       const maxScroll = Math.max(0, rail.scrollWidth - rail.clientWidth);
-      if (bar) {
-        if (maxScroll <= 2) {
-          bar.style.width = '100%';
-        } else {
-          const minBar = Math.max(15, (rail.clientWidth / rail.scrollWidth) * 100);
-          const pct = (rail.scrollLeft / maxScroll) * (100 - minBar) + minBar;
-          bar.style.width = `${Math.min(100, Math.max(minBar, pct)).toFixed(2)}%`;
-        }
+      if (controls) controls.hidden = maxScroll <= 2;
+      if (bar && maxScroll > 2) {
+        const minBar = Math.max(15, (rail.clientWidth / rail.scrollWidth) * 100);
+        const pct = (rail.scrollLeft / maxScroll) * (100 - minBar) + minBar;
+        bar.style.width = `${Math.min(100, Math.max(minBar, pct)).toFixed(2)}%`;
       }
       if (prevBtn) prevBtn.disabled = maxScroll <= 2 || rail.scrollLeft <= 2;
       if (nextBtn) nextBtn.disabled = maxScroll <= 2 || rail.scrollLeft >= maxScroll - 2;
@@ -221,7 +223,7 @@
 
     const scrollStep = (dir) => {
       const step = Math.max(240, Math.round(rail.clientWidth * 0.78));
-      rail.scrollBy({ left: dir * step, behavior: 'smooth' });
+      rail.scrollBy({ left: dir * step, behavior: reducedMotion.matches ? 'instant' : 'smooth' });
     };
 
     if (prevBtn) prevBtn.addEventListener('click', () => scrollStep(-1));
@@ -251,6 +253,26 @@
       window.requestAnimationFrame(updateGalleryRail);
     });
   });
+
+  // Swipe through previews without capturing vertical page scroll or pinch zoom.
+  const onSwipe = (element, step) => {
+    let start;
+    element.addEventListener('touchstart', (event) => {
+      start = event.touches.length === 1 ? event.touches[0] : null;
+    }, { passive: true });
+    element.addEventListener('touchcancel', () => { start = null; });
+    element.addEventListener('touchend', (event) => {
+      if (!start) return;
+      const end = event.changedTouches[0];
+      const dx = end.clientX - start.clientX;
+      const dy = end.clientY - start.clientY;
+      start = null;
+      if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy) * 1.5) {
+        if (event.cancelable) event.preventDefault();
+        step(dx < 0 ? 1 : -1);
+      }
+    }, { passive: false });
+  };
 
   // 7. Full-size screenshot lightbox
   const viewer = document.getElementById('viewer');
@@ -304,6 +326,7 @@
   };
 
   if (viewer) {
+    if (viewerImg) onSwipe(viewerImg, stepViewer);
     if (viewerClose) {
       viewerClose.addEventListener('click', () => viewer.close());
     }
@@ -365,6 +388,9 @@
     const active = heroShots[heroIndex];
     heroScreen.src = active.src;
     heroScreen.alt = active.alt;
+    if (!reducedMotion.matches) {
+      heroScreen.animate([{ opacity: .45 }, { opacity: 1 }], 220);
+    }
     if (heroPhone) {
       heroPhone.setAttribute('aria-label', `放大${active.label}截图`);
     }
@@ -380,6 +406,13 @@
   if (heroNext) heroNext.addEventListener('click', () => setHeroShot(heroIndex + 1));
 
   if (heroPhone) {
+    onSwipe(heroPhone, (dir) => setHeroShot(heroIndex + dir));
+    heroPhone.closest('.demo').addEventListener('keydown', (event) => {
+      if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
+        event.preventDefault();
+        setHeroShot(heroIndex + (event.key === 'ArrowRight' ? 1 : -1));
+      }
+    });
     heroPhone.addEventListener('click', () => {
       const active = heroShots[heroIndex];
       const items = allShots.map(shotToItem);
