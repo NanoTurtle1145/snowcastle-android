@@ -1,4 +1,6 @@
-# 已知问题（v1.2.1 + Orchard 内核）
+# Android 已知问题（v1.2.1 + Orchard 内核）
+
+本文适用于 Android 17。OpenHarmony 的双机验证与图形支持情况见[移植记录](docs/OPENHARMONY.md)。
 
 > 更新：2026-12-26。
 > v1.2.1 验证组合：`system.img` `fbd86752…`（沿用 v1.1.0）+ `vendor.img` `5f9b8fed…` + `vendor_dlkm.img` `01a478b7…`（相机版）+ `m1n1-boot-n66m-orchard-persist.bin`（`e65c4d69…`，= `v121-persist-log4-blob.bin`，25,529,545 B）+ `SnowCam-2.0.apk`。
