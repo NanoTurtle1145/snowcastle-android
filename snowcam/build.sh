@@ -29,11 +29,12 @@ cp build/lib/arm64-v8a/libsnowcam.so build/pkg/lib/arm64-v8a/
 $BT/zipalign -f 4 build/app-unsigned.apk build/app-aligned.apk
 
 echo "[6/7] sign"
-if [ ! -f debug.keystore ]; then
+SIGNING_KEY=${SNOWCAM_KEYSTORE:-debug.keystore}
+if [ "$SIGNING_KEY" = debug.keystore ] && [ ! -f debug.keystore ]; then
   keytool -genkeypair -keystore debug.keystore -alias snowcam -keyalg RSA -keysize 2048 -validity 10000 \
     -storepass android -keypass android -dname "CN=SnowCam,O=Snowcastle,C=CN" >/dev/null 2>&1
 fi
-$BT/apksigner sign --ks debug.keystore --ks-pass pass:android --key-pass pass:android \
+$BT/apksigner sign --ks "$SIGNING_KEY" --ks-pass pass:android --key-pass pass:android \
   --out SnowCam.apk build/app-aligned.apk
 
 echo "[7/7] verify"

@@ -3,6 +3,8 @@ build/
 .gradle/
 .kotlin/
 *.apk
+*.apk.idsig
+debug.keystore
 *.img
 *.log
 local.properties

@@ -24,7 +24,7 @@
 #define NBUF 4
 
 static pthread_t g_thread;
-static volatile int g_running = 0;
+static _Atomic int g_running = 0;
 static int g_started = 0;
 static ANativeWindow *g_win = NULL;
 static pthread_mutex_t g_lock = PTHREAD_MUTEX_INITIALIZER;
@@ -43,18 +43,18 @@ static inline uint8_t clamp8(int v)
     return v < 0 ? 0 : (v > 255 ? 255 : (uint8_t)v);
 }
 
-static void nv12_to_rgba(const uint8_t *src, uint8_t *dst)
+static void nv12_to_portrait(const uint8_t *src, uint8_t *dst, unsigned pitch)
 {
-    const uint8_t *yp = src;
-    const uint8_t *uv = src + CAM_W * CAM_H;
-    for (int j = 0; j < CAM_H; j++) {
-        const uint8_t *yrow = yp + j * CAM_W;
-        const uint8_t *uvrow = uv + (j / 2) * CAM_W;
-        uint8_t *out = dst + (size_t)j * CAM_W * 4;
-        for (int i = 0; i < CAM_W; i += 2) {
+    const uint8_t *uv = src + pitch * CAM_H;
+    for (int tile = 0; tile < CAM_W; tile += 32) {
+      for (int row = CAM_H - 1; row >= 0; row--) {
+        const uint8_t *yrow = src + row * pitch;
+        const uint8_t *uvrow = uv + (row / 2) * pitch;
+        for (int i = tile; i < tile + 32 && i < CAM_W; i += 2) {
             int u = uvrow[i] - 128;
             int v = uvrow[i + 1] - 128;
             for (int k = 0; k < 2; k++) {
+                uint8_t *out = dst + ((i + k) * CAM_H + CAM_H - 1 - row) * 4;
                 int c = yrow[i + k] - 16;
                 int r = (298 * c + 409 * v + 128) >> 8;
                 int g = (298 * c - 100 * u - 208 * v + 128) >> 8;
@@ -63,9 +63,9 @@ static void nv12_to_rgba(const uint8_t *src, uint8_t *dst)
                 out[1] = clamp8(g);
                 out[2] = clamp8(b);
                 out[3] = 255;
-                out += 4;
             }
         }
+      }
     }
 }
 
@@ -91,6 +91,13 @@ static void *cam_thread(void *arg)
         return NULL;
     }
     LOGI("S_FMT %ux%u pitch=%u", fmt.fmt.pix.width, fmt.fmt.pix.height, fmt.fmt.pix.bytesperline);
+    unsigned pitch = fmt.fmt.pix.bytesperline ?: CAM_W;
+    if (fmt.fmt.pix.width != CAM_W || fmt.fmt.pix.height != CAM_H ||
+        fmt.fmt.pix.pixelformat != V4L2_PIX_FMT_NV12 || pitch < CAM_W) {
+        LOGE("unsupported camera format");
+        close(fd);
+        return NULL;
+    }
 
     struct v4l2_requestbuffers req;
     memset(&req, 0, sizeof(req));
@@ -146,11 +153,11 @@ static void *cam_thread(void *arg)
         return NULL;
     }
     LOGI("streaming");
-    if (g_win) ANativeWindow_setBuffersGeometry(g_win, CAM_W, CAM_H, WINDOW_FORMAT_RGBA_8888);
+    if (g_win) ANativeWindow_setBuffersGeometry(g_win, CAM_H, CAM_W, WINDOW_FORMAT_RGBA_8888);
 
     uint8_t *rgba = malloc((size_t)CAM_W * CAM_H * 4);
     long frames = 0;
-    while (g_running) {
+    while (rgba && g_running) {
         struct pollfd pfd = { .fd = fd, .events = POLLIN };
         int pr = poll(&pfd, 1, 300);
         if (pr <= 0) continue;
@@ -165,7 +172,8 @@ static void *cam_thread(void *arg)
             break;
         }
 
-        nv12_to_rgba((const uint8_t *)bufs[b.index].p, rgba);
+        if (b.index >= n || bufs[b.index].len < (size_t)pitch * CAM_H * 3 / 2) break;
+        nv12_to_portrait(bufs[b.index].p, rgba, pitch);
         if (frames == 0) LOGI("first frame seq=%u", b.sequence);
 
         pthread_mutex_lock(&g_lock);
@@ -177,10 +185,10 @@ static void *cam_thread(void *arg)
             ANativeWindow_Buffer wb;
             if (ANativeWindow_lock(g_win, &wb, NULL) == 0) {
                 uint8_t *dst = (uint8_t *)wb.bits;
-                int rows = CAM_H < wb.height ? CAM_H : wb.height;
-                int cols = CAM_W < wb.width ? CAM_W : wb.width;
+                int rows = CAM_W < wb.height ? CAM_W : wb.height;
+                int cols = CAM_H < wb.width ? CAM_H : wb.width;
                 for (int j = 0; j < rows; j++)
-                    memcpy(dst + (size_t)j * wb.stride * 4, rgba + (size_t)j * CAM_W * 4,
+                    memcpy(dst + (size_t)j * wb.stride * 4, rgba + (size_t)j * CAM_H * 4,
                            (size_t)cols * 4);
                 ANativeWindow_unlockAndPost(g_win);
             }
@@ -240,7 +248,7 @@ JNIEXPORT void JNICALL Java_com_snowcastle_snowcam_MainActivity_nativeStop(JNIEn
 JNIEXPORT jboolean JNICALL Java_com_snowcastle_snowcam_MainActivity_nativeGetFrame(JNIEnv *env, jclass cls, jobject bmp, jint w, jint h)
 {
     (void)cls;
-    if (w != CAM_W || h != CAM_H) return JNI_FALSE;
+    if (!g_started || w != CAM_H || h != CAM_W) return JNI_FALSE;
     AndroidBitmapInfo info;
     if (AndroidBitmap_getInfo(env, bmp, &info) != 0) return JNI_FALSE;
     if (info.format != ANDROID_BITMAP_FORMAT_RGBA_8888) return JNI_FALSE;
@@ -249,9 +257,9 @@ JNIEXPORT jboolean JNICALL Java_com_snowcastle_snowcam_MainActivity_nativeGetFra
     jboolean ok = JNI_FALSE;
     pthread_mutex_lock(&g_lock);
     if (g_has_frame && g_last) {
-        for (int j = 0; j < CAM_H; j++)
-            memcpy((uint8_t *)px + (size_t)j * info.stride, g_last + (size_t)j * CAM_W * 4,
-                   (size_t)CAM_W * 4);
+        for (int row = 0; row < CAM_W; row++)
+            memcpy((uint8_t *)px + (size_t)row * info.stride, g_last + (size_t)row * CAM_H * 4,
+                   (size_t)CAM_H * 4);
         ok = JNI_TRUE;
     }
     pthread_mutex_unlock(&g_lock);

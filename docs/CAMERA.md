@@ -2,6 +2,8 @@
 
 > 2026-12-16，iPhone 6s Plus（TSMC S8003 / n66m）。
 > 结论：**后置摄像头已出图**——mainline `t8010_isp` 驱动（OrchardLinux 树）+ `apple/isp-s8000.bin` 固件，V4L2 抓帧正常；`/dev/video0`（后置）、`/dev/video1`（前置，未出帧）。
+>
+> **2026-12-26 更新（v1.2.1）**：相机 6 个模块与 `isp-s8000.bin` 已固化进 `vendor.img`（`/vendor/mods`、`/vendor/firmware/apple`），由 `snowcastle_postboot.sh` 开机自动加载并 `chmod 666 /dev/video*`；下文第 1–2 节的手工 insmod/固件路径步骤仅作 bring-up 记录与排错参考，正常使用不需要。系统相机仍不可用（Camera2 HAL 未做）。
 
 ## 下载（GitHub Releases）
 
@@ -23,7 +25,7 @@ GitHub Release 页面：https://github.com/NanoTurtle1145/snowcastle-android/rel
 | 固件 | `apple/isp-s8000.bin`（2,543,624 B，从 iOS 提取）；`isp-s8000-set-*.bin` 可选 tuning 缺失 → `default tuning`，能出图 |
 | 后置抓帧 | `S_FMT 1280x720 NV12` → `REQBUFS 4` → `STREAMON` → `DQBUF` 正常，实测出图（1280×720、1920×1080、640×480 等） |
 | 前置 | `/dev/video1` probe、`STREAMON` 成功但 0 帧（poll 超时，dmesg 无报错）——待查 |
-| 应用 | `SnowCam`（本仓库 `snowcam/`）：V4L2 全屏预览 + 轻触存 JPEG，已实测可用 |
+| 应用 | `SnowCam`（本仓库 `snowcam/`）：2.0 竖屏预览与 DCIM 保存；上面的 v1.2.0 下载仍为旧版 |
 | Camera2 / 系统相机 | 未做：cameraserver 目前 0 个相机（无 provider/HAL），系统也无相机 App |
 
 当前手动步骤（重启后丢失，因为 `/data` 是 tmpfs）：
@@ -96,7 +98,7 @@ done
 
 1. 重启后：`ls -l /dev/video0`（存在、权限正确）、`lsmod | grep t8010_isp`、`dmesg | grep -E "t8010-isp|rear camera"`
 2. `cat /sys/module/firmware_class/parameters/path` 应为 `/vendor/firmware/`（bootarg 默认）
-3. 打开 SnowCam：预览出图；轻触存 JPEG → `/sdcard/Android/data/com.snowcastle.snowcam/files/photos/`
+3. 打开 SnowCam 2.0：确认竖屏方向，按快门保存 JPEG → `/sdcard/DCIM/SnowCam/`，检查相册及缩略图。
 4. 无电脑介入（纯重启）复验
 5. 回滚：保留 v1.1.0 `vendor.img` 备份
 
