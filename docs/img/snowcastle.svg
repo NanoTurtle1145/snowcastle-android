@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 40" fill="none">
+  <defs>
+    <linearGradient id="ice" x1="4" y1="8" x2="39" y2="34" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#e7fff9"/><stop offset="1" stop-color="#59efcc"/>
+    </linearGradient>
+  </defs>
+  <path fill="url(#ice)" d="M1 34 19 4l6.7 11.2L30 8l17 26H36L26 18l-4 6-3-6-9.5 16Z"/>
+  <path fill="#77cfff" d="m14 34 5.2-9.1 2.6 4.2 4-6.2L33 34Z"/>
+</svg>
