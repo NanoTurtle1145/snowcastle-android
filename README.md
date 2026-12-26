@@ -12,6 +12,19 @@ iPhone 6s Plus / iPhone 6s 运行 LineageOS 24（Android 17）的移植项目。
 
 ## 发布
 
+### v1.2.1（2026-12-26）— 16 GiB 持久化 /data + 音频/Wi-Fi/蓝牙/相机冷启动固化
+
+- **16 GiB 原生持久化 `/data`**：`APFSContainerResize` + `gdisk`（4K 扇区）在 iOS 内部 NAND 划出 `nvme0n1p2`（64 MiB `metadata`）+ `nvme0n1p3`（15.9 GiB `userdata`）；启动参数 `androidboot.mount_userdata=std_parts`；iOS APFS 容器保持只读（43.6 GiB，仍可正常启动）。操作步骤与风险见 [docs/PERSISTENCE.md](docs/PERSISTENCE.md)
+- **音频冷启动**：postboot 重置 `firmware_class.path=/vendor/firmware` 后再载音频链（修复 v1.2.0 音频无声）；Audio HAL 加 stereo→mono 下混，Android 播放器/mpv 可外放
+- **Wi-Fi / 蓝牙冷启动**：`snowcastle_boot.sh` 预载 `rfkill`+`cfg80211`；postboot 以 `drivers_autoprobe=0` 顺序载入 `brcmfmac` 链再 `bind`（不再 `unbind`，修复整机卡死）；`wlan0`/`hci0` 开机即用
+- **相机固化**：`t8010_isp` 等 6 个模块 + `isp-s8000.bin` 进 vendor，postboot 自动加载 + `chmod 666 /dev/video*`；与音频/Wi-Fi/蓝牙同机共存
+- **SnowCam 2.0**：竖屏 720×1280、定时/九宫格/音量键快门、保存到 `/sdcard/DCIM/SnowCam/`
+- **Tux 启动 logo**（`fbcon=nodefer`）、`nbd.nbds_max=0`
+- **下载（GitHub Releases）**：[m1n1-boot-n66m-orchard-persist.bin](https://github.com/NanoTurtle1145/snowcastle-android/releases/download/v1.2.1/m1n1-boot-n66m-orchard-persist.bin) · [vendor.img](https://github.com/NanoTurtle1145/snowcastle-android/releases/download/v1.2.1/vendor.img) · [vendor_dlkm.img](https://github.com/NanoTurtle1145/snowcastle-android/releases/download/v1.2.1/vendor_dlkm.img) · [SnowCam-2.0.apk](https://github.com/NanoTurtle1145/snowcastle-android/releases/download/v1.2.1/SnowCam-2.0.apk) · [RELEASE_NOTES-v1.2.1.md](https://github.com/NanoTurtle1145/snowcastle-android/releases/download/v1.2.1/RELEASE_NOTES-v1.2.1.md)
+- `system.img` 沿用 v1.1.0（`fbd86752…`）；`vendor.img` = `5f9b8fed…`；`vendor_dlkm.img` = 相机版 `01a478b7…`；blob = `e65c4d69…`（= `v121-persist-log4-blob.bin`）
+- 文档：[docs/PERSISTENCE.md](docs/PERSISTENCE.md)（分区与回滚）、[docs/FILMING.md](docs/FILMING.md)（实机拍摄/验收流程）
+- 已知限制：`/data/postboot.done` 在持久化后跨重启保留，**第 2 次启动起 postboot 会跳过**（音频/Wi-Fi/相机模块不自动加载）→ 重启前 `rm -f /data/postboot.done`；Camera2 HAL、前置相机、GPU 自启仍未完成。详见 [KNOWN_ISSUES.md](KNOWN_ISSUES.md)
+
 ### v1.2.0（2026-12-16）— 相机 bring-up + Orchard 内核
 
 - **后置相机出图**：mainline `t8010_isp` 驱动（Orchard 树）+ `apple/isp-s8000.bin` 固件 → `/dev/video0` 1280×720 NV12 抓帧成功
@@ -51,7 +64,8 @@ iPhone 6s Plus / iPhone 6s 运行 LineageOS 24（Android 17）的移植项目。
 | `about-md3e/` | Material 3 Expressive 风格「关于本机」独立 App |
 | `snowcam/` | 极简 V4L2 相机 App（SnowCam）源码与构建脚本 |
 | `kernel/` | OrchardLinux 内核 + 原包 config 的复现材料与构建脚本 |
-| `docs/` | Pages 站点、[相机 bring-up / vendor 固化计划](docs/CAMERA.md)、[Windows 原生启动（不用 WSL）](docs/WINDOWS-BOOT.md) |
+| `docs/` | Pages 站点、[相机 bring-up / vendor 固化计划](docs/CAMERA.md)、[Windows 原生启动（不用 WSL）](docs/WINDOWS-BOOT.md)、[持久化 /data 分区](docs/PERSISTENCE.md)、[实机拍摄手册](docs/FILMING.md) |
+| `abi/` | 研究实验：在 XNU 宿主上解释执行 AArch64 Linux ELF 的 ABI 运行器（非产品路径） |
 | `patches/` | 让 LineageOS 24 在 snowcastle 上编译通过的源码补丁 |
 | `scripts/` | 构建、监控、推送、启动脚本（含 Windows 原生 `pongo_term_windows.py`） |
 | `screenshots/` | 效果截图 |

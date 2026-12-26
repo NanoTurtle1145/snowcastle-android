@@ -1680,7 +1680,7 @@
       </div>
 
       <div class="card">
-        <div class="card-title"><h3>功能验证矩阵</h3><span class="badge badge-ok">2026-12-21</span></div>
+        <div class="card-title"><h3>功能验证矩阵</h3><span class="badge badge-ok">2026-12-26</span></div>
         <div class="spec-row"><span class="k">启动 · NVMe · 显示 · adb</span><span class="v ok">已验证 ✓</span></div>
         <div class="spec-row"><span class="k">16 GiB 原生持久化 /data · /metadata</span><span class="v ok">ext4 rw · APFS ro ✓</span></div>
         <div class="spec-row"><span class="k">GPU 硬件加速（Mesa zink）</span><span class="v ok">PowerVR Apple A9 ✓</span></div>
@@ -1689,7 +1689,7 @@
         <div class="spec-row"><span class="k">Wi-Fi / 蓝牙（BCM4350）</span><span class="v ok">冷启动自动加载 ✓</span></div>
         <div class="spec-row"><span class="k">后置相机（t8010_isp / SnowCam）</span><span class="v ok">1280×720 NV12 ✓</span></div>
         <div class="spec-row"><span class="k">视频播放（mpv vo=gpu + audiotrack）</span><span class="v ok">Bad Apple 带声流畅 ✓</span></div>
-        <div class="spec-row"><span class="k">Camera2 HAL / 前置 / GPU 自启</span><span class="v warn">开发与固化中</span></div>
+        <div class="spec-row"><span class="k">Camera2 HAL / 前置 / GPU 自启 / postboot 幂等</span><span class="v warn">开发与固化中</span></div>
       </div>
     </div>
   </section>
@@ -1707,45 +1707,46 @@
     <div class="grid-2">
       <div class="card">
         <div class="card-title">
-          <h3>v1.2.0 资产 · GitHub Releases</h3>
-          <span class="badge badge-ice">v1.2.0</span>
+          <h3>v1.2.1 资产 · GitHub Releases</h3>
+          <span class="badge badge-ice">v1.2.1</span>
         </div>
         <div class="dl-item">
           <div class="dl-info">
-            <strong>Orchard 启动 Blob（6s Plus N66m）</strong>
-            <span>m1n1 + bootargs + Orchard dtb + 7.3.0-rc1+ Image</span>
+            <strong>持久化启动 Blob（6s Plus N66m · 16 GiB /data）</strong>
+            <span>m1n1 + bootargs（std_parts）+ Orchard dtb + 7.3.0-rc1+ Image · 25,529,545 B</span>
           </div>
-          <a class="dl-link" href="https://github.com/NanoTurtle1145/snowcastle-android/releases/download/v1.2.0/m1n1-boot-n66m-orchard.bin" target="_blank" rel="noopener">下载 blob</a>
+          <a class="dl-link" href="https://github.com/NanoTurtle1145/snowcastle-android/releases/download/v1.2.1/m1n1-boot-n66m-orchard-persist.bin" target="_blank" rel="noopener">下载 blob</a>
         </div>
         <div class="dl-item">
           <div class="dl-info">
-            <strong>相机套件（camera-kit）</strong>
-            <span>6 个 ISP 内核模块 + isp-s8000.bin + run-camera.sh</span>
+            <strong>v1.2.1 vendor.img（固化音频 / Wi-Fi / 蓝牙 / 相机）</strong>
+            <span>39+6 个模块 + isp-s8000.bin + 新 postboot · 需配合持久化分区</span>
           </div>
-          <a class="dl-link" href="https://github.com/NanoTurtle1145/snowcastle-android/releases/download/v1.2.0/camera-kit-20261216.zip" target="_blank" rel="noopener">下载 zip</a>
+          <a class="dl-link" href="https://github.com/NanoTurtle1145/snowcastle-android/releases/download/v1.2.1/vendor.img" target="_blank" rel="noopener">下载 vendor</a>
         </div>
         <div class="dl-item">
           <div class="dl-info">
-            <strong>SnowCam 相机应用</strong>
-            <span>极简 V4L2 预览与 JPEG 拍照 APK</span>
+            <strong>vendor_dlkm.img（相机版，72 模块）</strong>
+            <span>与 v1.2.1 实测组合一致 · system.img 沿用 v1.1.0</span>
           </div>
-          <a class="dl-link" href="https://github.com/NanoTurtle1145/snowcastle-android/releases/download/v1.2.0/SnowCam.apk" target="_blank" rel="noopener">下载 APK</a>
+          <a class="dl-link" href="https://github.com/NanoTurtle1145/snowcastle-android/releases/download/v1.2.1/vendor_dlkm.img" target="_blank" rel="noopener">下载 dlkm</a>
         </div>
         <div class="dl-item">
           <div class="dl-info">
-            <strong>Linux / WSL 启动工具链</strong>
-            <span>palera1n + Pongo.bin + pongoterm + 启动脚本</span>
+            <strong>SnowCam 2.0</strong>
+            <span>竖屏 720×1280 · 定时 / 九宫格 / 音量键快门 / DCIM 保存</span>
           </div>
-          <a class="dl-link" href="https://github.com/NanoTurtle1145/snowcastle-android/releases/download/v1.2.0/boot-kit-linux.zip" target="_blank" rel="noopener">下载 kit</a>
+          <a class="dl-link" href="https://github.com/NanoTurtle1145/snowcastle-android/releases/download/v1.2.1/SnowCam-2.0.apk" target="_blank" rel="noopener">下载 APK</a>
         </div>
         <div class="dl-item">
           <div class="dl-info">
-            <strong>镜像推送脚本与发布说明</strong>
-            <span>APFS 安全先删后写 · 支持 WSL 与 Linux</span>
+            <strong>发布说明 / 系统三件套（v1.1.0）</strong>
+            <span>system.img 1.8 GB 与历史镜像在 v1.1.0 · 工具链见 v1.2.0</span>
           </div>
           <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end;">
-            <a class="dl-link" href="https://github.com/NanoTurtle1145/snowcastle-android/releases/download/v1.2.0/push-images-wsl.sh" target="_blank" rel="noopener">push.sh</a>
-            <a class="dl-link" href="https://github.com/NanoTurtle1145/snowcastle-android/releases/tag/v1.2.0" target="_blank" rel="noopener">Release</a>
+            <a class="dl-link" href="https://github.com/NanoTurtle1145/snowcastle-android/releases/download/v1.2.1/RELEASE_NOTES-v1.2.1.md" target="_blank" rel="noopener">Notes</a>
+            <a class="dl-link" href="https://github.com/NanoTurtle1145/snowcastle-android/releases/tag/v1.2.1" target="_blank" rel="noopener">Release</a>
+            <a class="dl-link" href="https://github.com/NanoTurtle1145/snowcastle-android/releases/tag/v1.1.0" target="_blank" rel="noopener">v1.1.0</a>
           </div>
         </div>
       </div>
@@ -1768,6 +1769,20 @@
             <span>t8010_isp 适配细节、vendor 固化与 Camera2 路线</span>
           </div>
           <a class="dl-link" href="https://github.com/NanoTurtle1145/snowcastle-android/blob/main/docs/CAMERA.md" target="_blank" rel="noopener">查看 →</a>
+        </div>
+        <div class="dl-item">
+          <div class="dl-info">
+            <strong>持久化 /data 分区方案（16 GiB）</strong>
+            <span>APFSContainerResize + gdisk 操作记录、回滚与风险</span>
+          </div>
+          <a class="dl-link" href="https://github.com/NanoTurtle1145/snowcastle-android/blob/main/docs/PERSISTENCE.md" target="_blank" rel="noopener">查看 →</a>
+        </div>
+        <div class="dl-item">
+          <div class="dl-info">
+            <strong>实机拍摄 / 验收流程</strong>
+            <span>从 iOS 到 Android 17 的演示顺序与验证命令</span>
+          </div>
+          <a class="dl-link" href="https://github.com/NanoTurtle1145/snowcastle-android/blob/main/docs/FILMING.md" target="_blank" rel="noopener">查看 →</a>
         </div>
         <div class="dl-item">
           <div class="dl-info">
