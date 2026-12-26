@@ -360,66 +360,84 @@
     });
   });
 
-  // 8. Hero phone preview switcher
-  const heroScreen = document.getElementById('screen');
-  const heroPhone = document.querySelector('.demo .phone');
-  const heroDots = Array.from(document.querySelectorAll('.demo .dots button[data-shot]'));
-  const heroPrev = document.querySelector('.demo .switcher .previous');
-  const heroNext = document.querySelector('.demo .switcher .next');
+  // System carousel. Stop rotating when the visitor takes control.
+  const hero = document.querySelector('.hero');
+  const screen = hero.querySelector('#screen');
+  const phone = hero.querySelector('.phone');
+  const tabs = Array.from(hero.querySelectorAll('[data-shot]'));
+  const stories = hero.querySelectorAll('.intro');
+  const playback = hero.querySelector('.playback');
+  const facts = document.querySelector('.facts dl');
+  const androidFacts = Array.from(facts.querySelectorAll('dd'), item => item.textContent);
+  const harmonyFacts = ['N71 · N66m', '7.0.0.39 (26)', '16 KiB 内存页', '双机实测'];
+  let slide = 0;
+  let timer;
+  let playing = !reducedMotion.matches;
 
-  const heroShots = heroDots
-    .map((dot) => {
-      const id = dot.dataset.shot;
-      const el = id ? document.getElementById(id) : null;
-      if (!el) return null;
-      const item = shotToItem(el);
-      return { id, dot, el, ...item };
-    })
-    .filter(Boolean);
-
-  let heroIndex = Math.max(
-    0,
-    heroShots.findIndex((s) => s.dot.getAttribute('aria-pressed') === 'true')
-  );
-
-  const setHeroShot = (index) => {
-    if (!heroShots.length || !heroScreen) return;
-    heroIndex = ((index % heroShots.length) + heroShots.length) % heroShots.length;
-    const active = heroShots[heroIndex];
-    heroScreen.src = active.src;
-    heroScreen.alt = active.alt;
-    if (!reducedMotion.matches) {
-      heroScreen.animate([{ opacity: .45 }, { opacity: 1 }], 220);
-    }
-    if (heroPhone) {
-      heroPhone.setAttribute('aria-label', `放大${active.label}截图`);
-    }
-    heroShots.forEach((s, i) => {
-      s.dot.setAttribute('aria-pressed', String(i === heroIndex));
+  const showSlide = (index) => {
+    slide = (index + tabs.length) % tabs.length;
+    const oh = slide === 1;
+    hero.classList.toggle('is-oh', oh);
+    tabs.forEach((tab, i) => {
+      tab.setAttribute('aria-pressed', String(i === slide));
+      stories[i].inert = i !== slide;
     });
+    const active = shotToItem(document.getElementById(tabs[slide].dataset.shot));
+    screen.src = active.src;
+    screen.alt = active.alt;
+    phone.setAttribute('aria-label', '放大' + active.alt);
+    if (!reducedMotion.matches) screen.animate([{opacity: .25}, {opacity: 1}], 360);
+    facts.classList.toggle('oh-facts', oh);
+    facts.querySelectorAll('dd').forEach((dd, i) => {
+      dd.textContent = (oh ? harmonyFacts : androidFacts)[i];
+    });
+    const labels = facts.querySelectorAll('dt');
+    labels[1].lastChild.textContent = oh ? 'OpenHarmony' : 'LineageOS 24';
+    labels[3].lastChild.textContent = oh ? '2 GB RAM' : '16 GiB';
   };
 
-  heroShots.forEach((s, i) => {
-    s.dot.addEventListener('click', () => setHeroShot(i));
+  const schedule = () => {
+    clearInterval(timer);
+    if (playing && !document.hidden && !viewer.open && hero.getBoundingClientRect().bottom > 0) {
+      timer = setInterval(() => showSlide(slide + 1), 7500);
+    }
+    playback.setAttribute('aria-label', playing ? '暂停轮播' : '播放轮播');
+    playback.querySelector('path').setAttribute('d', playing ? 'M8 5v14M16 5v14' : 'M7 4l12 8-12 8Z');
+  };
+  const pause = () => { playing = false; schedule(); };
+  const select = (index) => { pause(); showSlide(index); };
+  playback.addEventListener('click', () => { playing = !playing; schedule(); });
+  tabs.forEach((tab, i) => tab.addEventListener('click', () => select(i)));
+  hero.addEventListener('focusin', e => { if (!playback.contains(e.target)) pause(); });
+  hero.addEventListener('keydown', (event) => {
+    if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+    event.preventDefault();
+    select(slide + (event.key === 'ArrowRight' ? 1 : -1));
+    tabs[slide].focus({preventScroll:true});
   });
-  if (heroPrev) heroPrev.addEventListener('click', () => setHeroShot(heroIndex - 1));
-  if (heroNext) heroNext.addEventListener('click', () => setHeroShot(heroIndex + 1));
+  onSwipe(hero, dir => select(slide + dir));
+  hero.querySelector('.stories').addEventListener('mouseenter', () => clearInterval(timer));
+  hero.querySelector('.stories').addEventListener('mouseleave', schedule);
+  document.addEventListener('visibilitychange', schedule);
+  reducedMotion.addEventListener('change', pause);
+  viewer.addEventListener('close', schedule);
+  new IntersectionObserver(schedule).observe(hero);
+  schedule();
 
-  if (heroPhone) {
-    onSwipe(heroPhone, (dir) => setHeroShot(heroIndex + dir));
-    heroPhone.closest('.demo').addEventListener('keydown', (event) => {
-      if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
-        event.preventDefault();
-        setHeroShot(heroIndex + (event.key === 'ArrowRight' ? 1 : -1));
-      }
-    });
-    heroPhone.addEventListener('click', () => {
-      const active = heroShots[heroIndex];
-      const items = allShots.map(shotToItem);
-      const startIndex = active ? allShots.indexOf(active.el) : 0;
-      openViewer(items, startIndex >= 0 ? startIndex : 0);
-    });
-  }
+  const pair = document.querySelector('.pair');
+  const ohItems = () => [shotToItem(document.querySelector('#oh-about')), shotToItem(pair)];
+  const openOh = (index) => { pause(); openViewer(ohItems(), index); };
+  pair.addEventListener('click', () => openOh(1));
+  document.querySelector('#oh-gallery').addEventListener('click', () => openOh(0));
+  document.querySelector('#oh-filter').addEventListener('click', () => {
+    document.querySelector('[data-filter="ohos"]').click();
+  });
+  phone.addEventListener('click', () => {
+    pause();
+    if (slide === 1) openOh(0);
+    else openViewer(allShots.filter(s => s.dataset.cat !== 'ohos').map(shotToItem), 0);
+  });
+
 
   // 9. Download mode switcher
   const modeBtns = Array.from(document.querySelectorAll('.modes button[data-mode]'));

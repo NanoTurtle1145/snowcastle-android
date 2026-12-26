@@ -132,7 +132,7 @@ nav a[aria-current]::after {
   min-height: clamp(704px, 55vw, 862px);
 }
 .intro { padding: 42px 0 72px; z-index: 1 }
-.release, .actions, .button, .switcher, .dots { display: flex; align-items: center }
+.release, .actions, .button, .switcher, .systems { display: flex; align-items: center }
 .release {
   gap: 10px; width: fit-content; padding: 6px 12px 6px 14px; border-radius: 99px;
   border: 1px solid color-mix(in srgb, var(--accent) 32%, transparent);
@@ -207,11 +207,6 @@ h1 em {
 .switcher .circle { width: 36px; height: 36px; border: 1px solid #ffffff47; background: #0614244d; backdrop-filter: blur(12px) }
 .switcher svg { width: 17px; height: 17px }
 .switcher .circle:hover { color: white; border-color: #ffffff99; background: #0716267a }
-.dots button { display: grid; place-items: center; height: 38px; padding: 0 5px }
-.dots button::before { content: ""; width: 6px; height: 6px; border-radius: 9px; background: #ffffff80; transition: width .25s }
-.dots [aria-pressed="true"]::before { width: 23px; background: #86ffde }
-[data-theme="light"] .dots button::before { background: #092c4570 }
-[data-theme="light"] .dots [aria-pressed="true"]::before { background: #006c69 }
 [data-theme="light"] .switcher { color: var(--text) }
 [data-theme="light"] .switcher .circle { border-color: var(--hero-stroke); background: var(--glass-button) }
 [data-theme="light"] .switcher .circle:hover { color: var(--accent); border-color: var(--accent); background: white }
@@ -504,4 +499,62 @@ dialog .circle { background: #ffffff17 }
 }
 @media (forced-colors: active) {
   h1 span { color: CanvasText }
+}
+
+/* Dual-system cover */
+.stories { display: grid; min-width: 0 }
+.stories > .intro { grid-area: 1 / 1; align-self: center; transition: opacity .45s, transform .45s }
+.stories > [inert] { opacity: 0; transform: translateY(12px); pointer-events: none }
+.harmony h1 { font-size: clamp(57px, 6.18vw, 89px); letter-spacing: -.061em }
+.harmony h1 span { font-size: .68em }
+.hero::before { transition: filter .85s }
+.is-oh::before { filter: hue-rotate(54deg) }
+.is-oh { --headline: linear-gradient(105deg,#aaf8ff,#cbbeff); --accent:#c0eaff }
+[data-theme="light"] .is-oh { --headline: linear-gradient(105deg,#125387,#604491); --accent:#174886 }
+.is-oh .primary { background:#c1efff; color:#092239 }
+.is-oh .primary:hover { background:#e2f9ff }
+.systems { padding: 3px; border: 1px solid var(--hero-stroke); background: var(--glass-button); backdrop-filter: blur(14px); border-radius: 30px }
+.systems button { font-size: 13px; font-weight: 560; padding: 6px 14px; border-radius: 22px }
+.systems button[aria-pressed=true] { background: var(--accent); color:#061d30 }
+[data-theme="light"] .systems button[aria-pressed=true] { color: white }
+.playback svg { stroke-width: 2.8 }
+.oh-facts .lineage { mask: none; background: none; border-radius: 50%; border: 2px solid currentColor; width: 30px; height: 30px }
+.oh-facts .lineage::after { content: ''; position: absolute; right: -5px; top: 42%; width: 12px; height: 4px; background: var(--accent); box-shadow: 0 0 0 3px var(--bg) }
+.milestone { display: grid; grid-template-columns: 47% 1fr; align-items: center; gap: 8% }
+.pair { position: relative; overflow: hidden; border-radius: 24px; cursor: zoom-in; background: var(--surface) }
+.pair img { width:100%; height:auto; aspect-ratio:1.12; object-fit:cover; object-position:50% 34% }
+.pair span { display:flex; align-items:center; gap:8px; position:absolute; right:16px; bottom:16px; padding:7px 14px; font-size:13px; color:white; background:#031223ba; backdrop-filter:blur(16px); border-radius: 24px }
+.milestone h2 { margin-bottom: 22px }
+.milestone p:not(.eyebrow) { line-height:1.9; margin-bottom:16px; max-width:30em }
+.milestone .experiment { font-size:14px; color:var(--hero-text) }
+.milestone .link { margin-top:8px }
+@media(max-width:1140px) {
+  .systems button { padding-inline:11px }
+  nav { gap: 18px }
+}
+@media(max-width:960px) {
+  .harmony h1 { font-size: 6.7vw }
+  .milestone { gap:5%; font-size:14px }
+  .milestone h2 { margin-bottom:12px }
+  .milestone p:not(.eyebrow) {margin-bottom:10px}
+  .oh-facts .lineage { width:24px; height:24px }
+}
+@media(max-width:740px) {
+  .harmony h1 { font-size: min(11.5vw,68px) }
+  .harmony h1 span { font-size:.68em }
+  .harmony p { font-size:clamp(13px,3.78vw,16px) }
+  .milestone { grid-template-columns:1fr; gap:24px }
+  .pair { border-radius:18px }
+  .milestone p:not(.eyebrow) {max-width:none; font-size:15px}
+  .milestone .experiment { font-size:13px }
+  .filters { max-width:100%; width:fit-content }
+  .filters button { font-size:clamp(11px,3.15vw,14px); padding-inline:clamp(5px,2vw,14px); white-space:nowrap }
+  .shot { overflow-wrap:anywhere }
+  .oh-facts .lineage { width:19px; height:19px }
+  .oh-facts .lineage::after { width:9px; height:3px; right:-4px }
+  .heading h2 { font-size:clamp(23px,6.6vw,29px) }
+}
+@media(max-width:360px) {
+  .systems button {font-size:12px}
+  .harmony .button {padding-inline:12px}
 }
