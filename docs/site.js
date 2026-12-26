@@ -316,6 +316,7 @@
     renderViewer();
     if (typeof viewer.showModal === 'function' && !viewer.open) {
       viewer.showModal();
+      schedule();
     }
   };
 
@@ -372,7 +373,10 @@
   const harmonyFacts = ['N71 · N66m', '7.0.0.39 (26)', '16 KiB 内存页', '双机实测'];
   let slide = 0;
   let timer;
-  let playing = !reducedMotion.matches;
+  const interval = 4500;
+  hero.style.setProperty('--interval', interval + 'ms');
+  let playing = true;
+  let inView = true;
 
   const showSlide = (index) => {
     slide = (index + tabs.length) % tabs.length;
@@ -397,18 +401,23 @@
   };
 
   const schedule = () => {
-    clearInterval(timer);
-    if (playing && !document.hidden && !viewer.open && hero.getBoundingClientRect().bottom > 0) {
-      timer = setInterval(() => showSlide(slide + 1), 7500);
+    clearTimeout(timer);
+    const running = playing && inView && !document.hidden && !viewer.open;
+    hero.classList.toggle('rotating', running);
+    if (running) {
+      timer = setTimeout(() => {
+        showSlide(slide + 1);
+        schedule();
+      }, interval);
     }
     playback.setAttribute('aria-label', playing ? '暂停轮播' : '播放轮播');
     playback.querySelector('path').setAttribute('d', playing ? 'M8 5v14M16 5v14' : 'M7 4l12 8-12 8Z');
   };
   const pause = () => { playing = false; schedule(); };
-  const select = (index) => { pause(); showSlide(index); };
+  const select = (index) => { showSlide(index); schedule(); };
   playback.addEventListener('click', () => { playing = !playing; schedule(); });
   tabs.forEach((tab, i) => tab.addEventListener('click', () => select(i)));
-  hero.addEventListener('focusin', e => { if (!playback.contains(e.target)) pause(); });
+  hero.querySelector('.stories').addEventListener('focusin', pause);
   hero.addEventListener('keydown', (event) => {
     if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
     event.preventDefault();
@@ -416,24 +425,25 @@
     tabs[slide].focus({preventScroll:true});
   });
   onSwipe(hero, dir => select(slide + dir));
-  hero.querySelector('.stories').addEventListener('mouseenter', () => clearInterval(timer));
-  hero.querySelector('.stories').addEventListener('mouseleave', schedule);
   document.addEventListener('visibilitychange', schedule);
-  reducedMotion.addEventListener('change', pause);
   viewer.addEventListener('close', schedule);
-  new IntersectionObserver(schedule).observe(hero);
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(([entry]) => {
+      inView = entry.isIntersecting;
+      schedule();
+    }).observe(hero);
+  }
   schedule();
 
   const pair = document.querySelector('.pair');
   const ohItems = () => [shotToItem(document.querySelector('#oh-about')), shotToItem(pair)];
-  const openOh = (index) => { pause(); openViewer(ohItems(), index); };
+  const openOh = (index) => openViewer(ohItems(), index);
   pair.addEventListener('click', () => openOh(1));
   document.querySelector('#oh-gallery').addEventListener('click', () => openOh(0));
   document.querySelector('#oh-filter').addEventListener('click', () => {
     document.querySelector('[data-filter="ohos"]').click();
   });
   phone.addEventListener('click', () => {
-    pause();
     if (slide === 1) openOh(0);
     else openViewer(allShots.filter(s => s.dataset.cat !== 'ohos').map(shotToItem), 0);
   });

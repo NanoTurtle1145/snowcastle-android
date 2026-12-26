@@ -17,6 +17,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="canonical" href="https://snowcastle.nanoturtle.cn/">
   <link rel="icon" href="img/snowcastle.svg" type="image/svg+xml">
+  <link rel="preload" href="img/ohos-about.jpg" as="image">
   <link rel="preconnect" href="https://cdn.cn-sy1.rains3.com">
   <link rel="preload" href="fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
   <script>
@@ -32,8 +33,8 @@
       }
     }, true);
   </script>
-  <link rel="stylesheet" href="site.css?v=dual-1">
-  <script defer src="site.js?v=dual-1"></script>
+  <link rel="stylesheet" href="site.css?v=dual-2">
+  <script defer src="site.js?v=dual-2"></script>
 </head>
 <body id="top">
   <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -71,6 +72,7 @@
   <main id="main">
     <section class="hero" aria-label="系统展示" aria-roledescription="轮播">
       <div class="wrap cover">
+        <div class="banner-copy">
         <div class="stories">
         <div class="intro">
           <a class="release" href="#progress"><i></i>v1.2.1 已发布<svg aria-hidden="true"><use href="#chevron"/></svg></a>
@@ -83,7 +85,7 @@
         </div>
         <div class="intro harmony" inert>
           <a class="release" href="#openharmony"><i></i>7.0.0.39 (26) · 双机实测<svg aria-hidden="true"><use href="#chevron"/></svg></a>
-          <h1>OpenHarmony<span><em>on</em> iPhone 6s &amp; 6s Plus</span></h1>
+          <h1><i class="oh-mark" aria-hidden="true"></i>OpenHarmony<span><em>on</em> iPhone 6s &amp; 6s Plus</span></h1>
           <p>同一代 Apple A9，两种屏幕尺寸。<br>两款真机都已进入 OpenHarmony 7.0 桌面。</p>
           <div class="actions">
             <a class="button primary" href="#openharmony">查看双机实拍 <svg aria-hidden="true"><use href="#arrow"/></svg></a>
@@ -91,18 +93,20 @@
           </div>
         </div>
         </div>
-        <div class="demo" role="group" aria-label="系统截图与界面设计预览">
-          <button type="button" class="phone" aria-label="放大桌面截图">
-            <img id="screen" src="https://cdn.cn-sy1.rains3.com/snowcastle/img/shot-home.png" width="1080" height="1920" alt="LineageOS 24 桌面" fetchpriority="high">
-            <img class="frame" src="https://cdn.cn-sy1.rains3.com/snowcastle/img/iphone6sp-frame.png" width="1288" height="2546" alt="" fetchpriority="high">
-          </button>
-          <div class="switcher" role="group" aria-label="切换系统">
+          <div class="switcher" role="group" aria-label="切换首页横幅">
             <div class="systems">
               <button type="button" aria-pressed="true" data-shot="home">Android 17</button>
               <button type="button" aria-pressed="false" data-shot="oh-about">OpenHarmony</button>
             </div>
             <button type="button" class="circle playback" aria-label="暂停轮播"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14"/></svg></button>
           </div>
+        </div>
+        <div class="demo" role="group" aria-label="系统截图与界面设计预览">
+          <button type="button" class="phone" aria-label="放大桌面截图">
+            <img id="screen" src="https://cdn.cn-sy1.rains3.com/snowcastle/img/shot-home.png" width="1080" height="1920" alt="LineageOS 24 桌面" fetchpriority="high">
+            <img class="frame" src="https://cdn.cn-sy1.rains3.com/snowcastle/img/iphone6sp-frame.png" width="1288" height="2546" alt="" fetchpriority="high">
+          </button>
+
         </div>
       </div>
     </section>
@@ -121,7 +125,7 @@
         <span>双机合影 <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-7 7m-3 9H4v-6m0 6 7-7"/></svg></span>
       </button>
       <div>
-        <p class="eyebrow">OpenHarmony 7.0 <span>2026.12.26</span></p>
+        <p class="eyebrow"><i class="oh-mark" aria-hidden="true"></i>OpenHarmony 7.0 <span>2026.12.26</span></p>
         <h2 id="oh-title">从串口到桌面</h2>
         <p>左边是 4.7 英寸的 iPhone 6s，右边是 5.5 英寸的 6s Plus。两台手机都打开了「关于本机」，软件版本同为 7.0.0.39 (26)。</p>
         <p>在 6s Plus 的一次实测中，系统安装了 42 个应用包。开机约 36 秒，桌面报告就绪，约 41 秒，SceneBoard 完成初始化。</p>
@@ -306,6 +310,7 @@ m systemimage vendorimage vendor_dlkmimage</pre></div>
       <p class="section-note">这是 NanoTurtle1145 维护的非官方构建，基于 <a href="https://github.com/LineageOS/android_device_apple_snowcastle" target="_blank" rel="noopener">LineageOS 的 Snowcastle 设备树</a>和 OrchardLinux 内核。下列项目提供了系统、驱动和引导工具。</p>
       <div class="projects">
         <a href="https://github.com/OrchardLinux/linux" target="_blank" rel="noopener"><img src="https://cdn.cn-sy1.rains3.com/snowcastle/img/banners/hoolocklinux.png" loading="lazy" alt=""><div><strong>OrchardLinux</strong><span>Apple A9 内核与驱动</span></div><svg aria-hidden="true"><use href="#external"/></svg></a>
+        <a href="https://www.openharmony.cn/" target="_blank" rel="noopener"><i class="oh-mark" aria-hidden="true"></i><div><strong>OpenHarmony</strong><span>开源操作系统</span></div><svg aria-hidden="true"><use href="#external"/></svg></a>
         <a href="https://lineageos.org/" target="_blank" rel="noopener"><img src="img/banners/lineageos.svg" loading="lazy" alt=""><div><strong>LineageOS</strong><span>Android 系统与界面</span></div><svg aria-hidden="true"><use href="#external"/></svg></a>
         <a href="https://www.mesa3d.org/" target="_blank" rel="noopener"><img src="img/banners/mesa.svg" loading="lazy" alt=""><div><strong>Mesa</strong><span>Zink 图形加速</span></div><svg aria-hidden="true"><use href="#external"/></svg></a>
         <a href="https://github.com/AsahiLinux/m1n1" target="_blank" rel="noopener"><img src="https://cdn.cn-sy1.rains3.com/snowcastle/img/banners/m1n1.png" loading="lazy" alt=""><div><strong>m1n1</strong><span>引导与设备树</span></div><svg aria-hidden="true"><use href="#external"/></svg></a>
