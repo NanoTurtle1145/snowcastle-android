@@ -39,6 +39,10 @@
 
 ## PowerVR 与 Vulkan
 
+**iPhone 6s Plus（N66m）已启用实验性桌面硬件加速。** 目前只在这台设备上核实了渲染路径。iPhone 6s（N71）已进入桌面，GPU 状态待单独验证。
+
+### 从 Vulkan 到系统渲染服务
+
 12 月 27 日，独立测试程序通过 Mesa PowerVR 驱动枚举到 Apple A9，创建逻辑设备，向 GPU 队列提交 64 KiB 缓冲区复制任务，等待完成后逐字节核对。以下为真机串口输出节选。
 
 ```text
@@ -50,4 +54,31 @@ vk_probe: DONE OK
 Snowcastle vk probe: exit status=0x0
 ```
 
-这次验证覆盖了 Vulkan 设备创建、队列提交和数据回读。驱动仍处于测试阶段。**桌面当前使用软件渲染**，系统合成、应用渲染和长期稳定性需要分别验证。Android 上的 GPU 启用脚本仅适用于 Android。
+接入系统 EGL 和 GLES 库后，Mesa Zink 将 OpenGL ES 调用转换为 Vulkan 命令，交给 PowerVR 驱动执行。在 6s Plus 上，我们确认了两件事。
+
+- 系统渲染进程 `render_service` 加载了 `libvulkan_powervr_mesa.so`，打开了 `/dev/dri/pvr-renderD128`。复核时，进程的文件描述符信息显示 `drm-driver: powervr`。
+- 使用系统 EGL 的测试程序识别到 PowerVR Apple A9，64 × 64 的离屏绘制通过。对共享显示缓冲区的像素回读仍有问题。
+
+```text
+egl_zink_probe: GL_RENDERER=zink Vulkan 1.2(PowerVR Apple A9 (IMAGINATION_OPEN_SOURCE_MESA))
+egl_zink_probe: GL_VERSION=OpenGL ES 3.1 Mesa 27.0.0-devel (git-2a51d26784)
+egl_zink_probe: pbuffer_draw PASS (64x64 expect=64,128,191,255)
+egl_zink_probe: dmabuf_adbe_glReadPixels FAIL bad=4096/4096 first=(0,0) got=(0,0,0,0) expect=(32,191,96,255)
+egl_zink_probe: dmabuf_adbe PASS
+egl_zink_probe: DONE FAIL
+```
+
+DMA-BUF 测试中，`glReadPixels` 读出的 4096 个像素均不符合预期，整项测试仍判为失败。尚未测量桌面帧率增益、功耗或长期稳定性。Android 的 GPU 启用脚本不适用于这套 OpenHarmony 构建。
+
+## 应用实测
+
+12 月 27 日，我们通过 HDC 在 6s Plus 上安装并启动了两个 HAP。
+
+| 应用 | 真机结果 |
+| --- | --- |
+| 2048 1.0.0 | 已进入游戏，手指滑动可合并数字方块 |
+| Snowcastle Store 0.1.0 | 已进入前台并显示离线目录，收录 7 款应用。在线安装和自动更新尚未接入 |
+
+这两项记录验证了安装、启动和界面交互，未逐个检测应用内部的渲染后端。
+
+[移植手记 · 他看着我们长大，我陪他点亮了一台旧手机](https://snowcastle.nanoturtle.cn/field-notes.html)

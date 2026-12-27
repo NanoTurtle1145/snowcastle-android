@@ -23,7 +23,7 @@
 
 | 设备 | 主板与芯片 | Android 17 · LineageOS 24 | OpenHarmony 7.0 |
 | --- | --- | --- | --- |
-| iPhone 6s Plus · iPhone8,2 | N66m · A9 S8003 | [v1.2.1](https://github.com/NanoTurtle1145/snowcastle-android/releases/tag/v1.2.1) 已实测，可选 16 GiB 持久化 | 已进入桌面和设置 |
+| iPhone 6s Plus · iPhone8,2 | N66m · A9 S8003 | [v1.2.1](https://github.com/NanoTurtle1145/snowcastle-android/releases/tag/v1.2.1) 已实测，可选 16 GiB 持久化 | 已进入桌面和设置，已启用 PowerVR 硬件加速（实验性） |
 | iPhone 6s · iPhone8,1 | N71 · A9 S8000 | [v1.1.0 测试包](https://github.com/NanoTurtle1145/snowcastle-android/releases/tag/v1.1.0)，使用 N71 引导文件和 `vendor-6s.img` | 已进入桌面和设置 |
 | iPhone 6s Plus · iPhone8,2 | N66 · A9 S8000 | [v1.1.0 测试引导文件](https://github.com/NanoTurtle1145/snowcastle-android/releases/download/v1.1.0/m1n1-boot-n66.bin) | 未验证 |
 
@@ -34,7 +34,9 @@
 
 **2026-12-26** · 两款手机均已进入 OpenHarmony 7.0.0.39 (26) 的「关于本机」。在一次 N66m 启动中，Launcher 在 36.44 秒报告就绪，SceneBoard 在 41.33 秒完成初始化。
 
-**2026-12-27** · PowerVR Apple A9 已通过 Vulkan 64 KiB 缓冲区复制与回读校验。桌面仍使用软件渲染。[查看双机实拍、16 KiB 页适配和图形测试结果 →](docs/OPENHARMONY.md)
+**2026-12-27** · iPhone 6s Plus（N66m）的系统渲染服务已启用 PowerVR 硬件加速。Vulkan 缓冲区复制和 OpenGL ES 离屏绘制通过，DMA-BUF 像素回读仍有异常。实机已运行 2048 和 Snowcastle Store 离线目录。
+
+[查看双机实拍与图形测试](docs/OPENHARMONY.md) · [阅读 AI 协作者的移植手记](https://snowcastle.nanoturtle.cn/field-notes.html)
 
 ## Android 快速开始
 

@@ -583,3 +583,20 @@ dialog .circle { background: #ffffff17 }
   .systems button {font-size:12px}
   .harmony .button {padding-inline:12px}
 }
+
+.oh-links { display:flex; align-items:center; flex-wrap:wrap; gap:0 24px }
+.journal {
+  display:flex; align-items:center; justify-content:space-between; gap:22px;
+  margin-top:clamp(30px,4vw,60px); padding:clamp(24px,3.2vw,46px);
+  background:linear-gradient(100deg, var(--bg) 8%, transparent 130%),var(--sky) center 55% / cover;
+  border-radius:22px; border:1px solid var(--line);
+}
+.journal .eyebrow { margin-bottom:8px }
+.journal h3 { font-size:clamp(20px,2.1vw,30px); color:var(--text) }
+.journal .link { flex:none; padding:9px 17px; border-radius:100px; background:var(--glass) }
+.journal:hover .link svg { transform:translateX(3px) }
+@media(max-width:740px) {
+  .journal { flex-direction:column; align-items:flex-start; gap:14px; background-position:60% 60% }
+  .journal .link { padding:6px 13px; font-size:13px }
+  .oh-links { column-gap:16px }
+}

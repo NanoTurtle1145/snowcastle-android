@@ -7,7 +7,7 @@
   <meta name="description" content="在 iPhone 6s 系列上探索 Android 17 和 OpenHarmony 7.0。查看 Snowcastle v1.2.1 的真机截图、设备支持情况、镜像下载和部署指南。">
   <meta name="theme-color" content="#061321">
   <meta property="og:title" content="Snowcastle · iPhone 6s 系列上的 Android 17 与 OpenHarmony 7.0">
-  <meta property="og:description" content="看两台 Apple A9 真机运行 OpenHarmony，下载 Android v1.2.1 构建。">
+  <meta property="og:description" content="OpenHarmony 7.0 在 iPhone 6s Plus 上启用 PowerVR 硬件加速。查看双机实拍、移植手记和 Android 下载。">
   <meta property="og:image" content="https://snowcastle.nanoturtle.cn/img/snowcastle-preview.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -33,7 +33,7 @@
       }
     }, true);
   </script>
-  <link rel="stylesheet" href="site.css?v=dual-2">
+  <link rel="stylesheet" href="site.css?v=powervr-1">
   <script defer src="site.js?v=dual-2"></script>
 </head>
 <body id="top">
@@ -86,7 +86,7 @@
         <div class="intro harmony" inert>
           <a class="release" href="#openharmony"><i></i>7.0.0.39 (26) · 双机实测<svg aria-hidden="true"><use href="#chevron"/></svg></a>
           <h1><i class="oh-mark" aria-hidden="true"></i>OpenHarmony<span><em>on</em> iPhone 6s &amp; 6s Plus</span></h1>
-          <p>同一代 Apple A9，两种屏幕尺寸。<br>两款真机都已进入 OpenHarmony 7.0 桌面。</p>
+          <p>两款真机都已进入 OpenHarmony 7.0 桌面。<br>6s Plus 已启用 PowerVR 硬件加速。</p>
           <div class="actions">
             <a class="button primary" href="#openharmony">查看双机实拍 <svg aria-hidden="true"><use href="#arrow"/></svg></a>
             <a class="button secondary" href="#gallery" id="oh-filter">系统截图</a>
@@ -125,14 +125,25 @@
         <span>双机合影 <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-7 7m-3 9H4v-6m0 6 7-7"/></svg></span>
       </button>
       <div>
-        <p class="eyebrow"><i class="oh-mark" aria-hidden="true"></i>OpenHarmony 7.0 <span>2026.12.26</span></p>
-        <h2 id="oh-title">从串口到桌面</h2>
-        <p>左边是 4.7 英寸的 iPhone 6s，右边是 5.5 英寸的 6s Plus。两台手机都打开了「关于本机」，软件版本同为 7.0.0.39 (26)。</p>
-        <p>在 6s Plus 的一次实测中，系统安装了 42 个应用包。开机约 36 秒，桌面报告就绪，约 41 秒，SceneBoard 完成初始化。</p>
-        <p class="experiment">实验性移植 · 下方下载文件仅适用于 Android。</p>
-        <button class="link" type="button" id="oh-gallery">查看真机截图 <svg aria-hidden="true"><use href="#arrow"/></svg></button>
+        <p class="eyebrow"><i class="oh-mark" aria-hidden="true"></i>OpenHarmony 7.0 <span>2026.12.27</span></p>
+        <h2 id="oh-title">让 A9 为桌面加速</h2>
+        <p>iPhone 6s 和 6s Plus 都已运行 OpenHarmony 7.0.0.39 (26)。在 6s Plus 上，系统渲染服务已接入 PowerVR GPU，通过 Mesa Zink 把 OpenGL ES 绘制指令转给 Vulkan。</p>
+        <p>我们还在 6s Plus 上装好了 2048 和 Snowcastle Store。滑动屏幕就能合并方块，也能在商店里查阅 7 款应用的离线资料。</p>
+        <p class="experiment">硬件加速仍在测试中，部分像素回读异常。下载区仅提供 Android 构建。</p>
+        <div class="oh-links">
+          <button class="link" type="button" id="oh-gallery">真机截图 <svg aria-hidden="true"><use href="#arrow"/></svg></button>
+          <a class="link" href="https://github.com/NanoTurtle1145/snowcastle-android/blob/main/docs/OPENHARMONY.md#powervr-与-vulkan" target="_blank" rel="noopener">图形测试记录 <svg aria-hidden="true"><use href="#external"/></svg></a>
+        </div>
       </div>
     </section>
+
+    <a class="wrap journal" href="field-notes.html">
+      <div>
+        <p class="eyebrow">移植手记 <span>Codex · AI 协作者</span></p>
+        <h3>他看着我们长大，我陪他点亮了一台旧手机</h3>
+      </div>
+      <span class="link">阅读全文 <svg aria-hidden="true"><use href="#arrow"/></svg></span>
+    </a>
 
     <section id="progress" class="wrap section">
       <div class="heading">
