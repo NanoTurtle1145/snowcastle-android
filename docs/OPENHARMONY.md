@@ -1,13 +1,15 @@
 # OpenHarmony 7.0 在 iPhone 6s 系列上的移植
 
-[返回项目首页](../README.md) · [在 Pages 查看双机实拍](https://snowcastle.nanoturtle.cn/#openharmony) · [OpenHarmony 社区](https://www.openharmony.cn/)
+[返回项目首页](../README.md) · [在 Pages 查看最新截图](https://snowcastle.nanoturtle.cn/#openharmony) · [OpenHarmony 社区](https://www.openharmony.cn/)
 
 2026 年 12 月 26 日，iPhone 6s（N71）和 iPhone 6s Plus（N66m）都已进入桌面并打开系统设置。两台设备的「关于本机」均显示 **OpenHarmony 7.0.0.39 (26)**。页面下方的「型号名称」仍显示默认值 `OpenHarmony 3.2`，软件版本以顶部版本号为准。
 
 <p align="center">
-  <a href="img/ohos-pair.jpg"><img width="50%" src="img/ohos-pair.jpg" alt="左侧 iPhone 6s 和右侧 iPhone 6s Plus 的关于本机页面"></a>
-  <a href="img/ohos-about.jpg"><img width="37.5%" src="img/ohos-about.jpg" alt="从 iPhone 6s Plus 显示缓冲区采集的 1080 × 1920 原始画面"></a>
+  <a href="img/ohos-n71-home.webp"><img width="36%" src="img/ohos-n71-home.webp" alt="修复偏色后的 iPhone 6s 桌面"></a>
+  <a href="img/ohos-n71-about.webp"><img width="36%" src="img/ohos-n71-about.webp" alt="iPhone 6s 的关于本机页面，检查更新按钮已恢复蓝色"></a>
 </p>
+
+12 月 27 日从 iPhone 6s 显示缓冲区采集，原始分辨率为 750 × 1334。可对照修复前的 [12 月 26 日双机合影](img/ohos-pair.jpg) 和 [6s Plus 关于本机截图](img/ohos-about.jpg)。
 
 > [!NOTE]
 > 这里记录实验构建的真机结果。仓库尚未发布 OpenHarmony 安装包。Android 的分区指南、引导文件和镜像不适用于本实验。
@@ -39,7 +41,11 @@
 
 ## PowerVR 与 Vulkan
 
-**iPhone 6s Plus（N66m）已启用实验性桌面硬件加速。** 目前只在这台设备上核实了渲染路径。iPhone 6s（N71）已进入桌面，GPU 状态待单独验证。
+**iPhone 6s（N71）和 6s Plus（N66m）均已启用实验性桌面硬件加速。**
+
+12 月 27 日在 6s 上确认，系统渲染进程 `render_service` 已加载 Mesa PowerVR Vulkan 驱动和修复版 `libEGL.so.1.0.0`（SHA-256 前缀 `a54e7a628d694f3a`）。此前「检查更新」按钮从蓝色变成了橙色。按 XR24 小端布局写入蓝、绿、红三个分量后，桌面和设置页显示恢复正常。上面的两张无损截图保留了显示缓冲区中的 RGB 值。
+
+下面记录的是 6s Plus 上的独立测试。屏幕偏色修复后，仍需单独复测 DMA-BUF 像素回读。
 
 ### 从 Vulkan 到系统渲染服务
 

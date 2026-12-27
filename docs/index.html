@@ -7,7 +7,7 @@
   <meta name="description" content="在 iPhone 6s 系列上探索 Android 17 和 OpenHarmony 7.0。查看 Snowcastle v1.2.1 的真机截图、设备支持情况、镜像下载和部署指南。">
   <meta name="theme-color" content="#061321">
   <meta property="og:title" content="Snowcastle · iPhone 6s 系列上的 Android 17 与 OpenHarmony 7.0">
-  <meta property="og:description" content="OpenHarmony 7.0 在 iPhone 6s Plus 上启用 PowerVR 硬件加速。查看双机实拍、移植手记和 Android 下载。">
+  <meta property="og:description" content="iPhone 6s 和 6s Plus 已启用 PowerVR 硬件加速，6s 的桌面偏色已修复。查看双机实拍、移植手记和 Android 下载。">
   <meta property="og:image" content="https://snowcastle.nanoturtle.cn/img/snowcastle-preview.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -17,7 +17,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="canonical" href="https://snowcastle.nanoturtle.cn/">
   <link rel="icon" href="img/snowcastle.svg" type="image/svg+xml">
-  <link rel="preload" href="img/ohos-about.jpg" as="image">
+  <link rel="preload" href="img/ohos-n71-home.webp" as="image" fetchpriority="low">
   <link rel="preconnect" href="https://cdn.cn-sy1.rains3.com">
   <link rel="preload" href="fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
   <script>
@@ -33,8 +33,8 @@
       }
     }, true);
   </script>
-  <link rel="stylesheet" href="site.css?v=powervr-1">
-  <script defer src="site.js?v=dual-2"></script>
+  <link rel="stylesheet" href="site.css?v=n71-1">
+  <script defer src="site.js?v=n71-1"></script>
 </head>
 <body id="top">
   <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -86,9 +86,9 @@
         <div class="intro harmony" inert>
           <a class="release" href="#openharmony"><i></i>7.0.0.39 (26) · 双机实测<svg aria-hidden="true"><use href="#chevron"/></svg></a>
           <h1><i class="oh-mark" aria-hidden="true"></i>OpenHarmony<span><em>on</em> iPhone 6s &amp; 6s Plus</span></h1>
-          <p>两款真机都已进入 OpenHarmony 7.0 桌面。<br>6s Plus 已启用 PowerVR 硬件加速。</p>
+          <p>两款机型均已启用 PowerVR 硬件加速。<br>看看修复偏色后的 6s 桌面。</p>
           <div class="actions">
-            <a class="button primary" href="#openharmony">查看双机实拍 <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+            <a class="button primary" href="#openharmony">查看真机进展 <svg aria-hidden="true"><use href="#arrow"/></svg></a>
             <a class="button secondary" href="#gallery" id="oh-filter">系统截图</a>
           </div>
         </div>
@@ -96,7 +96,7 @@
           <div class="switcher" role="group" aria-label="切换首页横幅">
             <div class="systems">
               <button type="button" aria-pressed="true" data-shot="home">Android 17</button>
-              <button type="button" aria-pressed="false" data-shot="oh-about">OpenHarmony</button>
+              <button type="button" aria-pressed="false" data-shot="oh-home">OpenHarmony</button>
             </div>
             <button type="button" class="circle playback" aria-label="暂停轮播"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14"/></svg></button>
           </div>
@@ -120,18 +120,26 @@
     </div>
 
     <section id="openharmony" class="wrap section milestone" aria-labelledby="oh-title">
-      <button class="pair" type="button" aria-label="放大双机合影">
-        <img src="img/ohos-pair.jpg" alt="左侧黑色 iPhone 6s 和右侧白色 iPhone 6s Plus 同时显示 OpenHarmony 7.0.0.39(26) 关于本机" width="960" height="1280" loading="lazy">
-        <span>双机合影 <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-7 7m-3 9H4v-6m0 6 7-7"/></svg></span>
-      </button>
+      <div class="oh-screens" role="group" aria-label="iPhone 6s 实机截图">
+        <button type="button" data-preview="oh-home" aria-label="放大 OpenHarmony 桌面">
+          <img src="img/ohos-n71-home.webp" width="750" height="1334" alt="iPhone 6s 的 OpenHarmony 桌面" loading="lazy">
+        </button>
+        <button type="button" data-preview="oh-about" aria-label="放大关于本机页面">
+          <img src="img/ohos-n71-about.webp" width="750" height="1334" alt="iPhone 6s 关于本机，青绿色背景上显示 OpenHarmony 7.0.0.39 (26)" loading="lazy">
+        </button>
+      </div>
       <div>
         <p class="eyebrow"><i class="oh-mark" aria-hidden="true"></i>OpenHarmony 7.0 <span>2026.12.27</span></p>
-        <h2 id="oh-title">让 A9 为桌面加速</h2>
-        <p>iPhone 6s 和 6s Plus 都已运行 OpenHarmony 7.0.0.39 (26)。在 6s Plus 上，系统渲染服务已接入 PowerVR GPU，通过 Mesa Zink 把 OpenGL ES 绘制指令转给 Vulkan。</p>
-        <p>我们还在 6s Plus 上装好了 2048 和 Snowcastle Store。滑动屏幕就能合并方块，也能在商店里查阅 7 款应用的离线资料。</p>
-        <p class="experiment">硬件加速仍在测试中，部分像素回读异常。下载区仅提供 Android 构建。</p>
+        <h2 id="oh-title">蓝色回来了</h2>
+        <p>打开「关于本机」，最容易看出变化的是「检查更新」按钮。它曾经显示成橙色。修正红蓝通道顺序后，按钮恢复了蓝色，桌面图标和壁纸也恢复了原色。</p>
+        <p>iPhone 6s 和 6s Plus 的桌面都已用上 A9 的 PowerVR GPU。这两张截图直接取自 6s 的显示缓冲区，保留了 750 × 1334 的原始画面。</p>
+        <p class="experiment">OpenHarmony 仍在测试中，下载区仅提供 Android 构建。</p>
         <div class="oh-links">
-          <button class="link" type="button" id="oh-gallery">真机截图 <svg aria-hidden="true"><use href="#arrow"/></svg></button>
+          <button class="link" type="button" id="oh-gallery">查看原图 <svg aria-hidden="true"><use href="#arrow"/></svg></button>
+          <button class="link pair" type="button" aria-label="查看修复前的双机合影">
+            <img hidden loading="lazy" src="img/ohos-pair.jpg" alt="12 月 26 日的 iPhone 6s 与 6s Plus 合影，拍摄于偏色修复前">
+            <span>12.26 双机合影</span>
+          </button>
           <a class="link" href="https://github.com/NanoTurtle1145/snowcastle-android/blob/main/docs/OPENHARMONY.md#powervr-与-vulkan" target="_blank" rel="noopener">图形测试记录 <svg aria-hidden="true"><use href="#external"/></svg></a>
         </div>
       </div>
@@ -185,7 +193,8 @@
       </div>
       <div class="gallery-rail">
         <button type="button" class="shot" id="home" data-cat="system"><img loading="lazy" src="https://cdn.cn-sy1.rains3.com/snowcastle/img/shot-home.png" alt="LineageOS 24 桌面"><span>系统桌面</span></button>
-        <button type="button" class="shot" id="oh-about" data-cat="ohos"><img loading="lazy" src="img/ohos-about.jpg" alt="iPhone 6s Plus 上的 OpenHarmony 7.0 关于本机"><span>OpenHarmony · 关于本机</span></button>
+        <button type="button" class="shot" id="oh-home" data-cat="ohos"><img loading="lazy" width="750" height="1334" src="img/ohos-n71-home.webp" alt="iPhone 6s 上修复偏色后的 OpenHarmony 7.0 桌面"><span>OpenHarmony · 6s 桌面</span></button>
+        <button type="button" class="shot" id="oh-about" data-cat="ohos"><img loading="lazy" width="750" height="1334" src="img/ohos-n71-about.webp" alt="iPhone 6s 的关于本机，蓝色检查更新按钮与 OpenHarmony 7.0.0.39 (26) 版本号"><span>OpenHarmony · 关于本机</span></button>
         <button type="button" class="shot" id="details" data-cat="system"><img loading="lazy" src="https://cdn.cn-sy1.rains3.com/snowcastle/img/shot-details1.png" alt="设备详情，LineageOS 24.0 与 Android 17"><span>设备详情</span></button>
         <button type="button" class="shot" id="about" data-cat="design"><img loading="lazy" src="https://cdn.cn-sy1.rains3.com/snowcastle/img/hero.png" alt="Material 3 Expressive 关于本机设计"><span>关于本机 · MD3E</span></button>
         <button type="button" class="shot" data-cat="system"><img loading="lazy" src="https://cdn.cn-sy1.rains3.com/snowcastle/img/shot-about.png" alt="设置中的关于手机"><span>关于手机</span></button>

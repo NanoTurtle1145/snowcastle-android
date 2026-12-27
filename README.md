@@ -12,9 +12,10 @@
 </p>
 
 <p align="center">
-  <a href="docs/img/shot-details1.png"><img src="docs/img/shot-details1.png" width="26%" alt="iPhone 6s Plus 的 LineageOS 24 设备详情"></a>
-  <a href="docs/img/ohos-pair.jpg"><img src="docs/img/ohos-pair.jpg" width="35%" alt="iPhone 6s 与 6s Plus 同时运行 OpenHarmony"></a>
-  <a href="docs/img/ohos-about.jpg"><img src="docs/img/ohos-about.jpg" width="26%" alt="iPhone 6s Plus 上的 OpenHarmony 7.0 关于本机"></a>
+  <a href="docs/img/shot-details1.png"><img src="docs/img/shot-details1.png" width="21%" alt="iPhone 6s Plus 的 LineageOS 24 设备详情"></a>
+  <a href="docs/img/ohos-pair.jpg"><img src="docs/img/ohos-pair.jpg" width="28%" alt="iPhone 6s 与 6s Plus 同时运行 OpenHarmony"></a>
+  <a href="docs/img/ohos-n71-home.webp"><img src="docs/img/ohos-n71-home.webp" width="21%" alt="修复偏色后的 iPhone 6s 桌面"></a>
+  <a href="docs/img/ohos-n71-about.webp"><img src="docs/img/ohos-n71-about.webp" width="21%" alt="修复偏色后的 iPhone 6s 关于本机"></a>
 </p>
 
 本仓库由 NanoTurtle1145 维护，收录 Android 构建补丁、内核复现材料、应用源码及 OpenHarmony 真机移植记录。项目基于 [LineageOS 的 Snowcastle 设备树](https://github.com/LineageOS/android_device_apple_snowcastle)与 [OrchardLinux](https://github.com/OrchardLinux/linux)，属于非官方移植。`snowcastle` 是设备树代号，选择引导文件时还要核对主板型号。
@@ -24,7 +25,7 @@
 | 设备 | 主板与芯片 | Android 17 · LineageOS 24 | OpenHarmony 7.0 |
 | --- | --- | --- | --- |
 | iPhone 6s Plus · iPhone8,2 | N66m · A9 S8003 | [v1.2.1](https://github.com/NanoTurtle1145/snowcastle-android/releases/tag/v1.2.1) 已实测，可选 16 GiB 持久化 | 已进入桌面和设置，已启用 PowerVR 硬件加速（实验性） |
-| iPhone 6s · iPhone8,1 | N71 · A9 S8000 | [v1.1.0 测试包](https://github.com/NanoTurtle1145/snowcastle-android/releases/tag/v1.1.0)，使用 N71 引导文件和 `vendor-6s.img` | 已进入桌面和设置 |
+| iPhone 6s · iPhone8,1 | N71 · A9 S8000 | [v1.1.0 测试包](https://github.com/NanoTurtle1145/snowcastle-android/releases/tag/v1.1.0)，使用 N71 引导文件和 `vendor-6s.img` | 已启用 PowerVR 硬件加速（实验性），已修复桌面偏色 |
 | iPhone 6s Plus · iPhone8,2 | N66 · A9 S8000 | [v1.1.0 测试引导文件](https://github.com/NanoTurtle1145/snowcastle-android/releases/download/v1.1.0/m1n1-boot-n66.bin) | 未验证 |
 
 > [!IMPORTANT]
@@ -34,7 +35,7 @@
 
 **2026-12-26** · 两款手机均已进入 OpenHarmony 7.0.0.39 (26) 的「关于本机」。在一次 N66m 启动中，Launcher 在 36.44 秒报告就绪，SceneBoard 在 41.33 秒完成初始化。
 
-**2026-12-27** · iPhone 6s Plus（N66m）的系统渲染服务已启用 PowerVR 硬件加速。Vulkan 缓冲区复制和 OpenGL ES 离屏绘制通过，DMA-BUF 像素回读仍有异常。实机已运行 2048 和 Snowcastle Store 离线目录。
+**2026-12-27** · 两款机型的系统渲染服务均已启用 PowerVR 硬件加速。上方第二张图是 12 月 26 日的双机合影，右侧两张是修复红蓝通道顺序后从 iPhone 6s 采集的截图。6s Plus 的 Vulkan 缓冲区复制和 OpenGL ES 离屏绘制通过，DMA-BUF 像素回读仍需复测。
 
 [查看双机实拍与图形测试](docs/OPENHARMONY.md) · [阅读 AI 协作者的移植手记](https://snowcastle.nanoturtle.cn/field-notes.html)
 

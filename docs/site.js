@@ -436,9 +436,13 @@
   schedule();
 
   const pair = document.querySelector('.pair');
-  const ohItems = () => [shotToItem(document.querySelector('#oh-about')), shotToItem(pair)];
+  const ohShots = allShots.filter(shot => shot.dataset.cat === 'ohos');
+  const ohItems = () => [...ohShots, pair].map(shotToItem);
   const openOh = (index) => openViewer(ohItems(), index);
-  pair.addEventListener('click', () => openOh(1));
+  pair.addEventListener('click', () => openOh(ohShots.length));
+  document.querySelectorAll('.oh-screens [data-preview]').forEach(button => {
+    button.addEventListener('click', () => openOh(ohShots.findIndex(shot => shot.id === button.dataset.preview)));
+  });
   document.querySelector('#oh-gallery').addEventListener('click', () => openOh(0));
   document.querySelector('#oh-filter').addEventListener('click', () => {
     document.querySelector('[data-filter="ohos"]').click();

@@ -262,7 +262,7 @@ article .link { margin-top: auto }
 .gallery-rail::-webkit-scrollbar, .projects::-webkit-scrollbar { display: none }
 .shot, .projects > a { flex: 0 0 calc((100% - 60px) / 4); scroll-snap-align: start; scroll-margin-inline: 5px; min-width: 0 }
 .shot { font-size: 15px; font-weight: 500; text-align: left; cursor: zoom-in }
-.shot img { width: 100%; aspect-ratio: 9/16; object-fit: contain; background: #0a131b; border: 1px solid var(--line); border-radius: 18px; margin-bottom: 14px; transition: border-color .2s }
+.shot img { width: 100%; height: auto; aspect-ratio: 9/16; object-fit: contain; background: #0a131b; border: 1px solid var(--line); border-radius: 18px; margin-bottom: 14px; transition: border-color .2s }
 .shot:hover img { border-color: var(--accent) }
 .rail-controls { display: flex; gap: 10px; align-items: center; margin-top: 26px }
 .rail-controls .circle, footer .circle { border: 1px solid var(--line) }
@@ -546,9 +546,23 @@ dialog .circle { background: #ffffff17 }
 [data-theme="light"] .systems button[aria-pressed=true] { color: white }
 .playback svg { stroke-width: 2.8 }
 .milestone { display: grid; grid-template-columns: 47% 1fr; align-items: center; gap: 8% }
-.pair { position: relative; overflow: hidden; border-radius: 24px; cursor: zoom-in; background: var(--surface) }
-.pair img { width:100%; height:auto; aspect-ratio:1.12; object-fit:cover; object-position:50% 34% }
-.pair span { display:flex; align-items:center; gap:8px; position:absolute; right:16px; bottom:16px; padding:7px 14px; font-size:13px; color:white; background:#031223ba; backdrop-filter:blur(16px); border-radius: 24px }
+.oh-screens {
+  display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:5%;
+  padding:7% 7% 12%; border-radius:26px; border:1px solid var(--line);
+  background:radial-gradient(ellipse at 10% 100%, #39c4b567, transparent 65%),
+    radial-gradient(ellipse at 90% 0%, #458cfa5c, transparent 72%), var(--surface);
+}
+.oh-screens button {
+  cursor:zoom-in; border-radius:clamp(10px,1.25vw,18px); overflow:hidden;
+  box-shadow:0 12px 25px #00162c38,0 0 0 1px #ffffff29;
+  transition:translate .25s ease;
+}
+.oh-screens img {display:block; width:100%; height:auto}
+.oh-screens button + button {transform:translateY(7%)}
+@media (hover:hover) and (prefers-reduced-motion:no-preference) {
+  .oh-screens button:hover {translate:0 -4px}
+}
+.pair img[hidden] {display:none}
 .milestone h2 { margin-bottom: 22px }
 .milestone p:not(.eyebrow) { line-height:1.9; margin-bottom:16px; max-width:30em }
 .milestone .experiment { font-size:14px; color:var(--hero-text) }
@@ -571,7 +585,7 @@ dialog .circle { background: #ffffff17 }
   .hero .demo { padding:27px 0 30px }
   .harmony p { font-size:clamp(13px,3.78vw,16px) }
   .milestone { grid-template-columns:1fr; gap:24px }
-  .pair { border-radius:18px }
+  .oh-screens { border-radius:18px }
   .milestone p:not(.eyebrow) {max-width:none; font-size:15px}
   .milestone .experiment { font-size:13px }
   .filters { max-width:100%; width:fit-content }
